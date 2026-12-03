@@ -1,10 +1,9 @@
-`<!DOCTYPE html>``</html>`.
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>يوسف الصقر</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -14,13 +13,13 @@ header{background:#155b3b;color:white;text-align:center;padding:25px}
 header h2{color:#e5c36a;margin:0}
 main{max-width:650px;margin:25px auto;padding:15px}
 .card{background:white;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 3px 14px #0001}
-h3{color:#17613e;margin-top:0}
+h3{color:#17613e}
 input,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;font-size:16px}
 input{border:1px solid #ccd8ce}
 button{border:0;background:#17613e;color:white;font-weight:bold}
 .gold{background:#b58b2e}
 .item{border:1px solid #ddd;padding:12px;margin:9px 0;border-radius:8px}
-.item button{width:auto;padding:8px 14px}
+.item button{width:auto}
 .delete{background:#a83232}
 .edit{background:#b58b2e}
 #app{display:none}
@@ -52,79 +51,115 @@ button{border:0;background:#17613e;color:white;font-weight:bold}
 </div>
 <div class="card">
 <h3>المؤسسات المسجلة</h3>
-<div id="list">جارٍ التحميل...</div>
+<div id="list"></div>
 </div>
 </section>
 </main>
 <script>
 const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
+const SUPABASE_KEY="ضع_مفتاح_Publishable_الحقيقي_هنا";
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const SUPABASE_URL = "https://nbkhsvgafvyeoarfoqrw.supabase.co";
-const SUPABASE_KEY = "الصق_هنا_مفتاح_Publishable_الحقيقي";
+const message=document.getElementById("message");
+let db=null;
+
+function start(){
+ if(!SUPABASE_KEY.startsWith("sb_publishable_")){
+  message.textContent="يجب وضع مفتاح Publishable الصحيح من Supabase أولًا.";
+  return false;
+ }
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ return true;
+}
+
 async function loginUser(){
+ if(!start())return;
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
- const msg=document.getElementById("message");
- if(!email||!password){msg.textContent="أدخل البريد وكلمة المرور";return}
- msg.textContent="جارٍ الدخول...";
+ if(!email||!password){message.textContent="أدخل البريد وكلمة المرور";return}
+ message.textContent="جارٍ تسجيل الدخول...";
  const {error}=await db.auth.signInWithPassword({email,password});
- if(error){msg.textContent="خطأ في الدخول: "+error.message;return}
+ if(error){message.textContent="تعذر الدخول: "+error.message;return}
  await checkAdmin();
 }
+
 async function checkAdmin(){
  const {data:{user}}=await db.auth.getUser();
  if(!user)return;
  const {data,error}=await db.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();
- if(error||!data){await db.auth.signOut();document.getElementById("message").textContent="الحساب غير مسجل كمدير";return}
+ if(error||!data){
+  await db.auth.signOut();
+  message.textContent="الحساب غير مصرح له كمدير.";
+  return;
+ }
  document.getElementById("login").style.display="none";
  document.getElementById("app").style.display="block";
  await loadInstitutions();
 }
+
 async function loadInstitutions(){
  const list=document.getElementById("list");
  list.textContent="جارٍ التحميل...";
  const {data,error}=await db.from("institutions").select("id,name,type").order("id",{ascending:false});
  if(error){list.textContent="خطأ: "+error.message;return}
  list.replaceChildren();
- if(!data.length){list.textContent="لا توجد مؤسسات";return}
+ if(!data.length){list.textContent="لا توجد مؤسسات.";return}
  data.forEach(item=>{
-  const div=document.createElement("div");div.className="item";
-  const title=document.createElement("strong");title.textContent=item.name||"";
-  const typ=document.createElement("p");typ.textContent=item.type||"";
-  const edit=document.createElement("button");edit.className="edit";edit.textContent="تعديل";
-  edit.onclick=()=>{document.getElementById("name").value=item.name||"";document.getElementById("type").value=item.type||"";document.getElementById("editId").value=item.id};
-  const del=document.createElement("button");del.className="delete";del.textContent="حذف";
+  const div=document.createElement("div");
+  div.className="item";
+  const title=document.createElement("strong");
+  title.textContent=item.name||"";
+  const typ=document.createElement("p");
+  typ.textContent=item.type||"";
+  const edit=document.createElement("button");
+  edit.className="edit";
+  edit.textContent="تعديل";
+  edit.onclick=()=>{
+   document.getElementById("name").value=item.name||"";
+   document.getElementById("type").value=item.type||"";
+   document.getElementById("editId").value=item.id;
+  };
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="حذف";
   del.onclick=()=>deleteInstitution(item.id);
-  div.append(title,typ,edit,del);list.append(div);
+  div.append(title,typ,edit,del);
+  list.append(div);
  });
 }
+
 async function saveInstitution(){
  const name=document.getElementById("name").value.trim();
  const type=document.getElementById("type").value.trim();
  const id=document.getElementById("editId").value;
  if(!name){alert("اكتب اسم المؤسسة");return}
  const result=id
- ? await db.from("institutions").update({name,type}).eq("id",id)
- : await db.from("institutions").insert({name,type});
- if(result.error){alert("خطأ في الحفظ: "+result.error.message);return}
+  ? await db.from("institutions").update({name,type}).eq("id",id)
+  : await db.from("institutions").insert({name,type});
+ if(result.error){alert(result.error.message);return}
  document.getElementById("name").value="";
  document.getElementById("type").value="";
  document.getElementById("editId").value="";
- await loadInstitutions();alert("تم الحفظ");
+ await loadInstitutions();
+ alert("تم الحفظ");
 }
+
 async function deleteInstitution(id){
- if(!confirm("تأكيد حذف المؤسسة؟"))return;
+ if(!confirm("هل تريد حذف المؤسسة؟"))return;
  const {error}=await db.from("institutions").delete().eq("id",id);
  if(error){alert(error.message);return}
  await loadInstitutions();
 }
-async function logoutUser(){await db.auth.signOut();location.reload()}
-(async()=>{
- const {data:{session}}=await db.auth.getSession();
- if(session)await checkAdmin();
-})();
+
+async function logoutUser(){
+ await db.auth.signOut();
+ location.reload();
+}
+
+if(start()){
+ db.auth.getSession().then(({data})=>{
+  if(data.session)checkAdmin();
+ });
+}
 </script>
 </body>
 </html>
-```
