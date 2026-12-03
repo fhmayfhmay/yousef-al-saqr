@@ -1,154 +1,25 @@
-تمام. هذا الكود الجديد كاملًا. سيضيف إدارة المؤسسات: إضافة مؤسسة، تعديل اسمها، حذفها، واختيارها عند إضافة سجل.
+هذا هو الكود الجديد الكامل الذي أرسلته لك لإدارة المؤسسات، وليس الكود القديم.
 
-استبدل الكود المحدد بهذا الكود:
+ارجع لرسالتي السابقة مباشرة، وانسخ الكود الموجود داخل المربع الذي يبدأ بـ:
 
 ```html
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>يوسف الصقر | إدارة المؤسسات</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f6f3;color:#18382b}
-header{background:#075b3c;color:white;padding:22px;text-align:center}
-main{max-width:850px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 14px #0000000d}
-h2{color:#075b3c}
-input,select,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd8d0;border-radius:8px;font-size:16px}
-button{background:#075b3c;color:white;border:0;font-weight:bold;cursor:pointer}
-.gold{background:#b68a32}
-.red{background:#a83232}
-.item{background:#f2f6f3;padding:12px;border-radius:8px;margin:8px 0}
-.actions{display:flex;gap:7px}
-.actions button{flex:1}
-small{color:#65756b}
-</style>
-</head>
-<body>
-<header>
-<h1>يوسف الصقر</h1>
-<div>نظام إدارة المؤسسات والتسجيلات</div>
-</header>
-<main>
-<section class="card" id="login">
-<h2>دخول المدير التجريبي</h2>
-<input id="user" placeholder="اسم المستخدم">
-<input id="pass" type="password" placeholder="كلمة المرور">
-<button onclick="login()">دخول</button>
-<small>واجهة تجريبية ببيانات وهمية فقط.</small>
-</section>
+```
 
-<div id="panel" hidden>
-<section class="card">
-<h2>إدارة المؤسسات</h2>
-<input id="newInstitution" placeholder="اكتب اسم المؤسسة">
-<button class="gold" onclick="addInstitution()">إضافة مؤسسة</button>
-<div id="institutionList"></div>
-</section>
+وينتهي بـ:
 
-<section class="card">
-<h2>إضافة سجل تجريبي</h2>
-<input id="name" placeholder="اسم تجريبي">
-<select id="institutionSelect"></select>
-<input id="date" type="date">
-<button onclick="addRecord()">حفظ السجل</button>
-</section>
-
-<section class="card">
-<h2>البحث في السجلات</h2>
-<input id="search" placeholder="ابحث بالاسم أو المؤسسة" oninput="showRecords()">
-<div id="records"></div>
-</section>
-<button onclick="logout()">تسجيل الخروج</button>
-</div>
-</main>
-
-<script>
-let institutions=["مؤسسة تجريبية أ","مؤسسة تجريبية ب"];
-let records=[
-{name:"مثال تجريبي 1",institution:"مؤسسة تجريبية أ",date:"2026-01-10"},
-{name:"مثال تجريبي 2",institution:"مؤسسة تجريبية ب",date:"2026-02-15"}
-];
-
-function login(){
-if(user.value==="demo"&&pass.value==="demo123"){
-document.getElementById("login").hidden=true;
-document.getElementById("panel").hidden=false;
-renderAll();
-}else alert("بيانات الدخول التجريبية: demo / demo123");
-}
-
-function addInstitution(){
-let name=newInstitution.value.trim();
-if(!name)return alert("اكتب اسم المؤسسة");
-if(institutions.includes(name))return alert("المؤسسة موجودة بالفعل");
-institutions.push(name);
-newInstitution.value="";
-renderAll();
-}
-
-function renameInstitution(index){
-let name=prompt("اكتب الاسم الجديد",institutions[index]);
-if(!name||!name.trim())return;
-let old=institutions[index];
-institutions[index]=name.trim();
-records.forEach(r=>{if(r.institution===old)r.institution=name.trim()});
-renderAll();
-}
-
-function deleteInstitution(index){
-let name=institutions[index];
-if(records.some(r=>r.institution===name))
-return alert("لا يمكن حذف مؤسسة مرتبطة بسجلات. احذف سجلاتها التجريبية أولاً.");
-if(!confirm("هل تريد حذف المؤسسة؟"))return;
-institutions.splice(index,1);
-renderAll();
-}
-
-function addRecord(){
-let name=document.getElementById("name").value.trim();
-let institution=document.getElementById("institutionSelect").value;
-let date=document.getElementById("date").value;
-if(!name||!institution||!date)return alert("أكمل جميع الحقول");
-records.push({name,institution,date});
-document.getElementById("name").value="";
-document.getElementById("date").value="";
-showRecords();
-}
-
-function showRecords(){
-let q=document.getElementById("search").value.trim().toLowerCase();
-let found=records.filter(r=>(r.name+" "+r.institution).toLowerCase().includes(q));
-document.getElementById("records").innerHTML=found.length?
-found.map(r=>`<div class="item"><b>${safe(r.name)}</b><br>${safe(r.institution)}<br>التاريخ: ${safe(r.date)}</div>`).join(""):"لا توجد نتائج";
-}
-
-function renderAll(){
-document.getElementById("institutionList").innerHTML=institutions.map((name,i)=>
-`<div class="item"><b>${safe(name)}</b><div class="actions"><button onclick="renameInstitution(${i})">تعديل</button><button class="red" onclick="deleteInstitution(${i})">حذف</button></div></div>`
-).join("")||"لا توجد مؤسسات";
-document.getElementById("institutionSelect").innerHTML=institutions.map(name=>
-`<option value="${safe(name)}">${safe(name)}</option>`).join("");
-showRecords();
-}
-
-function safe(s){
-return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function logout(){
-document.getElementById("panel").hidden=true;
-document.getElementById("login").hidden=false;
-document.getElementById("pass").value="";
-}
-</script>
+```html
 </body>
 </html>
 ```
 
-بعد اللصق اضغط Commit changes للحفظ.
+الصقه بدل الكود القديم في `login.html`.
 
-تنبيه: هذه نسخة اختبار؛ الإضافات والتعديلات لا تُحفظ بعد إغلاق الصفحة، ولا تستخدم فيها أسماء أو أرقام هويات حقيقية.
+بيانات الدخول التجريبية:
+
+* اسم المستخدم: `demo`
+
+* كلمة المرور: `demo123`
+
+لا تضغط حفظ قبل ما تتأكد أنك لصقت الكود كاملًا.
