@@ -1,58 +1,69 @@
-هذا أول كود لواجهة موقع يوسف الصقر. انسخ الكود كاملًا والصقه في المربع الكبير تحت `index.html`.
+تمام. انسخ الكود التالي كامل والصقه في المربع الفاضي. هاي نسخة تجريبية ببيانات وهمية فقط، وما بتخزّن بيانات حقيقية.
 
 ```html
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>يوسف الصقر - فحص التسجيل</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوسف الصقر - فحص تسجيل الأيتام</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  margin: 0;
-  padding: 20px;
-  text-align: center;
-}
-.container {
-  max-width: 420px;
-  margin: 50px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 3px 15px #ddd;
-}
-h1 { color: #14532d; }
-p { color: #555; line-height: 1.8; }
-input, button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 12px;
-  border-radius: 8px;
-  box-sizing: border-box;
-  font-size: 16px;
-}
-input { border: 1px solid #ccc; }
-button {
-  background: #15803d;
-  color: white;
-  border: none;
-}
-.note { font-size: 13px; color: #777; }
+body{font-family:Arial;background:#f2f5f8;margin:0;padding:20px;color:#222}
+main{max-width:600px;margin:auto}
+section{background:white;padding:20px;margin:15px 0;border-radius:12px}
+h1{text-align:center;color:#155b45}
+input,button{width:100%;box-sizing:border-box;padding:13px;margin-top:10px;border-radius:7px;border:1px solid #ccc;font-size:16px}
+button{background:#176b50;color:white;border:0;cursor:pointer}
+.note{background:#fff3cd;padding:12px;border-radius:8px;line-height:1.7}
+#result{line-height:2;margin-top:12px}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>يوسف الصقر</h1>
-  <h2>خدمة فحص تسجيل الأيتام</h2>
-  <p>مرحبًا بكم في منصة فحص التسجيل لدى المؤسسات.</p>
-  <p>سيتم تفعيل خدمة البحث بعد تجهيز قاعدة البيانات والتحقق من حماية بيانات الأوصياء والأطفال.</p>
-  <p class="note">هذه نسخة تجريبية، ولا تُدخل أي بيانات شخصية حقيقية حاليًا.</p>
-</div>
+<main>
+<h1>يوسف الصقر</h1>
+<section>
+<h2>خدمة فحص تسجيل الأيتام</h2>
+<p>مرحبًا بكم في صفحة الفحص التجريبية.</p>
+<div class="note">هذه نسخة تجريبية ببيانات وهمية فقط. لا تدخل أي بيانات حقيقية للأطفال أو الأوصياء.</div>
+</section>
+
+<section>
+<h2>إدارة المؤسسات التجريبية</h2>
+<input id="institution" placeholder="اكتب اسم مؤسسة تجريبية">
+<button onclick="addInstitution()">إضافة المؤسسة</button>
+<div id="institutions"></div>
+</section>
+
+<section>
+<h2>بحث تجريبي</h2>
+<p>بيانات الاختبار: 123456789</p>
+<button onclick="searchTest()">عرض نتيجة الاختبار</button>
+<div id="result"></div>
+</section>
+</main>
+
+<script>
+let institutions=[];
+
+function addInstitution(){
+const field=document.getElementById("institution");
+const name=field.value.trim();
+if(!name){alert("اكتب اسم المؤسسة أولاً");return;}
+institutions.push(name);
+field.value="";
+document.getElementById("institutions").innerHTML=
+institutions.map(x=>"<p>• "+x+"</p>").join("");
+}
+
+function searchTest(){
+document.getElementById("result").innerHTML=
+institutions.length
+? "<strong>نتيجة الاختبار الوهمية:</strong><br>"+institutions.map(x=>"• "+x).join("<br>")
+: "أضف مؤسسة تجريبية أولاً.";
+}
+</script>
 </body>
 </html>
 ```
 
-بعد اللصق، لا تضغط الزر الأخضر قبل ما تخبرني.
+بعد اللصق، احكيلي لصقت، وبننتقل لخطوة الحفظ.
