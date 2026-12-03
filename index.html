@@ -1,4 +1,4 @@
-تمام. انسخ الكود التالي كامل والصقه في المربع الفاضي. هاي نسخة تجريبية ببيانات وهمية فقط، وما بتخزّن بيانات حقيقية.
+تمام. هسا الصق الكود الجديد كامل:
 
 ```html
 <!DOCTYPE html>
@@ -14,13 +14,17 @@ section{background:white;padding:20px;margin:15px 0;border-radius:12px}
 h1{text-align:center;color:#155b45}
 input,button{width:100%;box-sizing:border-box;padding:13px;margin-top:10px;border-radius:7px;border:1px solid #ccc;font-size:16px}
 button{background:#176b50;color:white;border:0;cursor:pointer}
+.delete{background:#b52d2d;width:auto;padding:8px 14px;margin-right:10px}
 .note{background:#fff3cd;padding:12px;border-radius:8px;line-height:1.7}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:8px 0}
+.item span{overflow-wrap:anywhere}
 #result{line-height:2;margin-top:12px}
 </style>
 </head>
 <body>
 <main>
 <h1>يوسف الصقر</h1>
+
 <section>
 <h2>خدمة فحص تسجيل الأيتام</h2>
 <p>مرحبًا بكم في صفحة الفحص التجريبية.</p>
@@ -36,7 +40,7 @@ button{background:#176b50;color:white;border:0;cursor:pointer}
 
 <section>
 <h2>بحث تجريبي</h2>
-<p>بيانات الاختبار: 123456789</p>
+<p>بيانات الاختبار الوهمية: 123456789</p>
 <button onclick="searchTest()">عرض نتيجة الاختبار</button>
 <div id="result"></div>
 </section>
@@ -45,25 +49,57 @@ button{background:#176b50;color:white;border:0;cursor:pointer}
 <script>
 let institutions=[];
 
+function renderInstitutions(){
+const area=document.getElementById("institutions");
+area.innerHTML="";
+institutions.forEach((name,index)=>{
+const item=document.createElement("div");
+item.className="item";
+const label=document.createElement("span");
+label.textContent=name;
+const button=document.createElement("button");
+button.className="delete";
+button.textContent="حذف";
+button.onclick=()=>deleteInstitution(index);
+item.append(label,button);
+area.appendChild(item);
+});
+}
+
 function addInstitution(){
 const field=document.getElementById("institution");
 const name=field.value.trim();
 if(!name){alert("اكتب اسم المؤسسة أولاً");return;}
 institutions.push(name);
 field.value="";
-document.getElementById("institutions").innerHTML=
-institutions.map(x=>"<p>• "+x+"</p>").join("");
+renderInstitutions();
+}
+
+function deleteInstitution(index){
+institutions.splice(index,1);
+renderInstitutions();
+document.getElementById("result").innerHTML="";
 }
 
 function searchTest(){
-document.getElementById("result").innerHTML=
-institutions.length
-? "<strong>نتيجة الاختبار الوهمية:</strong><br>"+institutions.map(x=>"• "+x).join("<br>")
-: "أضف مؤسسة تجريبية أولاً.";
+const result=document.getElementById("result");
+if(institutions.length===0){
+result.textContent="أضف مؤسسة تجريبية أولاً.";
+return;
+}
+result.innerHTML="";
+const heading=document.createElement("strong");
+heading.textContent="نتيجة الاختبار الوهمية:";
+result.appendChild(heading);
+institutions.forEach(name=>{
+const line=document.createElement("p");
+line.textContent="• "+name;
+result.appendChild(line);
+});
 }
 </script>
 </body>
 </html>
 ```
 
-بعد اللصق، احكيلي لصقت، وبننتقل لخطوة الحفظ.
+بعد اللصق، احكيلي لصقت.
