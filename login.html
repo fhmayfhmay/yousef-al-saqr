@@ -1,8 +1,6 @@
-نبدأ بالتنفيذ الآن. هذا ملف `login.html` الجديد، مربوط بقاعدة Supabase الحالية، ويحافظ على الهوية الخضراء والذهبية.
+يلا، هذا الكود الجديد كامل لصفحة تسجيل الدخول، بتصميم أخضر وذهبي، ومربوط بمشروع Supabase الحالي.
 
-هذه النسخة تشمل تسجيل دخول Supabase الحقيقي وإدارة المؤسسات (إضافة وتعديل وحذف وعرض). وتستخدم بيانات المؤسسات التجريبية فقط، ولا تتيح إدخال بيانات الأيتام أو هوياتهم.
-
-استبدل محتوى `login.html` بالكامل بالكود التالي:
+افتح `login.html`، امسح الكود القديم كله، والصق الكود التالي:
 
 ```html
 
@@ -11,247 +9,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>يوسف الصقر | إدارة المؤسسات</title>
+<title>يوسف الصقر | تسجيل الدخول</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f6f3;color:#18382b}
-header{background:#075b3c;color:white;padding:22px;text-align:center}
-main{max-width:850px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 14px #0001}
-h2{color:#075b3c}
-input,select,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd8d0;border-radius:8px;font-size:16px}
-button{background:#075b3c;color:white;border:0;font-weight:bold;cursor:pointer}
-.gold{background:#b68a32}
-.red{background:#a83232}
-.item{background:#f2f6f3;padding:12px;border-radius:8px;margin:8px 0}
-.actions{display:flex;gap:7px}
-.actions button{flex:1}
-small{color:#65756b}
-#status{padding:10px;border-radius:8px;background:#eef4ef;margin:10px 0}
+body{margin:0;background:#f1f6f2;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:white;width:100%;max-width:420px;padding:28px;border-radius:18px;box-shadow:0 8px 30px #0001;text-align:center}
+h1{color:#176b42;margin:0 0 8px}
+p{color:#777;margin-bottom:24px}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:9px;font-size:16px}
+button{width:100%;padding:14px;background:#176b42;color:white;border:0;border-radius:9px;font-size:17px;margin-top:14px;cursor:pointer}
+button:disabled{opacity:.6}
+#message{margin-top:18px;line-height:1.6;overflow-wrap:anywhere}
+.gold{color:#b58b28}
 </style>
 </head>
 <body>
-<header>
+<div class="card">
 <h1>يوسف الصقر</h1>
-<div>نظام إدارة المؤسسات</div>
-</header>
-<main>
-<section class="card" id="login">
-<h2>تسجيل دخول المدير</h2>
+<p class="gold">نظام إدارة المؤسسات</p>
 <input id="email" type="email" placeholder="البريد الإلكتروني">
 <input id="password" type="password" placeholder="كلمة المرور">
-<button id="loginBtn">دخول</button>
-<div id="loginStatus"></div>
-</section>
-
-<div id="panel" hidden>
-<section class="card">
-<h2>إدارة المؤسسات</h2>
-<input id="newInstitution" placeholder="اسم المؤسسة">
-<input id="newType" placeholder="نوع المؤسسة">
-<button class="gold" id="addBtn">إضافة مؤسسة</button>
-<div id="institutionList"></div>
-</section>
-<button id="logoutBtn" class="red">تسجيل الخروج</button>
+<button id="login">تسجيل الدخول</button>
+<div id="message"></div>
 </div>
-<div id="status">الموقع جاهز للاتصال بقاعدة البيانات.</div>
-</main>
 
 <script>
 const SUPABASE_URL = "https://nbkhsvgafvyeoarfoqrw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4p";
+const SUPABASE_KEY = "ضع_مفتاح_Publishable_الجديد_هنا";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $ = id => document.getElementById(id);
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-function message(text){
-  $("status").textContent=text;
-}
-function loginMessage(text){
-  $("loginStatus").textContent=text;
-}
+const message = document.getElementById("message");
+const button = document.getElementById("login");
 
-async function checkAdmin(){
-  const {data:{user}}=await db.auth.getUser();
-  if(!user) return false;
+button.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-  const {data,error}=await db.from("admins")
-    .select("user_id")
-    .eq("user_id",user.id)
-    .maybeSingle();
+  if (!email || !password) {
+    message.textContent = "اكتب البريد الإلكتروني وكلمة المرور";
+    return;
+  }
 
-  if(error) throw error;
-  return !!data;
-}
+  button.disabled = true;
+  message.textContent = "جارٍ التحقق من الحساب...";
 
-async function showPanel(){
-  try{
-    if(!(await checkAdmin())){
-      await db.auth.signOut();
-      $("login").hidden=false;
-      $("panel").hidden=true;
-      loginMessage("هذا الحساب غير مسجل كمدير للمشروع.");
-      return;
+  try {
+    const {data, error} = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    const {data: admin, error: adminError} = await client
+      .from("admins")
+      .select("user_id")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!admin) {
+      await client.auth.signOut();
+      throw new Error("هذا الحساب غير مسجل كمسؤول");
     }
-    $("login").hidden=true;
-    $("panel").hidden=false;
-    await loadInstitutions();
-    message("تم تسجيل الدخول.");
-  }catch(e){
-    message("تعذر التحقق من صلاحيات المدير: "+e.message);
+
+    message.textContent = "تم تسجيل الدخول بنجاح";
+    message.style.color = "green";
+    window.location.href = "index.html";
+
+  } catch (error) {
+    message.textContent = "تعذر الدخول: " + error.message;
+    message.style.color = "red";
+  } finally {
+    button.disabled = false;
   }
-}
-
-async function loadInstitutions(){
-  const {data,error}=await db.from("institutions")
-    .select("id,name,type")
-    .order("id",{ascending:true});
-
-  if(error){
-    message("تعذر تحميل المؤسسات: "+error.message);
-    return;
-  }
-
-  const list=$("institutionList");
-  list.replaceChildren();
-
-  if(!data.length){
-    list.textContent="لا توجد مؤسسات.";
-    return;
-  }
-
-  data.forEach(item=>{
-    const box=document.createElement("div");
-    box.className="item";
-
-    const title=document.createElement("b");
-    title.textContent=item.name||"بدون اسم";
-
-    const type=document.createElement("p");
-    type.textContent=item.type||"";
-
-    const actions=document.createElement("div");
-    actions.className="actions";
-
-    const edit=document.createElement("button");
-    edit.textContent="تعديل";
-    edit.onclick=()=>editInstitution(item);
-
-    const del=document.createElement("button");
-    del.textContent="حذف";
-    del.className="red";
-    del.onclick=()=>deleteInstitution(item.id);
-
-    actions.append(edit,del);
-    box.append(title,type,actions);
-    list.append(box);
-  });
-}
-
-async function addInstitution(){
-  const name=$("newInstitution").value.trim();
-  const type=$("newType").value.trim();
-
-  if(!name){
-    message("اكتب اسم المؤسسة أولاً.");
-    return;
-  }
-
-  const {error}=await db.from("institutions").insert({name,type});
-
-  if(error){
-    message("تعذرت الإضافة: "+error.message);
-    return;
-  }
-
-  $("newInstitution").value="";
-  $("newType").value="";
-  message("تمت إضافة المؤسسة.");
-  await loadInstitutions();
-}
-
-async function editInstitution(item){
-  const name=prompt("الاسم الجديد:",item.name);
-  if(name===null || !name.trim()) return;
-
-  const type=prompt("نوع المؤسسة:",item.type||"");
-  if(type===null) return;
-
-  const {error}=await db.from("institutions")
-    .update({name:name.trim(),type:type.trim()})
-    .eq("id",item.id);
-
-  if(error){
-    message("تعذر التعديل: "+error.message);
-    return;
-  }
-
-  message("تم تعديل المؤسسة.");
-  await loadInstitutions();
-}
-
-async function deleteInstitution(id){
-  if(!confirm("هل تريد حذف هذه المؤسسة؟")) return;
-
-  const {error}=await db.from("institutions")
-    .delete().eq("id",id);
-
-  if(error){
-    message("تعذر الحذف: "+error.message);
-    return;
-  }
-
-  message("تم الحذف.");
-  await loadInstitutions();
-}
-
-$("loginBtn").onclick=async()=>{
-  const email=$("email").value.trim();
-  const password=$("password").value;
-
-  if(!email||!password){
-    loginMessage("أدخل البريد الإلكتروني وكلمة المرور.");
-    return;
-  }
-
-  loginMessage("جارٍ تسجيل الدخول...");
-
-  const {error}=await db.auth.signInWithPassword({
-    email,password
-  });
-
-  if(error){
-    loginMessage("تعذر الدخول: "+error.message);
-    return;
-  }
-
-  await showPanel();
-};
-
-$("addBtn").onclick=addInstitution;
-
-$("logoutBtn").onclick=async()=>{
-  await db.auth.signOut();
-  $("panel").hidden=true;
-  $("login").hidden=false;
-  loginMessage("تم تسجيل الخروج.");
-};
-
-db.auth.getSession().then(async({data})=>{
-  if(data.session) await showPanel();
 });
 </script>
 </body>
 </html>
 ```
 
-بعد لصق الكود:
+مهم جدًا: لا تحفظه قبل استبدال عبارة `ضع_مفتاح_Publishable_الجديد_هنا` بمفتاح Publishable من Supabase. لا تضع المفتاح السري مطلقًا.
 
-* اضغط Commit changes.
-
-* اترك رسالة الحفظ كما هي.
-
-* اضغط تأكيد الحفظ.
-
-بعدها نختبر الموقع على الرابط المنشور، وإذا ظهرت مشكلة في صلاحيات قاعدة البيانات نعالجها بدل ما نغيّر الجداول من جديد.
+بعدها اضغط Commit changes.
