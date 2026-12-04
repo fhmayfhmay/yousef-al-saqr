@@ -1,42 +1,283 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>يوسف الصقر - البحث عن التسجيل</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{background:#000;color:#fff;font-family:Arial,sans-serif;margin:0;padding:15px;text-align:center}
-.main{border:2px solid #d4af37;border-radius:20px;padding:20px 15px;max-width:450px;margin:auto;background:#111}
-h1{color:#e8c33c;font-size:32px;margin:10px 0 5px}
-.sub{color:#e8c33c;font-size:20px;margin:5px 0 25px}
-h2{color:#e8c33c;font-size:26px;margin:15px 0}
-input{width:100%;padding:16px;border-radius:12px;border:2px solid #d4af37;background:#000;color:#fff;text-align:center;font-size:26px;outline:none}
-.btn-search{background:#e8c33c;color:#000;width:100%;padding:16px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:15px;cursor:pointer}
-#result{display:none;margin-top:15px;padding:16px;border-radius:12px;font-size:19px;line-height:1.9}
-.error{background:#5a0f0f !important}
-.success{background:#0a3a1a !important;border:1px solid #2ecc71}
-h3{color:#e8c33c;font-size:24px;margin-top:25px}
-.btn-wa{background:#22c55e;color:#fff;width:100%;padding:15px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:10px;cursor:pointer;display:block;text-decoration:none}
-.btn-phone{background:#c9a227;color:#000;width:100%;padding:15px;border:none;border-radius:12px;font-size:24px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
-.btn-insta{background:#ec4899;color:#fff;width:100%;padding:15px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
-.footer{color:#888;font-size:13px;margin-top:20px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يوسف الصقر - البحث عن التسجيل</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .main {
+            border: 2px solid #d4af37;
+            border-radius: 20px;
+            padding: 20px 15px;
+            max-width: 450px;
+            margin: auto;
+            background: #111;
+        }
+
+        h1 {
+            color: #e8c33c;
+            font-size: 32px;
+            margin: 10px 0 5px;
+        }
+
+        .sub {
+            color: #e8c33c;
+            font-size: 20px;
+            margin: 5px 0 25px;
+        }
+
+        h2 {
+            color: #e8c33c;
+            font-size: 26px;
+            margin: 15px 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid #d4af37;
+            background: #000;
+            color: #fff;
+            text-align: center;
+            font-size: 26px;
+            outline: none;
+        }
+
+        .btn-search {
+            background: #e8c33c;
+            color: #000;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        #result {
+            display: none;
+            margin-top: 15px;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            line-height: 2;
+            word-break: break-all;
+        }
+
+        .error {
+            background: #5a0f0f !important;
+        }
+
+        .success {
+            background: #0a3a1a !important;
+            border: 1px solid #2ecc71;
+        }
+
+        h3 {
+            color: #e8c33c;
+            font-size: 24px;
+            margin-top: 25px;
+        }
+
+        .btn-wa {
+            background: #22c55e;
+            color: #fff;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+
+        .btn-phone {
+            background: #c9a227;
+            color: #000;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 12px;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+
+        .btn-insta {
+            background: #ec4899;
+            color: #fff;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 12px;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer {
+            color: #888;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+    </style>
 </head>
+
 <body>
-<div class="main">
-<h1>🦅 يوسف الصقر</h1>
-<div class="sub">✨ لخدمتكم دائماً ✨</div>
-<h2>🔍 البحث عن التسجيل</h2>
-<input id="searchNum" type="text" placeholder="802718155" maxlength="9" inputmode="numeric">
-<button class="btn-search" onclick="search()">ابحث مع يوسف الصقر</button>
-<div id="result"></div>
-<h3>التواصل مع يوسف الصقر:</h3>
-<a class="btn-wa" href="https://wa.me/970595405711" target="_blank">💬 واتساب</a>
-<a class="btn-phone" href="tel:0595405711">📞 0595405711</a>
-<a class="btn-insta" href="https://instagram.com/yousef.al.saqr" target="_blank">📸 انستجرام</a>
-<div class="footer">يوسف الصقر © 2026 - لخدمتكم دائماً</div>
-</div>
-<script>
-const SUPABASE_URL = "https://wykyjncixwtd
+
+    <div class="main">
+
+        <h1>🦅 يوسف الصقر</h1>
+
+        <div class="sub">✨ لخدمتكم دائماً ✨</div>
+
+        <h2>🔍 البحث عن التسجيل</h2>
+
+        <input
+            id="searchNum"
+            type="text"
+            placeholder="802718155"
+            maxlength="9"
+            inputmode="numeric"
+        >
+
+        <button
+            class="btn-search"
+            id="searchBtn"
+            onclick="doSearch()"
+        >
+            ابحث مع يوسف الصقر
+        </button>
+
+        <div id="result"></div>
+
+        <h3>التواصل مع يوسف الصقر:</h3>
+
+        <a class="btn-wa" href="https://wa.me/970595405711" target="_blank">
+            💬 واتساب
+        </a>
+
+        <a class="btn-phone" href="tel:0595405711">
+            📞 0595405711
+        </a>
+
+        <a class="btn-insta" href="https://instagram.com/yousef.al.saqr" target="_blank">
+            📸 انستجرام
+        </a>
+
+        <div class="footer">
+            يوسف الصقر © 2026 - لخدمتكم دائماً
+        </div>
+
+    </div>
+
+    <script>
+
+        const SUPABASE_URL = "https://wykyjncixwtdptjtiabn.supabase.co";
+
+        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5a3lqZWNpeHd0ZHB0anRpYWJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjQ0NzEsImV4cCI6MjExMTkwMDQ3MX0.n5ALJN9q4Kv4nK8wCBhu7GXFjR8TE7Ph25nQhMTbboQ";
+
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        async function doSearch() {
+
+            const num = document.getElementById('searchNum').value.trim();
+
+            const result = document.getElementById('result');
+
+            result.style.display = 'block';
+            result.className = '';
+            result.innerText = 'جاري البحث...';
+
+            if (num.length !== 9) {
+                result.className = '';
+                result.classList.add('error');
+                result.innerText = 'اكتب رقم من 9 أرقام';
+                return;
+            }
+
+            try {
+
+                let r1 = await supabaseClient
+                    .from('beneficiary_records')
+                    .select('*')
+                    .eq('search_code', num)
+                    .maybeSingle();
+
+                let data = r1.data;
+
+                if (!data) {
+                    let r2 = await supabaseClient
+                        .from('beneficiary_records')
+                        .select('*')
+                        .eq('id_number', num)
+                        .maybeSingle();
+
+                    data = r2.data;
+                }
+
+                if (!data) {
+                    result.className = '';
+                    result.classList.add('error');
+                    result.innerText = 'لا يوجد تسجيل بهذا الرقم';
+                    return;
+                }
+
+                result.className = '';
+                result.classList.add('success');
+
+                result.innerHTML = `
+                    ✅ تم العثور على التسجيل
+                    <br><br>
+                    <b>الاسم:</b> ${data.full_name || data.name || '-'}
+                    <br>
+                    <b>رقم البحث:</b> ${data.search_code || '-'}
+                    <br>
+                    <b>التصفار:</b> ${data.tasfar || data.tasfiar || data.zero || data.safar || '-'}
+                    <br>
+                    <b>المؤسسة:</b> ${data.organization_name || data.institution || '-'}
+                `;
+
+            } catch (e) {
+                result.className = '';
+                result.classList.add('error');
+                result.innerText = 'خطأ عام: ' + e.message;
+            }
+        }
+
+        document.getElementById('searchBtn').addEventListener('click', doSearch);
+
+    </script>
+
+</body>
+</html>
