@@ -41,7 +41,7 @@ footer{text-align:center;padding:22px;color:#718078;font-size:13px}
   <button id="searchButton" onclick="searchRecord()">ابحث عن تسجيلك</button>
   <div id="result" aria-live="polite"></div>
  </section>
- <section class="card"><h3 class="search-title">تنبيه مهم</h3><div class="info">نتيجة البحث تعرض أسماء المؤسسات فقط. لا تشارك رقم البحث الخاص بك مع أشخاص غير موثوقين. ظهور اسم المؤسسة لا يُعد تأكيدًا نهائيًا لاستحقاق المساعدة.</div><div class="links"><a href="https://wa.me/+972595405711" target="_blank">تواصل واتساب</a><a href="https://www.instagram.com/eosefalskr/" target="_blank">إنستغرام</a></div></section>
+ <section class="card"><h3 class="search-title">تنبيه مهم</h3><div class="info">نتيجة البحث تعرض أسماء المؤسسات فقط. لا تشارك رقم البحث الخاص بك مع أشخاص غير موثوقين. ظهور اسم المؤسسة لا يُعد تأكيدًا نهائيًا لاستحقاق المساعدة.</div><div class="links"><a href="https://wa.me/972595405711" target="_blank">تواصل واتساب</a><a href="https://www.instagram.com/eosefalskr/" target="_blank">إنستغرام</a></div></section>
 </main>
 <footer>يوسف الصقر © جميع الحقوق محفوظة</footer>
 <script>
@@ -56,15 +56,21 @@ async function searchRecord(){
  if(!/^[0-9]{9}$/.test(code)){result.textContent="يرجى إدخال رقم بحث صحيح من 9 أرقام";return;}
  button.disabled=true;button.textContent="جارٍ البحث...";result.textContent="يرجى الانتظار...";
  try{
-  const {data,error}=await db.rpc("test_search_institutions",{p_code:code});
+  // جرب الدالة الأولى
+  let {data,error}=await db.rpc("test_search_institutions",{p_code:code});
+  // اذا الدالة الاولى مش موجودة، جرب اسم الدالة التاني
+  if(error && error.message.includes("does not exist")){
+    const r2 = await db.rpc("search_institutions",{p_code:code});
+    data = r2.data; error = r2.error;
+  }
   if(error) throw error;
   result.textContent="";
   if(!data||data.length===0){result.textContent="لم يتم العثور على تسجيل بهذا الرقم";return;}
   const title=document.createElement("h3");title.textContent="المؤسسات التي ظهر فيها التسجيل:";result.appendChild(title);
-  data.forEach(row=>{const item=document.createElement("div");item.className="item";item.textContent=row.institution_name;result.appendChild(item);});
+  data.forEach(row=>{const item=document.createElement("div");item.className="item";item.textContent=row.institution_name || JSON.stringify(row);result.appendChild(item);});
  }catch(error){
-  result.textContent="خطأ حقيقي: " + error.message;
-  console.log(error);
+  result.innerHTML = "خطأ حقيقي: " + error.message + "<br><small style='color:#888'>Code: " + (error.code||'') + "</small>";
+  console.log("FULL ERROR:", error);
  }finally{button.disabled=false;button.textContent="ابحث عن تسجيلك";}
 }
 </script>
