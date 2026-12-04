@@ -5,63 +5,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>يوسف الصقر | البحث عن التسجيل</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f7f2;color:#244331}
-header{background:#155b3b;color:white;text-align:center;padding:28px 15px}
-header h1{margin:0 0 10px;font-size:28px}
-header p{margin:0}
+body{margin:0;font-family:Arial;background:#f1f7f2;color:#244331}
+header{background:#155b3b;color:white;text-align:center;padding:25px}
 main{max-width:500px;margin:25px auto;padding:15px}
-.card{background:white;border-radius:16px;padding:22px;box-shadow:0 4px 15px #00000012;margin-bottom:18px}
+.card{background:white;border-radius:16px;padding:22px;box-shadow:0 4px 15px #0001}
 h2{text-align:center;color:#155b3b}
 input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:17px;text-align:center;margin:12px 0}
 button{width:100%;padding:14px;background:#155b3b;color:white;border:0;border-radius:9px;font-size:17px}
-#result{text-align:center;margin-top:15px;line-height:1.8}
-.links a{display:block;text-align:center;text-decoration:none;color:white;padding:13px;margin:10px 0;border-radius:9px;background:#155b3b}
-.links a:nth-child(2){background:#168b55}
-.links a:nth-child(3){background:#a34d83}
+#result{text-align:center;margin-top:18px;line-height:2}
+.item{background:#e7f4e9;padding:12px;border-radius:8px;margin:8px 0}
 footer{text-align:center;padding:20px;color:#666}
 </style>
 </head>
 <body>
 <header>
-<h1>🦅 يوسف الصقر</h1>
-<p>✨ لخدمتكم دائماً ✨</p>
+<h1>يوسف الصقر</h1>
+<p>البحث عن حالة التسجيل</p>
 </header>
-
 <main>
 <section class="card">
-<h2>🔍 البحث عن التسجيل</h2>
-<p style="text-align:center">يمكنك تقديم طلب للتحقق من حالة التسجيل.</p>
-<input id="nationalId" type="text" inputmode="numeric"
-placeholder="أدخل الرقم الوطني" maxlength="20">
-<button onclick="searchRecord()">ابحث مع يوسف الصقر</button>
+<h2>البحث عن التسجيل</h2>
+<p style="text-align:center">أدخل رقم البحث الخاص المكوّن من 9 أرقام</p>
+<input id="searchCode" inputmode="numeric" maxlength="9" placeholder="رقم البحث">
+<button onclick="searchRecord()">بحث</button>
 <div id="result"></div>
 </section>
-
-<section class="card">
-<h2>التواصل مع يوسف الصقر</h2>
-<div class="links">
-<a href="https://wa.me/972595405711">💬 واتساب</a>
-<a href="tel:0595405711">📞 0595405711</a>
-<a href="https://www.instagram.com/eosefalskr/" target="_blank">📸 انستقرام</a>
-</div>
-</section>
 </main>
-
 <footer>يوسف الصقر © جميع الحقوق محفوظة</footer>
-
 <script>
-function searchRecord(){
- const id=document.getElementById("nationalId").value.trim();
- const result=document.getElementById("result");
+const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
+const SUPABASE_KEY="ضع_مفتاح_Publishable_هنا";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
- if(!id){
-  result.textContent="يرجى إدخال الرقم الوطني";
+async function searchRecord(){
+ const code=document.getElementById("searchCode").value.trim();
+ const result=document.getElementById("result");
+ result.textContent="";
+
+ if(!/^[0-9]{9}$/.test(code)){
+  result.textContent="أدخل رقم بحث صحيحًا من 9 أرقام";
   return;
  }
 
- result.textContent="لحماية بيانات المستفيدين، يرجى التواصل عبر واتساب للتحقق من الطلب واستلام النتيجة بشكل خاص.";
+ result.textContent="جارٍ البحث...";
+
+ const {data,error}=await db.rpc(
+  "test_search_institutions",
+  {p_code:code}
+ );
+
+ if(error){
+  result.textContent="تعذر البحث حاليًا. يرجى المحاولة لاحقًا.";
+  return;
+ }
+
+ result.innerHTML="";
+
+ if(!data||data.length===0){
+  result.textContent="لم يتم العثور على تسجيل بهذا الرقم";
+  return;
+ }
+
+ const title=document.createElement("h3");
+ title.textContent="المؤسسات المسجل فيها:";
+ result.append(title);
+
+ data.forEach(row=>{
+  const item=document.createElement("div");
+  item.className="item";
+  item.textContent=row.institution_name;
+  result.append(item);
+ });
 }
 </script>
 </body>
