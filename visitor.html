@@ -4,24 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>يوسف الصقر | فحص وتوثيق التسجيل</title>
+<title>يوسف الصقر | البحث عن التسجيل</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f7f3;color:#234331}
-header{background:linear-gradient(135deg,#155b3b,#10452e);color:white;text-align:center;padding:28px 14px}
-header h1{margin:5px;font-size:29px}
+header{background:#155b3b;color:white;text-align:center;padding:25px 14px}
+header h1{margin:5px;font-size:27px}
 header p{margin:8px 0;color:#e8f1e9}
 .social{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
 .social a{background:#b18a32;color:white;text-decoration:none;padding:11px 20px;border-radius:8px;font-weight:bold}
 main{max-width:650px;margin:22px auto;padding:12px}
-.card{background:white;padding:20px;margin-bottom:16px;border-radius:13px;box-shadow:0 3px 12px #0000000c;border:1px solid #e5eee7}
+.card{background:white;padding:20px;margin-bottom:16px;border-radius:13px;box-shadow:0 3px 12px #0000000c}
 h2{color:#17613e;margin-top:0}
 p{line-height:1.9}
 .gold{color:#a47b25;font-weight:bold}
-input{width:100%;padding:14px;margin:8px 0 12px;border:1px solid #cbd9ce;border-radius:8px;font-size:17px;text-align:center}
+input{width:100%;padding:14px;margin:8px 0 12px;border:1px solid #ccd8cf;border-radius:8px;font-size:17px;text-align:center}
 .contact{display:block;text-align:center;background:#17613e;color:white;text-decoration:none;padding:14px;border-radius:9px;margin-top:12px;font-weight:bold;border:0;width:100%;font-size:16px;cursor:pointer}
 .whatsapp{background:#218b53}
-.note{background:#fff8e8;border-right:4px solid #b18a32;padding:12px;border-radius:7px}
+.contact:disabled{opacity:.6}
+.item{border:1px solid #dce5de;border-radius:8px;padding:12px;margin:10px 0}
+.item p{margin:5px 0}
+#result{margin-top:15px;line-height:1.8}
+.success{color:#17613e}
+.error{color:#a83232}
+.note{background:#fff8e8;padding:12px;border-radius:8px}
 footer{text-align:center;padding:20px;color:#64766a;font-size:13px}
 </style>
 </head>
@@ -41,27 +48,23 @@ footer{text-align:center;padding:20px;color:#64766a;font-size:13px}
 <section class="card">
 <h2>مرحبًا بكم</h2>
 <p>
-نقدم خدمات فحص ومراجعة بيانات التسجيل في المؤسسات،
-ومساعدة الأسر في متابعة طلبات التسجيل وتوثيقها.
+يمكنكم الاستعلام عن سجلات التسجيل التي تم رفعها إلى النظام باستخدام رقم البحث الخاص.
 </p>
-<p class="gold">تأكد من حالة التسجيل قبل تقديم طلب جديد لتجنب تكرار التسجيل.</p>
+<p class="gold">أدخل رقم البحث الخاص بك لمعرفة نتيجة التسجيل.</p>
 </section>
 
 <section class="card">
-<h2>فحص حالة التسجيل</h2>
-<p>
-أدخل رقم البحث الخاص بك، ثم تواصل معنا لطلب مراجعة النتيجة والتحقق من صاحب الطلب أو ولي أمر المستفيد.
-</p>
-
+<h2>البحث عن التسجيل</h2>
 <label for="searchCode">رقم البحث الخاص</label>
-<input id="searchCode" type="text" placeholder="أدخل رقم البحث الخاص">
+<input id="searchCode" type="text" placeholder="أدخل رقم البحث الخاص" autocomplete="off">
 
-<button class="contact whatsapp" onclick="requestCheck()">
-طلب فحص النتيجة عبر واتساب
+<button class="contact whatsapp" id="searchButton" onclick="searchRecords()">
+ابحث مع يوسف الصقر
 </button>
 
+<div id="result" aria-live="polite"></div>
 <p class="note">
-ملاحظة: إدخال رقم البحث لا يعرض بيانات المستفيد للعامة. تتم مراجعة النتائج بصورة خاصة وبعد التحقق المناسب.
+تظهر نتائج البحث المطابقة فقط، ولا يتم عرض رقم الهوية أو بيانات شخصية حساسة.
 </p>
 </section>
 
@@ -79,20 +82,10 @@ target="_blank" rel="noopener">
 </section>
 
 <section class="card">
-<h2>كيف يتم عرض نتائج الفحص؟</h2>
-<p>
-بعد التحقق من صاحب الطلب أو ولي أمر المستفيد ومراجعة البيانات،
-يمكن تزويده بأسماء المؤسسات المسجل لديها وتواريخ التسجيل بطريقة خاصة.
-</p>
-</section>
-
-<section class="card">
 <h2>خصوصية البيانات</h2>
 <p>
-لا تُعرض أسماء المستفيدين أو أرقام هوياتهم أو سجلات الأطفال للعامة.
-تتم مراجعة النتائج بصورة خاصة وبعد التحقق المناسب من صاحب الطلب أو ولي أمره.
+تتم حماية سجلات المستفيدين، ولا تظهر أرقام الهويات أو البيانات الشخصية الحساسة في نتائج الزوار.
 </p>
-<p>يرجى عدم إرسال وثائق الهوية أو بيانات الأطفال قبل التأكد من الجهة المسؤولة عن الطلب.</p>
 </section>
 
 </main>
@@ -102,14 +95,35 @@ target="_blank" rel="noopener">
 </footer>
 
 <script>
-function requestCheck(){
+/*
+البحث المباشر يحتاج وظيفة آمنة في قاعدة البيانات.
+لن نستخدم مفتاحًا سريًا في صفحة الزوار،
+ولن نفتح جدول المستفيدين للعامة.
+*/
+async function searchRecords(){
  const code=document.getElementById("searchCode").value.trim();
+ const result=document.getElementById("result");
+ const button=document.getElementById("searchButton");
+
  if(!code){
-  alert("يرجى إدخال رقم البحث الخاص");
+  result.className="error";
+  result.textContent="يرجى إدخال رقم البحث الخاص.";
   return;
  }
- const message="مرحبًا، أرغب في طلب فحص نتيجة التسجيل. سأقدم رقم البحث الخاص بعد بدء المحادثة والتحقق من الطلب.";
- window.open("https://wa.me/972595405711?text="+encodeURIComponent(message),"_blank");
+
+ button.disabled=true;
+ result.className="";
+ result.textContent="جارٍ تجهيز البحث الآمن...";
+
+ try{
+  result.className="error";
+  result.textContent="البحث المباشر لم يُفعّل بعد. يجب ربط الصفحة بوظيفة البحث الآمنة في قاعدة البيانات أولًا.";
+ }catch(error){
+  result.className="error";
+  result.textContent="تعذر تنفيذ البحث حاليًا.";
+ }finally{
+  button.disabled=false;
+ }
 }
 </script>
 
