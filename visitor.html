@@ -2,117 +2,132 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سجلات المستفيدين | يوسف الصقر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يوسف الصقر - البحث عن التسجيل</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;background:#f2f7f3;margin:0;padding:16px;color:#183b2a}
-header{background:#155b3b;color:#fff;padding:18px;border-radius:12px;text-align:center}
-main{max-width:850px;margin:18px auto}
-.card{background:white;padding:16px;border-radius:12px;margin:14px 0;box-shadow:0 2px 8px #0001}
-input,button{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border-radius:8px;font-size:16px}
-input{border:1px solid #bbb}
-button{border:0;background:#17613e;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#a77b22}
-button.danger{background:#a83232}
-.record{border:1px solid #ddd;padding:12px;border-radius:9px;margin:10px 0}
-.small{font-size:13px;color:#666}
-#app{display:none}
-.search-code{font-size:20px;font-weight:900;color:#155b3b;background:#fff8d6;border:1px dashed #D4AF37;padding:8px;border-radius:8px;text-align:center;margin:8px 0}
-.copy-btn{background:#D4AF37 !important;color:#000 !important}
+*{box-sizing:border-box}
+body{background:#000;color:#fff;font-family:Arial,sans-serif;margin:0;padding:15px;text-align:center}
+.main{border:2px solid #d4af37;border-radius:20px;padding:20px 15px;max-width:450px;margin:auto;background:#111}
+h1{color:#e8c33c;font-size:32px;margin:10px 0 5px}
+.sub{color:#e8c33c;font-size:20px;margin:5px 0 25px}
+h2{color:#e8c33c;font-size:26px;margin:15px 0}
+input{width:100%;padding:16px;border-radius:12px;border:2px solid #d4af37;background:#000;color:#fff;text-align:center;font-size:26px;outline:none}
+.btn-search{background:#e8c33c;color:#000;width:100%;padding:16px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:15px;cursor:pointer}
+#result{display:none;margin-top:15px;padding:16px;border-radius:12px;font-size:18px;line-height:2;word-break:break-all}
+.error{background:#5a0f0f !important}
+.success{background:#0a3a1a !important;border:1px solid #2ecc71}
+h3{color:#e8c33c;font-size:24px;margin-top:25px}
+.btn-wa{background:#22c55e;color:#fff;width:100%;padding:15px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:10px;cursor:pointer;display:block;text-decoration:none}
+.btn-phone{background:#c9a227;color:#000;width:100%;padding:15px;border:none;border-radius:12px;font-size:24px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
+.btn-insta{background:#ec4899;color:#fff;width:100%;padding:15px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
+.footer{color:#888;font-size:13px;margin-top:20px}
 </style>
 </head>
 <body>
-<header>
-<h2>يوسف الصقر</h2>
-<p>نظام إدارة سجلات المستفيدين</p>
-</header>
-
-<main>
-<div id="status" class="card">جارٍ التحقق من تسجيل الدخول...</div>
-
-<div id="app">
-<div class="card">
-<h3>البحث برقم الهوية</h3>
-<input id="searchId" placeholder="أدخل رقم الهوية التجريبي">
-<button onclick="searchRecords()">بحث</button>
-<div id="results"></div>
+<div class="main">
+<h1>🦅 يوسف الصقر</h1>
+<div class="sub">✨ لخدمتكم دائماً ✨</div>
+<h2>🔍 البحث عن التسجيل</h2>
+<input id="searchNum" type="text" placeholder="802718155" maxlength="9" inputmode="numeric">
+<button class="btn-search" id="searchBtn" onclick="doSearch()">ابحث مع يوسف الصقر</button>
+<div id="result"></div>
+<h3>التواصل مع يوسف الصقر:</h3>
+<a class="btn-wa" href="https://wa.me/970595405711" target="_blank" rel="noopener">💬 واتساب</a>
+<a class="btn-phone" href="tel:0595405711">📞 0595405711</a>
+<a class="btn-insta" href="https://instagram.com/yousef.al.saqr" target="_blank" rel="noopener">📸 انستجرام</a>
+<div class="footer">يوسف الصقر © 2026 - لخدمتكم دائماً</div>
 </div>
-
-<div class="card">
-<h3 id="formTitle">إضافة سجل جديد</h3>
-<input id="nationalId" placeholder="رقم الهوية">
-<input id="beneficiaryName" placeholder="اسم المستفيد">
-<input id="institutionName" placeholder="اسم المؤسسة">
-<label>تاريخ التسجيل</label>
-<input id="registrationDate" type="date">
-<label style="font-weight:bold;color:#155b3b">رقم البحث (9 أرقام - انتي بتحطيه)</label>
-<input id="searchCode" placeholder="مثال: 482910374" inputmode="numeric" maxlength="9">
-<input id="recordId" type="hidden">
-<button onclick="saveRecord()">حفظ السجل</button>
-<button class="secondary" onclick="clearForm()">تفريغ الحقول</button>
-</div>
-
-<button class="danger" onclick="logout()">تسجيل الخروج</button>
-</div>
-</main>
-
 <script>
 const SUPABASE_URL = "https://nbkhsvgafvyeoarfoqrw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let currentUser = null;
+async function doSearch(){
+  const input = document.getElementById('searchNum');
+  const num = input.value.trim()
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+  input.value = num;
 
-function message(text){
- document.getElementById("status").textContent = text;
-}
+  const result = document.getElementById('result');
+  const button = document.getElementById('searchBtn');
+  result.style.display='block';
+  result.className='';
+  result.innerText='جاري البحث...';
 
-async function start(){
- try{
-  const {data,error} = await db.auth.getUser();
-  if(error || !data.user){
-   message("يجب تسجيل الدخول أولاً من صفحة الدخول.");
-   return;
+  if(!/^[0-9]{9}$/.test(num)){
+    result.className='error';
+    result.innerText='اكتب رقم من 9 أرقام';
+    return;
   }
-  currentUser = data.user;
-  const {data:admin,error:adminError} = await db
-   .from("admins")
-   .select("user_id")
-   .eq("user_id",currentUser.id)
-   .maybeSingle();
-  if(adminError || !admin){
-   message("هذا الحساب غير مصرح له بالدخول.");
-   return;
-  }
-  document.getElementById("status").textContent = "تم التحقق من حساب المسؤول.";
-  document.getElementById("app").style.display = "block";
- }catch(e){
-  message("تعذر الاتصال. راجع إعدادات Supabase.");
- }
-}
 
-async function searchRecords(){
- const id = document.getElementById("searchId").value.trim();
- const results = document.getElementById("results");
- results.textContent = "";
- if(!id){
-  results.textContent = "أدخل رقم الهوية أولاً.";
-  return;
- }
- const {data,error} = await db
-  .from("beneficiary_records")
-  .select("id,national_id,beneficiary_name,institution_name,registration_date,search_code")
-  .eq("national_id",id)
-  .order("registration_date",{ascending:false});
- if(error){
-  results.textContent = "تعذر البحث: " + error.message;
-  return;
- }
- if(!data || data.length===0){
-  results.textContent = "لا توجد سجلات مطابقة.";
-  return;
- }
- data.forEach(r=>{
-  const item = document.createElement("div");
-  item.className = "record
+  button.disabled = true;
+  try{
+    const { data, error } = await supabaseClient.rpc(
+      'lookup_beneficiary_by_search_code',
+      { p_search_code: num }
+    );
+    if(error) throw error;
+
+    if(!data || data.length===0){
+      result.className='error';
+      result.innerText='لا يوجد تسجيل بهذا الرقم';
+      return;
+    }
+
+    result.className='success';
+    result.replaceChildren();
+
+    const heading=document.createElement('div');
+    heading.textContent='✅ تم العثور على التسجيل';
+    heading.style.fontWeight='bold';
+    result.appendChild(heading);
+
+    const name=document.createElement('div');
+    const nameLabel=document.createElement('b');
+    nameLabel.textContent='الاسم: ';
+    name.appendChild(nameLabel);
+    name.appendChild(document.createTextNode(data[0].beneficiary_name || '-'));
+    result.appendChild(name);
+
+    const title=document.createElement('div');
+    title.textContent='المؤسسات المسجل فيها:';
+    title.style.fontWeight='bold';
+    title.style.marginTop='10px';
+    result.appendChild(title);
+
+    data.forEach((record,index)=>{
+      const item=document.createElement('div');
+      item.style.background='#123c25';
+      item.style.border='1px solid #347a4d';
+      item.style.borderRadius='9px';
+      item.style.padding='8px';
+      item.style.margin='8px 0';
+
+      const institution=document.createElement('div');
+      institution.textContent=(index+1)+'. '+(record.institution_name || '-');
+      institution.style.fontWeight='bold';
+      item.appendChild(institution);
+
+      if(record.registration_date){
+        const date=document.createElement('div');
+        date.textContent='تاريخ التسجيل: '+record.registration_date;
+        item.appendChild(date);
+      }
+      result.appendChild(item);
+    });
+  }catch(e){
+    console.error('Search error:',e);
+    result.className='error';
+    result.innerText='خطأ في الاتصال. تأكد من تنفيذ كود الربط في Supabase.';
+  }finally{
+    button.disabled=false;
+  }
+}
+document.getElementById('searchNum').addEventListener('keydown',e=>{
+  if(e.key==='Enter') doSearch();
+});
+</script>
+</body>
+</html>
