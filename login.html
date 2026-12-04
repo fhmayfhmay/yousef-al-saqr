@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -57,7 +56,7 @@ button{border:0;background:#17613e;color:white;font-weight:bold}
 </main>
 <script>
 const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
-const SUPABASE_KEY="ضع_مفتاح_Publishable_الحقيقي_هنا";
+const SUPABASE_KEY="sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
 
 const message=document.getElementById("message");
 let db=null;
@@ -122,6 +121,7 @@ async function loadInstitutions(){
   del.className="delete";
   del.textContent="حذف";
   del.onclick=()=>deleteInstitution(item.id);
+  div.append(title,typ,edit,del);
   div.append(title,typ,edit,del);
   list.append(div);
  });
