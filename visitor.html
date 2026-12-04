@@ -4,37 +4,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>يوسف الصقر | البحث عن التسجيل</title>
+<title>يوسف الصقر | فحص التسجيل</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f7f2;color:#244331}
-header{background:#155b3b;color:white;text-align:center;padding:25px}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f7f2;color:#244331;
+}
+header{
+ background:linear-gradient(135deg,#10472f,#218052);
+ color:white;text-align:center;padding:30px 15px;
+ border-radius:0 0 25px 25px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:10px 0 0;font-size:15px}
 main{max-width:500px;margin:25px auto;padding:15px}
-.card{background:white;border-radius:16px;padding:22px;box-shadow:0 4px 15px #0001}
-h2{text-align:center;color:#155b3b}
-input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:17px;text-align:center;margin:12px 0}
-button{width:100%;padding:14px;background:#155b3b;color:white;border:0;border-radius:9px;font-size:17px}
+.card{
+ background:white;border-radius:18px;padding:23px;
+ box-shadow:0 5px 20px #00000012;margin-bottom:18px;
+}
+.welcome{text-align:center}
+.welcome h2{color:#155b3b;margin-top:0}
+.welcome p{line-height:1.9;color:#607267}
+.search-title{
+ text-align:center;color:#155b3b;margin-top:0;
+}
+.search-description{
+ text-align:center;line-height:1.8;color:#66766c;
+}
+input{
+ width:100%;padding:15px;border:1px solid #cbd9ce;
+ border-radius:10px;font-size:18px;text-align:center;
+ margin:12px 0;outline:none;
+}
+input:focus{border-color:#218052}
+button{
+ width:100%;padding:15px;background:#155b3b;
+ color:white;border:0;border-radius:10px;
+ font-size:17px;font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.6}
 #result{text-align:center;margin-top:18px;line-height:2}
-.item{background:#e7f4e9;padding:12px;border-radius:8px;margin:8px 0}
-footer{text-align:center;padding:20px;color:#666}
+.item{
+ background:#e7f4e9;padding:12px;border-radius:9px;
+ margin:8px 0;color:#155b3b;
+}
+.info{
+ background:#f5f8f5;border-right:4px solid #218052;
+ padding:13px;border-radius:8px;line-height:1.9;
+ font-size:14px;color:#53675a;
+}
+.links{display:flex;gap:10px;margin-top:15px}
+.links a{
+ flex:1;text-align:center;text-decoration:none;
+ color:white;background:#218052;padding:13px 5px;
+ border-radius:9px;font-size:14px;
+}
+footer{text-align:center;padding:22px;color:#718078;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>يوسف الصقر</h1>
-<p>البحث عن حالة التسجيل</p>
+ <h1>يوسف الصقر</h1>
+ <p>خدمة فحص حالة التسجيل</p>
 </header>
+
 <main>
-<section class="card">
-<h2>البحث عن التسجيل</h2>
-<p style="text-align:center">أدخل رقم البحث الخاص المكوّن من 9 أرقام</p>
-<input id="searchCode" inputmode="numeric" maxlength="9" placeholder="رقم البحث">
-<button onclick="searchRecord()">بحث</button>
-<div id="result"></div>
-</section>
+
+ <section class="card welcome">
+  <h2>مرحبًا بكم</h2>
+  <p>
+   من خلال هذه الصفحة يمكنك فحص حالة التسجيل
+   ومعرفة المؤسسات التي يظهر فيها تسجيلك.
+  </p>
+ </section>
+
+ <section class="card">
+  <h2 class="search-title">ابحث عن تسجيلك</h2>
+  <p class="search-description">
+   أدخل رقم البحث الخاص المكوّن من 9 أرقام
+   لمعرفة نتيجة الفحص.
+  </p>
+
+  <input
+   id="searchCode"
+   inputmode="numeric"
+   maxlength="9"
+   placeholder="أدخل رقم البحث هنا"
+   autocomplete="off"
+  >
+
+  <button id="searchButton" onclick="searchRecord()">
+   ابحث عن تسجيلك
+  </button>
+
+  <div id="result" aria-live="polite"></div>
+ </section>
+
+ <section class="card">
+  <h3 class="search-title">تنبيه مهم</h3>
+  <div class="info">
+   نتيجة البحث تعرض أسماء المؤسسات فقط.
+   لا تشارك رقم البحث الخاص بك مع أشخاص غير موثوقين.
+   ظهور اسم المؤسسة لا يُعد تأكيدًا نهائيًا لاستحقاق المساعدة.
+  </div>
+  <div class="links">
+   <a href="https://wa.me/+972595405711" target="_blank">تواصل واتساب</a>
+   <a href="https://www.instagram.com/eosefalskr/" target="_blank">إنستغرام</a>
+  </div>
+ </section>
+
 </main>
-<footer>يوسف الصقر © جميع الحقوق محفوظة</footer>
+
+<footer>
+ يوسف الصقر © جميع الحقوق محفوظة
+</footer>
+
 <script>
 const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
 const SUPABASE_KEY="ضع_مفتاح_Publishable_هنا";
@@ -43,43 +130,53 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 async function searchRecord(){
  const code=document.getElementById("searchCode").value.trim();
  const result=document.getElementById("result");
+ const button=document.getElementById("searchButton");
+
  result.textContent="";
 
  if(!/^[0-9]{9}$/.test(code)){
-  result.textContent="أدخل رقم بحث صحيحًا من 9 أرقام";
+  result.textContent="يرجى إدخال رقم بحث صحيح من 9 أرقام";
   return;
  }
 
- result.textContent="جارٍ البحث...";
+ button.disabled=true;
+ button.textContent="جارٍ البحث...";
+ result.textContent="يرجى الانتظار...";
 
- const {data,error}=await db.rpc(
-  "test_search_institutions",
-  {p_code:code}
- );
+ try{
+  const {data,error}=await db.rpc(
+   "test_search_institutions",
+   {p_code:code}
+  );
 
- if(error){
-  result.textContent="تعذر البحث حاليًا. يرجى المحاولة لاحقًا.";
-  return;
+  if(error) throw error;
+
+  result.textContent="";
+
+  if(!data||data.length===0){
+   result.textContent="لم يتم العثور على تسجيل بهذا الرقم";
+   return;
+  }
+
+  const title=document.createElement("h3");
+  title.textContent="المؤسسات التي ظهر فيها التسجيل:";
+  result.appendChild(title);
+
+  data.forEach(row=>{
+   const item=document.createElement("div");
+   item.className="item";
+   item.textContent=row.institution_name;
+   result.appendChild(item);
+  });
+
+ }catch(error){
+  result.textContent="البحث غير متاح حاليًا. يرجى المحاولة لاحقًا.";
+ }finally{
+  button.disabled=false;
+  button.textContent="ابحث عن تسجيلك";
  }
-
- result.innerHTML="";
-
- if(!data||data.length===0){
-  result.textContent="لم يتم العثور على تسجيل بهذا الرقم";
-  return;
- }
-
- const title=document.createElement("h3");
- title.textContent="المؤسسات المسجل فيها:";
- result.append(title);
-
- data.forEach(row=>{
-  const item=document.createElement("div");
-  item.className="item";
-  item.textContent=row.institution_name;
-  result.append(item);
- });
 }
 </script>
+
 </body>
 </html>
