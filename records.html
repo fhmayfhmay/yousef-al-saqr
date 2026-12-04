@@ -29,7 +29,7 @@ h3{color:#e8c33c;font-size:24px;margin-top:25px}
 <h1>🦅 يوسف الصقر</h1>
 <div class="sub">✨ لخدمتكم دائماً ✨</div>
 <h2>🔍 البحث عن التسجيل</h2>
-<input id="searchNum" type="text" placeholder="تصفار" maxlength="9" inputmode="numeric">
+<input id="searchNum" type="text" placeholder="802718155" maxlength="9" inputmode="numeric">
 <button class="btn-search" id="searchBtn" onclick="doSearch()">ابحث مع يوسف الصقر</button>
 <div id="result"></div>
 <h3>التواصل مع يوسف الصقر:</h3>
@@ -39,6 +39,7 @@ h3{color:#e8c33c;font-size:24px;margin-top:25px}
 <div class="footer">يوسف الصقر © 2026 - لخدمتكم دائماً</div>
 </div>
 <script>
+/* نفس مشروع Supabase المستخدم في لوحة المدير */
 const SUPABASE_URL = "https://nbkhsvgafvyeoarfoqrw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -58,12 +59,13 @@ async function doSearch(){
 
   if(!/^[0-9]{9}$/.test(num)){
     result.className='error';
-    result.innerText='اكتب رقم بحث مكوّناً من 9 أرقام';
+    result.innerText='اكتب رقم من 9 أرقام';
     return;
   }
 
   button.disabled = true;
   try{
+    /* يبحث برقم البحث الذي يضعه المدير، ولا يبحث برقم الهوية */
     const { data, error } = await supabaseClient.rpc(
       'lookup_beneficiary_by_search_code',
       { p_search_code: num }
@@ -85,17 +87,17 @@ async function doSearch(){
     result.appendChild(heading);
 
     const name=document.createElement('div');
-    const nameLabel=document.createElement('b');
-    nameLabel.textContent='الاسم: ';
-    name.appendChild(nameLabel);
+    const label=document.createElement('b');
+    label.textContent='الاسم: ';
+    name.appendChild(label);
     name.appendChild(document.createTextNode(data[0].beneficiary_name || '-'));
     result.appendChild(name);
 
-    const listTitle=document.createElement('div');
-    listTitle.textContent='المؤسسات المسجل فيها:';
-    listTitle.style.fontWeight='bold';
-    listTitle.style.marginTop='10px';
-    result.appendChild(listTitle);
+    const institutionTitle=document.createElement('div');
+    institutionTitle.textContent='المؤسسات المسجل فيها:';
+    institutionTitle.style.fontWeight='bold';
+    institutionTitle.style.marginTop='10px';
+    result.appendChild(institutionTitle);
 
     data.forEach((record,index)=>{
       const item=document.createElement('div');
@@ -113,7 +115,6 @@ async function doSearch(){
       if(record.registration_date){
         const date=document.createElement('div');
         date.textContent='تاريخ التسجيل: '+record.registration_date;
-        date.style.fontSize='15px';
         item.appendChild(date);
       }
       result.appendChild(item);
@@ -121,7 +122,7 @@ async function doSearch(){
   }catch(e){
     console.error('Search error:',e);
     result.className='error';
-    result.innerText='خطأ في الاتصال بالبحث. تأكد من تنفيذ إعداد قاعدة البيانات في Supabase.';
+    result.innerText='خطأ في الاتصال. تأكد من تنفيذ كود الربط في Supabase.';
   }finally{
     button.disabled=false;
   }
