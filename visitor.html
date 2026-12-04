@@ -1,49 +1,67 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>يوسف الصقر</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>يوسف الصقر | البحث عن التسجيل</title>
 <style>
-body{font-family:Arial;text-align:center;background:#111;color:#fff;padding:20px;margin:0}
-h1{color:#FFD700;font-size:32px;margin:10px 0}
-.box{background:#1e1e1e;max-width:450px;margin:auto;padding:22px;border-radius:20px;border:2px solid #D4AF37}
-input{width:100%;padding:13px;font-size:18px;text-align:center;border:2px solid #D4AF37;border-radius:12px;background:#000;color:#fff}
-.btn{width:100%;padding:13px;margin-top:12px;background:#FFD700;color:#000;border:none;border-radius:12px;font-size:18px;font-weight:900}
-a{display:block;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:10px;color:#fff}
-.wa{background:#25D366}.call{background:#D4AF37;color:#000}.insta{background:#E1306C}
-#result,#error{margin-top:15px;padding:12px;border-radius:12px;display:none;text-align:right}
-#result{background:#12331f;border:1px solid #FFD700}
-#error{background:#331212}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f7f2;color:#244331}
+header{background:#155b3b;color:white;text-align:center;padding:28px 15px}
+header h1{margin:0 0 10px;font-size:28px}
+header p{margin:0}
+main{max-width:500px;margin:25px auto;padding:15px}
+.card{background:white;border-radius:16px;padding:22px;box-shadow:0 4px 15px #00000012;margin-bottom:18px}
+h2{text-align:center;color:#155b3b}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:17px;text-align:center;margin:12px 0}
+button{width:100%;padding:14px;background:#155b3b;color:white;border:0;border-radius:9px;font-size:17px}
+#result{text-align:center;margin-top:15px;line-height:1.8}
+.links a{display:block;text-align:center;text-decoration:none;color:white;padding:13px;margin:10px 0;border-radius:9px;background:#155b3b}
+.links a:nth-child(2){background:#168b55}
+.links a:nth-child(3){background:#a34d83}
+footer{text-align:center;padding:20px;color:#666}
 </style>
 </head>
 <body>
+<header>
 <h1>🦅 يوسف الصقر</h1>
-<p style="color:#D4AF37">✨ لخدمتكم دائماً ✨</p>
-<div class="box">
-<h2 style="color:#FFD700">🔍 البحث عن التسجيل</h2>
-<input id="searchCode" placeholder="اكتب رقم البحث">
-<button class="btn" onclick="doSearch()">ابحث مع يوسف الصقر</button>
+<p>✨ لخدمتكم دائماً ✨</p>
+</header>
+
+<main>
+<section class="card">
+<h2>🔍 البحث عن التسجيل</h2>
+<p style="text-align:center">يمكنك تقديم طلب للتحقق من حالة التسجيل.</p>
+<input id="nationalId" type="text" inputmode="numeric"
+placeholder="أدخل الرقم الوطني" maxlength="20">
+<button onclick="searchRecord()">ابحث مع يوسف الصقر</button>
 <div id="result"></div>
-<div id="error"></div>
-<h3 style="color:#FFD700">التواصل مع يوسف الصقر:</h3>
-<a class="wa" href="https://wa.me/+972595405711">💬 واتساب</a>
-<a class="call" href="tel:0595405711">📞 0595405711</a>
-<a class="insta" href="https://www.instagram.com/eosefalskr">📸 انستقرام</a>
+</section>
+
+<section class="card">
+<h2>التواصل مع يوسف الصقر</h2>
+<div class="links">
+<a href="https://wa.me/972595405711">💬 واتساب</a>
+<a href="tel:0595405711">📞 0595405711</a>
+<a href="https://www.instagram.com/eosefalskr/" target="_blank">📸 انستقرام</a>
 </div>
+</section>
+</main>
+
+<footer>يوسف الصقر © جميع الحقوق محفوظة</footer>
+
 <script>
-const c=supabase.createClient("https://nbkhsvgafvyeoarfoqrw.supabase.co","sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH");
-async function doSearch(){
-let code=document.getElementById('searchCode').value.trim();
-let r=document.getElementById('result'),e=document.getElementById('error');
-r.style.display='none';e.style.display='none';
-if(!code){e.innerText="اكتب رقم البحث اولاً";e.style.display='block';return}
-let d=await c.rpc('search_beneficiary',{p_search_code:code});
-if(d.error||!d.data||d.data.length==0){e.innerText="لا يوجد تسجيل بهذا الرقم";e.style.display='block';return}
-let x=d.data[0];
-r.innerHTML="✅ تم العثور<br>الاسم: "+x.beneficiary_name+"<br>المؤسسة: "+x.institution_name+"<br>التاريخ: "+x.registration_date;
-r.style.display='block';
+function searchRecord(){
+ const id=document.getElementById("nationalId").value.trim();
+ const result=document.getElementById("result");
+
+ if(!id){
+  result.textContent="يرجى إدخال الرقم الوطني";
+  return;
+ }
+
+ result.textContent="لحماية بيانات المستفيدين، يرجى التواصل عبر واتساب للتحقق من الطلب واستلام النتيجة بشكل خاص.";
 }
 </script>
 </body>
