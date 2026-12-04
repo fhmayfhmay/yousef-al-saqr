@@ -6,27 +6,36 @@
 <title>يوسف الصقر</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;text-align:center;padding:20px;background:#f5f5f5}
-.card{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
-input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;font-size:16px;box-sizing:border-box}
-button{background:#25D366;color:white;border:none;font-weight:bold;cursor:pointer}
-#msg{color:green;font-weight:bold}
+*{box-sizing:border-box}
+body{background:#121212;color:#fff;font-family:Arial;margin:0;padding:15px;text-align:center}
+h1{color:#FFD700;font-size:34px;margin:10px 0}
+.subtitle{color:#FFD700;font-size:20px;margin-bottom:20px}
+.box{border:2px solid #C9A227;border-radius:20px;padding:20px;max-width:500px;margin:auto;background:#1a1a1a}
+h2{color:#FFD700;font-size:26px}
+input{width:100%;padding:16px;background:#000;color:#fff;border:2px solid #C9A227;border-radius:12px;font-size:24px;text-align:center;outline:none}
+.btn-gold{width:100%;padding:16px;background:#FFD700;color:#000;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:15px;cursor:pointer}
+#result{margin-top:15px;padding:15px;border-radius:12px;font-size:18px;display:none;background:#3a0a0a}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:20px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
+.whatsapp{background:#25D366;color:#fff}
+.phone{background:#C9A227;color:#000}
+.insta{background:#E1306C;color:#fff}
 </style>
 </head>
 <body>
-<div class="card">
-<h2>🦅 يوسف الصقر</h2>
-<p>سجل زيارتك</p>
-<input id="name" placeholder="اسمك الكريم">
-<input id="phone" placeholder="رقم جوالك" type="tel">
-<select id="type">
-<option value="زبون">زبون</option>
-<option value="مندوب">مندوب</option>
-<option value="صاحب محل">صاحب محل</option>
-<option value="آخر">آخر</option>
-</select>
-<button onclick="save()">تسجيل الزيارة ✅</button>
-<p id="msg"></p>
+
+<h1>🦅 يوسف الصقر</h1>
+<div class="subtitle">✨ لخدمتكم دائماً ✨</div>
+
+<div class="box">
+<h2>🔍 البحث عن التسجيل</h2>
+<input id="searchNum" placeholder="123456789" maxlength="9" inputmode="numeric">
+<button class="btn-gold" onclick="search()">ابحث مع يوسف الصقر</button>
+<div id="result"></div>
+
+<h2 style="margin-top:30px">التواصل مع يوسف الصقر:</h2>
+<a class="btn whatsapp" href="https://wa.me/970595405711" target="_blank">💬 واتساب</a>
+<a class="btn phone" href="tel:0595405711">📞 0595405711</a>
+<a class="btn insta" href="https://instagram.com/yousef.al.saqr" target="_blank">📸 انستقرام</a>
 </div>
 
 <script>
@@ -34,16 +43,15 @@ const SUPABASE_URL = "https://wykjncixwtdptjtiabb.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5a3lqY2l4d3RkcHRqdGlhYmIiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5NjMyNDQ3MSwiZXhwIjoyMTExOTAwNDcxfQ.n5ALJN9q4Kv4nK8wCBhu7GXFjR8TE7Ph25nQhMTbboQ";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-async function save(){
-  const name = document.getElementById('name').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const type = document.getElementById('type').value;
-  const msg = document.getElementById('msg');
-  if(!name || !phone){ msg.style.color='red'; msg.innerText='اكتب اسمك ورقمك اولاً'; return; }
-  msg.style.color='black'; msg.innerText='جاري التسجيل...';
-  const { error } = await supabaseClient.from('visitors').insert([{ name: name, phone: phone, type: type }]);
-  if(error){ msg.style.color='red'; msg.innerText='خطأ: ' + error.message; }
-  else { msg.style.color='green'; msg.innerText='تم التسجيل بنجاح ✅'; document.getElementById('name').value=''; document.getElementById('phone').value=''; }
+async function search(){
+  const num = document.getElementById('searchNum').value.trim();
+  const result = document.getElementById('result');
+  if(num.length !== 9){ result.style.display='block'; result.innerText='اكتب رقم من 9 أرقام'; return; }
+  result.style.display='block'; result.innerText='جاري البحث...';
+  const { data, error } = await supabaseClient.from('registrations').select('*').eq('search_number', num).single();
+  if(error || !data){ result.innerText='لا يوجد تسجيل بهذا الرقم'; return; }
+  result.style.background='#0a3a1a';
+  result.innerHTML = `الاسم: ${data.name || '-'}<br>الحالة: ${data.status || '-'}<br>المؤسسة: ${data.institution || '-'}`;
 }
 </script>
 </body>
