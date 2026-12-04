@@ -2,76 +2,48 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>يوسف الصقر | فحص التسجيل</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يوسف الصقر</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f7f2;color:#244331}
-header{background:linear-gradient(135deg,#10472f,#218052);color:white;text-align:center;padding:30px 15px;border-radius:0 0 25px 25px}
-header h1{margin:0;font-size:27px}
-header p{margin:10px 0 0;font-size:15px}
-main{max-width:500px;margin:25px auto;padding:15px}
-.card{background:white;border-radius:18px;padding:23px;box-shadow:0 5px 20px #00000012;margin-bottom:18px}
-.welcome{text-align:center}
-.welcome h2{color:#155b3b;margin-top:0}
-.welcome p{line-height:1.9;color:#607267}
-.search-title{text-align:center;color:#155b3b;margin-top:0}
-.search-description{text-align:center;line-height:1.8;color:#66766c}
-input{width:100%;padding:15px;border:1px solid #cbd9ce;border-radius:10px;font-size:18px;text-align:center;margin:12px 0;outline:none}
-input:focus{border-color:#218052}
-button{width:100%;padding:15px;background:#155b3b;color:white;border:0;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
-#result{text-align:center;margin-top:18px;line-height:2}
-.item{background:#e7f4e9;padding:12px;border-radius:9px;margin:8px 0;color:#155b3b}
-.info{background:#f5f8f5;border-right:4px solid #218052;padding:13px;border-radius:8px;line-height:1.9;font-size:14px;color:#53675a}
-.links{display:flex;gap:10px;margin-top:15px}
-.links a{flex:1;text-align:center;text-decoration:none;color:white;background:#218052;padding:13px 5px;border-radius:9px;font-size:14px}
-footer{text-align:center;padding:22px;color:#718078;font-size:13px}
+body{font-family:Arial;text-align:center;padding:20px;background:#f5f5f5}
+.card{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;font-size:16px;box-sizing:border-box}
+button{background:#25D366;color:white;border:none;font-weight:bold;cursor:pointer}
+#msg{color:green;font-weight:bold}
 </style>
 </head>
 <body>
-<header><h1>يوسف الصقر</h1><p>خدمة فحص حالة التسجيل</p></header>
-<main>
- <section class="card welcome"><h2>مرحبًا بكم</h2><p>من خلال هذه الصفحة يمكنك فحص حالة التسجيل ومعرفة المؤسسات التي يظهر فيها تسجيلك.</p></section>
- <section class="card">
-  <h2 class="search-title">ابحث عن تسجيلك</h2>
-  <p class="search-description">أدخل رقم البحث الخاص المكوّن من 9 أرقام لمعرفة نتيجة الفحص.</p>
-  <input id="searchCode" inputmode="numeric" maxlength="9" placeholder="أدخل رقم البحث هنا" autocomplete="off">
-  <button id="searchButton" onclick="searchRecord()">ابحث عن تسجيلك</button>
-  <div id="result" aria-live="polite"></div>
- </section>
- <section class="card"><h3 class="search-title">تنبيه مهم</h3><div class="info">نتيجة البحث تعرض أسماء المؤسسات فقط. لا تشارك رقم البحث الخاص بك مع أشخاص غير موثوقين. ظهور اسم المؤسسة لا يُعد تأكيدًا نهائيًا لاستحقاق المساعدة.</div><div class="links"><a href="https://wa.me/972595405711" target="_blank">تواصل واتساب</a><a href="https://www.instagram.com/eosefalskr/" target="_blank">إنستغرام</a></div></section>
-</main>
-<footer>يوسف الصقر © جميع الحقوق محفوظة</footer>
+<div class="card">
+<h2>🦅 يوسف الصقر</h2>
+<p>سجل زيارتك</p>
+<input id="name" placeholder="اسمك الكريم">
+<input id="phone" placeholder="رقم جوالك" type="tel">
+<select id="type">
+<option value="زبون">زبون</option>
+<option value="مندوب">مندوب</option>
+<option value="صاحب محل">صاحب محل</option>
+<option value="آخر">آخر</option>
+</select>
+<button onclick="save()">تسجيل الزيارة ✅</button>
+<p id="msg"></p>
+</div>
+
 <script>
-const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
-const SUPABASE_KEY="sb_publishable_Gx-IlqisW2-nMwGxpTx-aA_wGFEih4o";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-async function searchRecord(){
- const code=document.getElementById("searchCode").value.trim();
- const result=document.getElementById("result");
- const button=document.getElementById("searchButton");
- result.textContent="";
- if(!/^[0-9]{9}$/.test(code)){result.textContent="يرجى إدخال رقم بحث صحيح من 9 أرقام";return;}
- button.disabled=true;button.textContent="جارٍ البحث...";result.textContent="يرجى الانتظار...";
- try{
-  // جرب الدالة الأولى
-  let {data,error}=await db.rpc("test_search_institutions",{p_code:code});
-  // اذا الدالة الاولى مش موجودة، جرب اسم الدالة التاني
-  if(error && error.message.includes("does not exist")){
-    const r2 = await db.rpc("search_institutions",{p_code:code});
-    data = r2.data; error = r2.error;
-  }
-  if(error) throw error;
-  result.textContent="";
-  if(!data||data.length===0){result.textContent="لم يتم العثور على تسجيل بهذا الرقم";return;}
-  const title=document.createElement("h3");title.textContent="المؤسسات التي ظهر فيها التسجيل:";result.appendChild(title);
-  data.forEach(row=>{const item=document.createElement("div");item.className="item";item.textContent=row.institution_name || JSON.stringify(row);result.appendChild(item);});
- }catch(error){
-  result.innerHTML = "خطأ حقيقي: " + error.message + "<br><small style='color:#888'>Code: " + (error.code||'') + "</small>";
-  console.log("FULL ERROR:", error);
- }finally{button.disabled=false;button.textContent="ابحث عن تسجيلك";}
+const SUPABASE_URL = "https://wykjncixwtdptjtiabb.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5a3lqY2l4d3RkcHRqdGlhYmIiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5NjMyNDQ3MSwiZXhwIjoyMTExOTAwNDcxfQ.n5ALJN9q4Kv4nK8wCBhu7GXFjR8TE7Ph25nQhMTbboQ";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function save(){
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const type = document.getElementById('type').value;
+  const msg = document.getElementById('msg');
+  if(!name || !phone){ msg.style.color='red'; msg.innerText='اكتب اسمك ورقمك اولاً'; return; }
+  msg.style.color='black'; msg.innerText='جاري التسجيل...';
+  const { error } = await supabaseClient.from('visitors').insert([{ name: name, phone: phone, type: type }]);
+  if(error){ msg.style.color='red'; msg.innerText='خطأ: ' + error.message; }
+  else { msg.style.color='green'; msg.innerText='تم التسجيل بنجاح ✅'; document.getElementById('name').value=''; document.getElementById('phone').value=''; }
 }
 </script>
 </body>
