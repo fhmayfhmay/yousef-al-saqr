@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -19,6 +18,8 @@ button.danger{background:#a83232}
 .record{border:1px solid #ddd;padding:12px;border-radius:9px;margin:10px 0}
 .small{font-size:13px;color:#666}
 #app{display:none}
+.search-code{font-size:20px;font-weight:900;color:#155b3b;background:#fff8d6;border:1px dashed #D4AF37;padding:8px;border-radius:8px;text-align:center;margin:8px 0}
+.copy-btn{background:#D4AF37 !important;color:#000 !important}
 </style>
 </head>
 <body>
@@ -45,6 +46,8 @@ button.danger{background:#a83232}
 <input id="institutionName" placeholder="اسم المؤسسة">
 <label>تاريخ التسجيل</label>
 <input id="registrationDate" type="date">
+<label style="font-weight:bold;color:#155b3b">رقم البحث (9 أرقام - انتي بتحطيه)</label>
+<input id="searchCode" placeholder="مثال: 482910374" inputmode="numeric" maxlength="9">
 <input id="recordId" type="hidden">
 <button onclick="saveRecord()">حفظ السجل</button>
 <button class="secondary" onclick="clearForm()">تفريغ الحقول</button>
@@ -56,7 +59,7 @@ button.danger{background:#a83232}
 
 <script>
 const SUPABASE_URL = "https://nbkhsvgafvyeoarfoqrw.supabase.co";
-const SUPABASE_KEY = "ضع_مفتاح_PUBLISHABLE_الحالي_هنا";
+const SUPABASE_KEY = "sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
@@ -72,20 +75,16 @@ async function start(){
    message("يجب تسجيل الدخول أولاً من صفحة الدخول.");
    return;
   }
-
   currentUser = data.user;
-
   const {data:admin,error:adminError} = await db
    .from("admins")
    .select("user_id")
    .eq("user_id",currentUser.id)
    .maybeSingle();
-
   if(adminError || !admin){
    message("هذا الحساب غير مصرح له بالدخول.");
    return;
   }
-
   document.getElementById("status").textContent = "تم التحقق من حساب المسؤول.";
   document.getElementById("app").style.display = "block";
  }catch(e){
@@ -97,130 +96,23 @@ async function searchRecords(){
  const id = document.getElementById("searchId").value.trim();
  const results = document.getElementById("results");
  results.textContent = "";
-
  if(!id){
   results.textContent = "أدخل رقم الهوية أولاً.";
   return;
  }
-
  const {data,error} = await db
   .from("beneficiary_records")
-  .select("id,national_id,beneficiary_name,institution_name,registration_date")
+  .select("id,national_id,beneficiary_name,institution_name,registration_date,search_code")
   .eq("national_id",id)
   .order("registration_date",{ascending:false});
-
  if(error){
   results.textContent = "تعذر البحث: " + error.message;
   return;
  }
-
  if(!data || data.length===0){
   results.textContent = "لا توجد سجلات مطابقة.";
   return;
  }
-
  data.forEach(r=>{
   const item = document.createElement("div");
-  item.className = "record";
-
-  const details = document.createElement("p");
-  details.textContent =
-   "الاسم: " + r.beneficiary_name +
-   " | المؤسسة: " + r.institution_name +
-   " | التاريخ: " + r.registration_date;
-
-  const edit = document.createElement("button");
-  edit.textContent = "تعديل";
-  edit.className = "secondary";
-  edit.onclick = ()=>editRecord(r);
-
-  const del = document.createElement("button");
-  del.textContent = "حذف";
-  del.className = "danger";
-  del.onclick = ()=>deleteRecord(r.id);
-
-  item.append(details,edit,del);
-  results.appendChild(item);
- });
-}
-
-async function saveRecord(){
- const id = document.getElementById("nationalId").value.trim();
- const name = document.getElementById("beneficiaryName").value.trim();
- const institution = document.getElementById("institutionName").value.trim();
- const date = document.getElementById("registrationDate").value;
- const recordId = document.getElementById("recordId").value;
-
- if(!id || !name || !institution || !date){
-  alert("أكمل جميع الحقول.");
-  return;
- }
-
- const values = {
-  national_id:id,
-  beneficiary_name:name,
-  institution_name:institution,
-  registration_date:date,
-  created_by:currentUser.id
- };
-
- let result;
-
- if(recordId){
-  result = await db.from("beneficiary_records")
-   .update(values).eq("id",recordId);
- }else{
-  result = await db.from("beneficiary_records").insert(values);
- }
-
- if(result.error){
-  alert("لم يتم الحفظ: " + result.error.message);
-  return;
- }
-
- alert("تم حفظ السجل.");
- document.getElementById("searchId").value = id;
- clearForm();
- await searchRecords();
-}
-
-function editRecord(r){
- document.getElementById("recordId").value = r.id;
- document.getElementById("nationalId").value = r.national_id;
- document.getElementById("beneficiaryName").value = r.beneficiary_name;
- document.getElementById("institutionName").value = r.institution_name;
- document.getElementById("registrationDate").value = r.registration_date;
- document.getElementById("formTitle").textContent = "تعديل السجل";
- window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
-}
-
-async function deleteRecord(id){
- if(!confirm("هل تريد حذف هذا السجل؟")) return;
-
- const {error} = await db.from("beneficiary_records")
-  .delete().eq("id",id);
-
- if(error){
-  alert("تعذر الحذف: " + error.message);
-  return;
- }
-
- alert("تم الحذف.");
- await searchRecords();
-}
-
-function clearForm(){
- ["recordId","nationalId","beneficiaryName","institutionName","registrationDate"]
- .forEach(id=>document.getElementById(id).value="");
- document.getElementById("formTitle").textContent = "إضافة سجل جديد";
-}
-
-async function logout(){
- await db.auth.signOut();
- location.href = "login.html";
-}
-
-start();
-</script>
-</body>
-</html>
+  item.className = "record
