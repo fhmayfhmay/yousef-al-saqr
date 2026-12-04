@@ -3,56 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>يوسف الصقر</title>
+<title>البحث عن المستفيد</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{background:#121212;color:#fff;font-family:Arial;margin:0;padding:15px;text-align:center}
-h1{color:#FFD700;font-size:34px;margin:10px 0}
-.subtitle{color:#FFD700;font-size:20px;margin-bottom:20px}
-.box{border:2px solid #C9A227;border-radius:20px;padding:20px;max-width:500px;margin:auto;background:#1a1a1a}
-h2{color:#FFD700;font-size:26px}
-input{width:100%;padding:16px;background:#000;color:#fff;border:2px solid #C9A227;border-radius:12px;font-size:24px;text-align:center;outline:none}
-.btn-gold{width:100%;padding:16px;background:#FFD700;color:#000;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:15px;cursor:pointer}
-#result{margin-top:15px;padding:15px;border-radius:12px;font-size:18px;display:none;background:#3a0a0a}
-.btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:20px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
-.whatsapp{background:#25D366;color:#fff}
-.phone{background:#C9A227;color:#000}
-.insta{background:#E1306C;color:#fff}
+body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px;margin:0}
+.box{background:#1a1a1a;border:2px solid #d4af37;border-radius:15px;padding:25px;max-width:420px;margin:30px auto}
+h2{color:#d4af37;margin-bottom:5px}
+p{color:#ccc}
+input{width:92%;padding:14px;border-radius:10px;border:1px solid #d4af37;background:#000;color:#fff;text-align:center;font-size:19px;outline:none}
+button{background:#d4af37;color:#000;padding:13px 25px;border:none;border-radius:10px;font-size:19px;font-weight:bold;margin-top:15px;cursor:pointer;width:97%}
+#result{margin-top:20px;padding:15px;border-radius:10px;display:none;background:#222;font-size:18px;line-height:1.9;text-align:right}
+.success{background:#0a3a1a !important;border:1px solid #2ecc71}
 </style>
 </head>
 <body>
-
-<h1>🦅 يوسف الصقر</h1>
-<div class="subtitle">✨ لخدمتكم دائماً ✨</div>
-
 <div class="box">
-<h2>🔍 البحث عن التسجيل</h2>
-<input id="searchNum" placeholder="123456789" maxlength="9" inputmode="numeric">
-<button class="btn-gold" onclick="search()">ابحث مع يوسف الصقر</button>
+<h2>البحث عن المستفيد</h2>
+<p>اكتب رقم الهوية أو رقم البحث</p>
+<input id="searchNum" type="text" placeholder="مثال: 802718155" maxlength="9" inputmode="numeric">
+<br>
+<button onclick="search()">بحث</button>
 <div id="result"></div>
-
-<h2 style="margin-top:30px">التواصل مع يوسف الصقر:</h2>
-<a class="btn whatsapp" href="https://wa.me/970595405711" target="_blank">💬 واتساب</a>
-<a class="btn phone" href="tel:0595405711">📞 0595405711</a>
-<a class="btn insta" href="https://instagram.com/yousef.al.saqr" target="_blank">📸 انستقرام</a>
 </div>
 
 <script>
-const SUPABASE_URL = "https://wykjncixwtdptjtiabb.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5a3lqY2l4d3RkcHRqdGlhYmIiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5NjMyNDQ3MSwiZXhwIjoyMTExOTAwNDcxfQ.n5ALJN9q4Kv4nK8wCBhu7GXFjR8TE7Ph25nQhMTbboQ";
+// ⚠️ مهم: انقل الـ URL والـ KEY من الملف القديم وحطهم هون
+const SUPABASE_URL = "https://PUT_YOUR_URL_HERE.supabase.co";
+const SUPABASE_KEY = "PUT_YOUR_ANON_KEY_HERE";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function search(){
   const num = document.getElementById('searchNum').value.trim();
   const result = document.getElementById('result');
-  if(num.length !== 9){ result.style.display='block'; result.innerText='اكتب رقم من 9 أرقام'; return; }
-  result.style.display='block'; result.innerText='جاري البحث...';
-  const { data, error } = await supabaseClient.from('registrations').select('*').eq('search_number', num).single();
-  if(error || !data){ result.innerText='لا يوجد تسجيل بهذا الرقم'; return; }
-  result.style.background='#0a3a1a';
-  result.innerHTML = `الاسم: ${data.name || '-'}<br>الحالة: ${data.status || '-'}<br>المؤسسة: ${data.institution || '-'}`;
-}
-</script>
-</body>
-</html>
+  if(num.length !== 9){ result.style.display='block'; result.className=''; result.innerText='اكتب رقم من 9 أرقام'; return; }
+  result.style.display='block';
+  result.className='';
+  result.innerText='جاري البحث...';
+
+  // 1. جرب رقم البحث أولاً
+  let { data } = await supabaseClient.from('beneficiary_records').select('*').eq('search_code', num).maybeSingle();
+
+  // 2. إذا ما لقى، جرب رقم الهوية - هاي هي الإضافة الجديدة
+  if(!data){
+    let r2 = await supabaseClient.from('beneficiary_records').select('*').eq('id_number', num).maybe
