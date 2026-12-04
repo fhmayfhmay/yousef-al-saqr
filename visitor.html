@@ -3,46 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>البحث عن المستفيد</title>
+<title>يوسف الصقر - البحث عن التسجيل</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px;margin:0}
-.box{background:#1a1a1a;border:2px solid #d4af37;border-radius:15px;padding:25px;max-width:420px;margin:30px auto}
-h2{color:#d4af37;margin-bottom:5px}
-p{color:#ccc}
-input{width:92%;padding:14px;border-radius:10px;border:1px solid #d4af37;background:#000;color:#fff;text-align:center;font-size:19px;outline:none}
-button{background:#d4af37;color:#000;padding:13px 25px;border:none;border-radius:10px;font-size:19px;font-weight:bold;margin-top:15px;cursor:pointer;width:97%}
-#result{margin-top:20px;padding:15px;border-radius:10px;display:none;background:#222;font-size:18px;line-height:1.9;text-align:right}
+*{box-sizing:border-box}
+body{background:#000;color:#fff;font-family:Arial,sans-serif;margin:0;padding:15px;text-align:center}
+.main{border:2px solid #d4af37;border-radius:20px;padding:20px 15px;max-width:450px;margin:auto;background:#111}
+h1{color:#e8c33c;font-size:32px;margin:10px 0 5px}
+.sub{color:#e8c33c;font-size:20px;margin:5px 0 25px}
+h2{color:#e8c33c;font-size:26px;margin:15px 0}
+input{width:100%;padding:16px;border-radius:12px;border:2px solid #d4af37;background:#000;color:#fff;text-align:center;font-size:26px;outline:none}
+.btn-search{background:#e8c33c;color:#000;width:100%;padding:16px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:15px;cursor:pointer}
+#result{display:none;margin-top:15px;padding:16px;border-radius:12px;font-size:19px;line-height:1.9}
+.error{background:#5a0f0f !important}
 .success{background:#0a3a1a !important;border:1px solid #2ecc71}
+h3{color:#e8c33c;font-size:24px;margin-top:25px}
+.btn-wa{background:#22c55e;color:#fff;width:100%;padding:15px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:10px;cursor:pointer;display:block;text-decoration:none}
+.btn-phone{background:#c9a227;color:#000;width:100%;padding:15px;border:none;border-radius:12px;font-size:24px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
+.btn-insta{background:#ec4899;color:#fff;width:100%;padding:15px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
+.footer{color:#888;font-size:13px;margin-top:20px}
 </style>
 </head>
 <body>
-<div class="box">
-<h2>البحث عن المستفيد</h2>
-<p>اكتب رقم الهوية أو رقم البحث</p>
-<input id="searchNum" type="text" placeholder="مثال: 802718155" maxlength="9" inputmode="numeric">
-<br>
-<button onclick="search()">بحث</button>
+<div class="main">
+<h1>🦅 يوسف الصقر</h1>
+<div class="sub">✨ لخدمتكم دائماً ✨</div>
+
+<h2>🔍 البحث عن التسجيل</h2>
+<input id="searchNum" type="text" placeholder="802718155" maxlength="9" inputmode="numeric">
+<button class="btn-search" onclick="search()">ابحث مع يوسف الصقر</button>
 <div id="result"></div>
+
+<h3>التواصل مع يوسف الصقر:</h3>
+<a class="btn-wa" href="https://wa.me/970595405711" target="_blank">💬 واتساب</a>
+<a class="btn-phone" href="tel:0595405711">📞 0595405711</a>
+<a class="btn-insta" href="https://instagram.com/yousef.al.saqr" target="_blank">📸 انستجرام</a>
+
+<div class="footer">يوسف الصقر © 2026 - لخدمتكم دائماً</div>
 </div>
 
 <script>
-// ⚠️ مهم: انقل الـ URL والـ KEY من الملف القديم وحطهم هون
-const SUPABASE_URL = "https://PUT_YOUR_URL_HERE.supabase.co";
-const SUPABASE_KEY = "PUT_YOUR_ANON_KEY_HERE";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-async function search(){
-  const num = document.getElementById('searchNum').value.trim();
-  const result = document.getElementById('result');
-  if(num.length !== 9){ result.style.display='block'; result.className=''; result.innerText='اكتب رقم من 9 أرقام'; return; }
-  result.style.display='block';
-  result.className='';
-  result.innerText='جاري البحث...';
-
-  // 1. جرب رقم البحث أولاً
-  let { data } = await supabaseClient.from('beneficiary_records').select('*').eq('search_code', num).maybeSingle();
-
-  // 2. إذا ما لقى، جرب رقم الهوية - هاي هي الإضافة الجديدة
-  if(!data){
-    let r2 = await supabaseClient.from('beneficiary_records').select('*').eq('id_number', num).maybe
+// ⚠️ حط هون الـ URL والـ KEY تب
