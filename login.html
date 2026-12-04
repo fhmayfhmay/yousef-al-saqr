@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -29,6 +28,8 @@ button:disabled{opacity:.5}
 .success{background:#e1f4e7;color:#145b3b}
 .error{background:#fde7e7;color:#9a2525}
 hr{border:0;border-top:1px solid #e1e8e3;margin:18px 0}
+.search-code-box{background:#fff8e1;border:2px solid #a77b20}
+.search-code-box input{border-color:#a77b20;font-weight:bold;letter-spacing:2px;text-align:center;font-size:20px}
 </style>
 </head>
 <body>
@@ -97,6 +98,12 @@ hr{border:0;border-top:1px solid #e1e8e3;margin:18px 0}
 
 <label>تاريخ التسجيل</label>
 <input id="recordDate" type="date">
+
+<div class="card search-code-box" style="margin:12px 0;padding:14px">
+<label><b>⭐ رقم البحث (9 أرقام - انتي بتحطيه)</b></label>
+<input id="recordSearchCode" inputmode="numeric" maxlength="9" placeholder="مثال: 482910374" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,9)">
+<p class="small">هاد الرقم هو اللي رح يعطيه الزائر للمستفيد عشان يبحث فيه في صفحة الزائر. لازم يكون 9 أرقام، ولا تكرري نفس الرقم لمستفيدين مختلفين.</p>
+</div>
 
 <div class="actions">
 <button onclick="saveRecord()">حفظ السجل</button>
@@ -294,9 +301,21 @@ async function saveRecord(){
  const name=document.getElementById("recordName").value.trim();
  const institution=document.getElementById("recordInstitution").value.trim();
  const date=document.getElementById("recordDate").value;
+ const searchCode=document.getElementById("recordSearchCode").value.trim();
 
  if(!nationalId || !name || !institution || !date){
   showMessage("أكمل جميع بيانات السجل","error");
+  return;
+ }
+ if(!/^[0-9]{9}$/.test(searchCode)){
+  showMessage("رقم البحث لازم يكون 9 أرقام بالضبط","error");
+  return;
+ }
+
+ // منع تكرار نفس رقم البحث لمستفيد تاني
+ const {data:existing} = await db.from("beneficiary_records").select("id,national_id").eq("search_code", searchCode).maybeSingle();
+ if(existing && String(existing.id) !== String(id)){
+  showMessage("هاد الرقم مستخدم من قبل لمستفيد تاني، اختاري رقم تاني","error");
   return;
  }
 
@@ -304,141 +323,8 @@ async function saveRecord(){
   national_id:nationalId,
   beneficiary_name:name,
   institution_name:institution,
-  registration_date:date
+  registration_date:date,
+  search_code:searchCode
  };
 
- let result;
-
- if(id){
-  result=await db.from("beneficiary_records")
-   .update(record)
-   .eq("id",id);
- }else{
-  record.created_by=currentUser.id;
-  result=await db.from("beneficiary_records").insert(record);
- }
-
- if(result.error){
-  showMessage("تعذر حفظ السجل: "+result.error.message,"error");
-  return;
- }
-
- document.getElementById("searchNationalId").value=nationalId;
- clearRecordForm();
- await searchRecords();
- showMessage("تم حفظ سجل المستفيد");
-}
-
-async function searchRecords(){
- const nationalId=document.getElementById("searchNationalId").value.trim();
- const box=document.getElementById("recordResults");
-
- if(!nationalId){
-  showMessage("أدخل رقم الهوية للبحث","error");
-  return;
- }
-
- box.textContent="جارٍ البحث...";
-
- const {data,error}=await db
-  .from("beneficiary_records")
-  .select("*")
-  .eq("national_id",nationalId)
-  .order("registration_date",{ascending:false});
-
- if(error){
-  box.textContent="تعذر البحث: "+error.message;
-  return;
- }
-
- box.innerHTML="";
-
- if(!data || data.length===0){
-  box.textContent="لا توجد سجلات لهذا الرقم";
-  return;
- }
-
- const heading=document.createElement("p");
- heading.textContent="عدد السجلات: "+data.length;
- box.appendChild(heading);
-
- data.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="item";
-
-  const person=document.createElement("p");
-  person.textContent="اسم المستفيد: "+item.beneficiary_name;
-
-  const institution=document.createElement("p");
-  institution.textContent="المؤسسة: "+item.institution_name;
-
-  const date=document.createElement("p");
-  date.textContent="تاريخ التسجيل: "+item.registration_date;
-
-  const actions=document.createElement("div");
-  actions.className="actions";
-
-  const edit=document.createElement("button");
-  edit.className="gold";
-  edit.textContent="تعديل";
-  edit.onclick=()=>editRecord(item);
-
-  const del=document.createElement("button");
-  del.className="red";
-  del.textContent="حذف";
-  del.onclick=()=>deleteRecord(item.id,item.national_id);
-
-  actions.append(edit,del);
-  div.append(person,institution,date,actions);
-  box.appendChild(div);
- });
-}
-
-function editRecord(item){
- document.getElementById("recordId").value=item.id;
- document.getElementById("recordNationalId").value=item.national_id;
- document.getElementById("recordName").value=item.beneficiary_name;
- document.getElementById("recordInstitution").value=item.institution_name;
- document.getElementById("recordDate").value=item.registration_date;
- document.getElementById("recordFormTitle").textContent="تعديل سجل مستفيد";
- document.getElementById("recordFormTitle").scrollIntoView({behavior:"smooth"});
-}
-
-async function deleteRecord(id,nationalId){
- if(!confirm("هل تريد حذف هذا السجل؟")) return;
-
- const {error}=await db
-  .from("beneficiary_records")
-  .delete()
-  .eq("id",id);
-
- if(error){
-  showMessage("تعذر حذف السجل: "+error.message,"error");
-  return;
- }
-
- document.getElementById("searchNationalId").value=nationalId;
- await searchRecords();
- showMessage("تم حذف السجل");
-}
-
-function clearRecordForm(){
- document.getElementById("recordId").value="";
- document.getElementById("recordNationalId").value="";
- document.getElementById("recordName").value="";
- document.getElementById("recordInstitution").value="";
- document.getElementById("recordDate").value="";
- document.getElementById("recordFormTitle").textContent="إضافة سجل مستفيد";
-}
-
-function clearSearch(){
- document.getElementById("searchNationalId").value="";
- document.getElementById("recordResults").innerHTML="";
-}
-
-db.auth.getSession().then(({data})=>{
- if(data.session) checkAdmin();
-});
-</script>
-</body>
-</html>
+ let
