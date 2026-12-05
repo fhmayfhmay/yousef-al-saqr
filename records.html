@@ -78,8 +78,76 @@ async function doSearch(){
       return;
     }
 
-    result.className='success';
-    result.replaceChildren();
+    
+result.className='success';
+result.replaceChildren();
+
+// ترتيب المؤسسات أبجدياً
+const sortedData = [...data].sort((a, b) =>
+  (a.institution_name || '').localeCompare(
+    b.institution_name || '',
+    'ar'
+  )
+);
+
+// عنوان النتيجة
+const heading = document.createElement('div');
+heading.textContent = '✅ تم العثور على التسجيل';
+heading.style.fontWeight = 'bold';
+result.appendChild(heading);
+
+// اسم المستفيد
+const name = document.createElement('div');
+const label = document.createElement('b');
+label.textContent = 'الاسم: ';
+name.appendChild(label);
+name.appendChild(
+  document.createTextNode(sortedData[0].beneficiary_name || '-')
+);
+result.appendChild(name);
+
+// عدد المؤسسات
+const count = document.createElement('div');
+count.textContent = '📊 عدد المؤسسات المسجل فيها: ' + sortedData.length;
+count.style.fontWeight = 'bold';
+count.style.color = '#e8c33c';
+count.style.margin = '15px 0';
+result.appendChild(count);
+
+// عنوان المؤسسات
+const institutionTitle = document.createElement('div');
+institutionTitle.textContent = 'المؤسسات المسجل فيها:';
+institutionTitle.style.fontWeight = 'bold';
+result.appendChild(institutionTitle);
+
+// عرض المؤسسات مرتبة
+sortedData.forEach((record, index) => {
+  const item = document.createElement('div');
+  item.style.background = '#123c25';
+  item.style.border = '1px solid #347a4d';
+  item.style.borderRadius = '10px';
+  item.style.padding = '12px';
+  item.style.margin = '10px 0';
+  item.style.textAlign = 'right';
+
+  const institution = document.createElement('div');
+  institution.textContent =
+    (index + 1) + '. ' + (record.institution_name || '-');
+  institution.style.fontWeight = 'bold';
+
+  item.appendChild(institution);
+
+  if (record.registration_date) {
+    const date = document.createElement('div');
+    date.textContent = '📅 تاريخ التسجيل: ' + record.registration_date;
+    date.style.fontSize = '15px';
+    date.style.color = '#ddd';
+    item.appendChild(date);
+  }
+
+  result.appendChild(item);
+});
+
 
     const heading=document.createElement('div');
     heading.textContent='✅ تم العثور على التسجيل';
