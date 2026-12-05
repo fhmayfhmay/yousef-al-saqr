@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>يوسف الصقر | نظام الإدارة</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f2f6f3;color:#24352b}
@@ -13,234 +14,608 @@ header{background:#145b3b;color:white;text-align:center;padding:20px}
 main{max-width:850px;margin:20px auto;padding:12px}
 .card{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #0001}
 h3{color:#17613e;margin-top:0}
-input{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd8cf;border-radius:7px;font-size:16px}
+input,select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd8cf;border-radius:7px;font-size:16px;background:white}
 button{padding:11px 16px;border:0;border-radius:7px;background:#17613e;color:white;font-size:15px;margin:4px;cursor:pointer}
-.red{background:#a83232}.gray{background:#65736a}.gold{background:#a77b20}
+button:disabled{opacity:.5}
+.red{background:#a83232}
+.gray{background:#65736a}
+.gold{background:#a77b20}
+.add{background:#267a4e;width:100%;margin:10px 0}
 .item{border:1px solid #dce5de;border-radius:8px;padding:12px;margin:10px 0}
 .hidden{display:none}
 #message{padding:10px;border-radius:7px;margin:10px 0;display:none}
 .success{background:#e1f4e7;color:#145b3b}
 .error{background:#fde7e7;color:#9a2525}
-.small{font-size:13px;color:#637269}
+.small{font-size:13px;color:#637269;line-height:1.7}
+.institution-row{background:#f5f8f5;border:1px solid #dce5de;border-radius:9px;padding:12px;margin:12px 0}
+.institution-row strong{display:block;color:#17613e;margin-bottom:5px}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.actions button{flex:1}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>يوسف الصقر</h2>
+<h2>🦅 يوسف الصقر</h2>
 <div>نظام إدارة المؤسسات وسجلات المستفيدين</div>
 </header>
+
 <main>
+
 <div id="message"></div>
+
 <section class="card" id="loginSection">
 <h3>تسجيل دخول الإدارة</h3>
 <input id="email" type="email" placeholder="البريد الإلكتروني">
 <input id="password" type="password" placeholder="كلمة المرور">
 <button onclick="loginUser()">تسجيل الدخول</button>
 </section>
+
 <section id="dashboard" class="hidden">
+
 <div class="card">
 <h3>لوحة الإدارة</h3>
 <button class="red" onclick="logoutUser()">تسجيل الخروج</button>
 </div>
+
+<!-- إدارة المؤسسات -->
 <div class="card">
 <h3>إدارة المؤسسات</h3>
+
 <input id="institutionId" type="hidden">
+
 <label>اسم المؤسسة</label>
 <input id="institutionName" placeholder="اسم المؤسسة">
+
 <label>نوع المؤسسة</label>
 <input id="institutionType" placeholder="نوع المؤسسة">
+
 <button onclick="saveInstitution()">حفظ المؤسسة</button>
 <button class="gray" onclick="clearInstitutionForm()">إلغاء</button>
+
 <div id="institutionsList"></div>
 </div>
+
+<!-- إضافة سجل متعدد المؤسسات -->
 <div class="card">
-<h3>إضافة سجل تجريبي</h3>
+<h3>إضافة سجل لمستفيد</h3>
+
 <input id="recordId" type="hidden">
+
 <label>اسم المستفيد</label>
-<input id="fullName" placeholder="اسم تجريبي">
+<input id="fullName" placeholder="اسم المستفيد">
+
 <label>رقم الهوية</label>
-<input id="nationalId" inputmode="numeric" placeholder="رقم تجريبي">
+<input id="nationalId" inputmode="numeric" placeholder="رقم الهوية">
+
 <label>رقم البحث (9 أرقام)</label>
-<input id="searchCode" inputmode="numeric" maxlength="9" placeholder="كود تجريبي">
-<label>اسم المؤسسة</label>
-<input id="institution" placeholder="اسم المؤسسة">
-<label>تاريخ التسجيل</label>
-<input id="registrationDate" type="date">
-<button onclick="saveRecord()">حفظ السجل</button>
-<button class="gray" onclick="clearRecordForm()">إلغاء التعديل</button>
-<p class="small">استخدم بيانات تجريبية فقط أثناء الاختبار.</p>
+<input id="searchCode" inputmode="numeric" maxlength="9" placeholder="رقم البحث">
+
+<hr>
+
+<h3>المؤسسات المسجل فيها المستفيد</h3>
+
+<p class="small">
+أدخل بيانات المستفيد مرة واحدة، ثم اختر المؤسسات التي تريد تسجيله فيها.
+يمكنك إضافة عدد كبير من المؤسسات.
+</p>
+
+<div id="institutionFields"></div>
+
+<button type="button" class="add" onclick="addInstitutionField()">
+＋ إضافة مؤسسة أخرى
+</button>
+
+<button onclick="saveRecord()" id="saveRecordBtn">
+حفظ جميع المؤسسات
+</button>
+
+<button class="gray" onclick="clearRecordForm()">
+إلغاء
+</button>
+
+<p class="small">
+كل مؤسسة تحفظ كسجل مستقل، مع الاحتفاظ بنفس رقم البحث وبيانات المستفيد.
+</p>
 </div>
+
+<!-- البحث -->
 <div class="card">
-<h3>البحث في السجلات التجريبية</h3>
+<h3>البحث في السجلات</h3>
+
 <input id="adminSearch" placeholder="رقم الهوية أو رقم البحث">
+
 <button onclick="searchRecords()">بحث</button>
+
 <div id="recordResults"></div>
 </div>
+
 </section>
 </main>
+
 <script>
+
 const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
 const SUPABASE_KEY="sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let currentUser=null;
+let availableInstitutions=[];
+
 const el=id=>document.getElementById(id);
 
 function msg(t,type="success"){
  const e=el("message");
- e.textContent=t;e.className=type;e.style.display="block";
+ e.textContent=t;
+ e.className=type;
+ e.style.display="block";
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function hideMsg(){el("message").style.display="none"}
 
+function hideMsg(){
+ el("message").style.display="none";
+}
+
+// تسجيل الدخول
 async function loginUser(){
  hideMsg();
+
  const email=el("email").value.trim();
  const password=el("password").value;
- if(!email||!password)return msg("أدخل بيانات الدخول","error");
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error)return msg("تعذر الدخول: "+error.message,"error");
+
+ if(!email||!password)
+  return msg("أدخل بيانات الدخول","error");
+
+ const {error}=await db.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error)
+  return msg("تعذر الدخول: "+error.message,"error");
+
  await checkAdmin();
 }
+
+// التحقق من المدير
 async function checkAdmin(){
+
  const {data:{user}}=await db.auth.getUser();
- if(!user)return showLogin();
+
+ if(!user){
+  showLogin();
+  return;
+ }
+
  const {data,error}=await db.from("admins")
- .select("user_id").eq("user_id",user.id).maybeSingle();
+  .select("user_id")
+  .eq("user_id",user.id)
+  .maybeSingle();
+
  if(error||!data){
-  await db.auth.signOut();showLogin();
+  await db.auth.signOut();
+  showLogin();
   return msg("الحساب غير مصرح له","error");
  }
+
  currentUser=user;
+
  el("loginSection").classList.add("hidden");
  el("dashboard").classList.remove("hidden");
+
  await loadInstitutions();
+ fillInstitutionFields();
 }
+
 function showLogin(){
  currentUser=null;
  el("dashboard").classList.add("hidden");
  el("loginSection").classList.remove("hidden");
 }
+
 async function logoutUser(){
- await db.auth.signOut();showLogin();msg("تم تسجيل الخروج");
+ await db.auth.signOut();
+ showLogin();
+ msg("تم تسجيل الخروج");
 }
+
+// تحميل المؤسسات
 async function loadInstitutions(){
+
  const box=el("institutionsList");
  box.textContent="جارٍ التحميل...";
- const {data,error}=await db.from("institutions").select("*").order("id",{ascending:false});
- if(error){box.textContent=error.message;return}
+
+ const {data,error}=await db.from("institutions")
+  .select("*")
+  .order("id",{ascending:false});
+
+ if(error){
+  box.textContent=error.message;
+  return;
+ }
+
+ availableInstitutions=data||[];
+
  box.innerHTML="";
- (data||[]).forEach(x=>{
-  const d=document.createElement("div");d.className="item";
-  const p=document.createElement("p");p.textContent=x.name+" — "+x.type;
-  const edit=document.createElement("button");edit.className="gold";
+
+ availableInstitutions.forEach(x=>{
+
+  const d=document.createElement("div");
+  d.className="item";
+
+  const p=document.createElement("p");
+  p.textContent=x.name+" — "+x.type;
+
+  const edit=document.createElement("button");
+  edit.className="gold";
   edit.textContent="تعديل";
+
   edit.onclick=()=>{
    el("institutionId").value=x.id;
    el("institutionName").value=x.name||"";
    el("institutionType").value=x.type||"";
+   window.scrollTo({top:0,behavior:"smooth"});
   };
-  const del=document.createElement("button");del.className="red";
-  del.textContent="حذف";del.onclick=()=>deleteInstitution(x.id);
-  d.append(p,edit,del);box.append(d);
+
+  const del=document.createElement("button");
+  del.className="red";
+  del.textContent="حذف";
+  del.onclick=()=>deleteInstitution(x.id);
+
+  d.append(p,edit,del);
+  box.append(d);
+ });
+
+ // تحديث قوائم الاختيار الموجودة
+ document.querySelectorAll(".institution-choice").forEach(select=>{
+  const selected=select.value;
+  fillSelect(select,selected);
  });
 }
+
+// حفظ مؤسسة
 async function saveInstitution(){
+
  const id=el("institutionId").value;
  const name=el("institutionName").value.trim();
  const type=el("institutionType").value.trim();
- if(!name||!type)return msg("أكمل بيانات المؤسسة","error");
- const q=id?db.from("institutions").update({name,type}).eq("id",id):
- db.from("institutions").insert({name,type});
+
+ if(!name||!type)
+  return msg("أكمل بيانات المؤسسة","error");
+
+ const q=id
+  ?db.from("institutions").update({name,type}).eq("id",id)
+  :db.from("institutions").insert({name,type});
+
  const {error}=await q;
- if(error)return msg(error.message,"error");
- clearInstitutionForm();await loadInstitutions();msg("تم حفظ المؤسسة");
+
+ if(error)
+  return msg(error.message,"error");
+
+ clearInstitutionForm();
+ await loadInstitutions();
+ msg("تم حفظ المؤسسة");
 }
+
 function clearInstitutionForm(){
  el("institutionId").value="";
  el("institutionName").value="";
  el("institutionType").value="";
 }
+
+// حذف مؤسسة
 async function deleteInstitution(id){
+
  if(!confirm("هل تريد حذف المؤسسة؟"))return;
- const {error}=await db.from("institutions").delete().eq("id",id);
- if(error)return msg(error.message,"error");
- await loadInstitutions();msg("تم الحذف");
+
+ const {error}=await db.from("institutions")
+  .delete()
+  .eq("id",id);
+
+ if(error)
+  return msg(error.message,"error");
+
+ await loadInstitutions();
+ msg("تم الحذف");
 }
+
+// تعبئة قائمة المؤسسات
+function fillSelect(select,selected=""){
+
+ select.innerHTML="";
+
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent="اختر المؤسسة";
+ select.appendChild(first);
+
+ availableInstitutions.forEach(inst=>{
+
+  const option=document.createElement("option");
+  option.value=inst.name;
+  option.textContent=inst.name;
+
+  select.appendChild(option);
+ });
+
+ select.value=selected;
+}
+
+// إضافة خانة مؤسسة
+function addInstitutionField(name="",date=""){
+
+ const box=el("institutionFields");
+
+ const row=document.createElement("div");
+ row.className="institution-row";
+
+ const title=document.createElement("strong");
+ title.textContent="مؤسسة رقم "+(box.children.length+1);
+
+ const select=document.createElement("select");
+ select.className="institution-choice";
+
+ fillSelect(select,name);
+
+ const dateLabel=document.createElement("label");
+ dateLabel.textContent="تاريخ التسجيل";
+
+ const dateInput=document.createElement("input");
+ dateInput.type="date";
+ dateInput.className="institution-date";
+ dateInput.value=date;
+
+ const remove=document.createElement("button");
+ remove.type="button";
+ remove.className="red";
+ remove.textContent="حذف هذه المؤسسة";
+
+ remove.onclick=()=>{
+  row.remove();
+  updateInstitutionNumbers();
+ };
+
+ row.append(title,select,dateLabel,dateInput,remove);
+
+ box.appendChild(row);
+}
+
+// تحديث الترقيم
+function updateInstitutionNumbers(){
+
+ const rows=el("institutionFields").children;
+
+ Array.from(rows).forEach((row,index)=>{
+  row.querySelector("strong").textContent=
+   "مؤسسة رقم "+(index+1);
+ });
+}
+
+// إعادة تجهيز خانات المؤسسات
+function fillInstitutionFields(name="",date=""){
+
+ el("institutionFields").innerHTML="";
+ addInstitutionField(name,date);
+}
+
+// حفظ السجلات المتعددة
 async function saveRecord(){
+
  hideMsg();
- if(!currentUser)return msg("سجّل الدخول أولاً","error");
+
+ if(!currentUser)
+  return msg("سجّل الدخول أولاً","error");
+
  const id=el("recordId").value;
+
  const beneficiary_name=el("fullName").value.trim();
  const national_id=el("nationalId").value.trim();
  const search_code=el("searchCode").value.trim();
- const institution_name=el("institution").value.trim();
- const registration_date=el("registrationDate").value;
- if(!beneficiary_name||!national_id||!search_code||!institution_name||!registration_date)
-  return msg("أكمل جميع الحقول","error");
+
+ const rows=Array.from(
+  el("institutionFields").querySelectorAll(".institution-row")
+ );
+
+ const records=rows.map(row=>({
+  institution_name:row.querySelector(".institution-choice").value,
+  registration_date:row.querySelector(".institution-date").value
+ }));
+
+ if(!beneficiary_name||!national_id||!search_code)
+  return msg("أكمل بيانات المستفيد","error");
+
  if(!/^[0-9]{9}$/.test(search_code))
-  return msg("كود البحث يجب أن يتكون من 9 أرقام","error");
- const record={beneficiary_name,national_id,search_code,institution_name,registration_date,created_by:currentUser.id};
- const q=id?db.from("beneficiary_records").update(record).eq("id",id):
- db.from("beneficiary_records").insert(record);
- const {error}=await q;
- if(error)return msg("تعذر الحفظ: "+error.message,"error");
- clearRecordForm();
- el("adminSearch").value=search_code;
- await searchRecords();msg("تم حفظ السجل");
+  return msg("رقم البحث يجب أن يتكون من 9 أرقام","error");
+
+ if(records.length===0)
+  return msg("أضف مؤسسة واحدة على الأقل","error");
+
+ if(records.some(r=>!r.institution_name||!r.registration_date))
+  return msg("اختر المؤسسة والتاريخ في كل خانة","error");
+
+ if(id&&records.length!==1)
+  return msg("عند تعديل سجل موجود اختر مؤسسة واحدة فقط","error");
+
+ const base={
+  beneficiary_name,
+  national_id,
+  search_code,
+  created_by:currentUser.id
+ };
+
+ const button=el("saveRecordBtn");
+ button.disabled=true;
+ button.textContent="جارٍ الحفظ...";
+
+ try{
+
+  let error;
+
+  if(id){
+
+   const result=await db.from("beneficiary_records")
+    .update({...base,...records[0]})
+    .eq("id",id);
+
+   error=result.error;
+
+  }else{
+
+   const newRecords=records.map(r=>({
+    ...base,
+    ...r
+   }));
+
+   const result=await db.from("beneficiary_records")
+    .insert(newRecords);
+
+   error=result.error;
+  }
+
+  if(error)
+   throw error;
+
+  clearRecordForm();
+
+  el("adminSearch").value=search_code;
+
+  await searchRecords();
+
+  msg("تم حفظ جميع المؤسسات بنجاح");
+
+ }catch(e){
+
+  console.error(e);
+  msg("تعذر الحفظ: "+e.message,"error");
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="حفظ جميع المؤسسات";
+ }
 }
+
+// البحث في السجلات
 async function searchRecords(){
+
  const term=el("adminSearch").value.trim();
  const box=el("recordResults");
- if(!term)return msg("أدخل رقم البحث","error");
+
+ if(!term)
+  return msg("أدخل رقم البحث أو الهوية","error");
+
  box.textContent="جارٍ البحث...";
+
  let query=db.from("beneficiary_records").select("*");
+
  if(/^[0-9]+$/.test(term)){
-  query=query.or("national_id.eq."+term+",search_code.eq."+term);
- }else query=query.eq("national_id",term);
- const {data,error}=await query.order("created_at",{ascending:false});
- if(error){box.textContent="تعذر البحث: "+error.message;return}
+  query=query.or(
+   "national_id.eq."+term+",search_code.eq."+term
+  );
+ }else{
+  query=query.eq("national_id",term);
+ }
+
+ const {data,error}=await query.order(
+  "created_at",{ascending:false}
+ );
+
+ if(error){
+  box.textContent="تعذر البحث: "+error.message;
+  return;
+ }
+
  box.innerHTML="";
- if(!data||!data.length){box.textContent="لا توجد سجلات";return}
+
+ if(!data||!data.length){
+  box.textContent="لا توجد سجلات";
+  return;
+ }
+
  data.forEach(x=>{
-  const d=document.createElement("div");d.className="item";
-  const p=document.createElement("p");p.textContent="الاسم: "+(x.beneficiary_name||"");
-  const n=document.createElement("p");n.textContent="رقم الهوية: "+(x.national_id||"");
-  const i=document.createElement("p");i.textContent="المؤسسة: "+(x.institution_name||"");
-  const c=document.createElement("p");c.textContent="رقم البحث: "+(x.search_code||"");
-  const date=document.createElement("p");date.textContent="تاريخ التسجيل: "+(x.registration_date||"");
-  const edit=document.createElement("button");edit.className="gold";
-  edit.textContent="تعديل";edit.onclick=()=>editRecord(x);
-  const del=document.createElement("button");del.className="red";
-  del.textContent="حذف";del.onclick=()=>deleteRecord(x.id);
-  d.append(p,n,i,c,date,edit,del);box.append(d);
+
+  const d=document.createElement("div");
+  d.className="item";
+
+  const p=document.createElement("p");
+  p.textContent="الاسم: "+(x.beneficiary_name||"");
+
+  const n=document.createElement("p");
+  n.textContent="رقم الهوية: "+(x.national_id||"");
+
+  const i=document.createElement("p");
+  i.textContent="المؤسسة: "+(x.institution_name||"");
+
+  const c=document.createElement("p");
+  c.textContent="رقم البحث: "+(x.search_code||"");
+
+  const date=document.createElement("p");
+  date.textContent="تاريخ التسجيل: "+(x.registration_date||"");
+
+  const edit=document.createElement("button");
+  edit.className="gold";
+  edit.textContent="تعديل";
+  edit.onclick=()=>editRecord(x);
+
+  const del=document.createElement("button");
+  del.className="red";
+  del.textContent="حذف";
+  del.onclick=()=>deleteRecord(x.id);
+
+  d.append(p,n,i,c,date,edit,del);
+  box.append(d);
  });
 }
+
+// تعديل سجل
 function editRecord(x){
+
  el("recordId").value=x.id;
  el("fullName").value=x.beneficiary_name||"";
  el("nationalId").value=x.national_id||"";
  el("searchCode").value=x.search_code||"";
- el("institution").value=x.institution_name||"";
- el("registrationDate").value=x.registration_date||"";
+
+ fillInstitutionFields(
+  x.institution_name||"",
+  x.registration_date||""
+ );
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
+// حذف سجل
 async function deleteRecord(id){
- if(!confirm("هل تريد حذف هذا السجل التجريبي؟"))return;
- const {error}=await db.from("beneficiary_records").delete().eq("id",id);
- if(error)return msg("تعذر الحذف: "+error.message,"error");
- await searchRecords();msg("تم الحذف");
+
+ if(!confirm("هل تريد حذف هذا السجل؟"))return;
+
+ const {error}=await db.from("beneficiary_records")
+  .delete()
+  .eq("id",id);
+
+ if(error)
+  return msg("تعذر الحذف: "+error.message,"error");
+
+ await searchRecords();
+ msg("تم الحذف");
 }
+
+// إلغاء وإعادة النموذج
 function clearRecordForm(){
+
  el("recordId").value="";
  el("fullName").value="";
  el("nationalId").value="";
  el("searchCode").value="";
- el("institution").value="";
- el("registrationDate").value="";
+ fillInstitutionFields();
 }
+
+// فحص الجلسة
 db.auth.getSession().then(({data})=>{
- if(data.session)checkAdmin();
+ if(data.session)
+  checkAdmin();
 });
+
 </script>
 </body>
 </html>
