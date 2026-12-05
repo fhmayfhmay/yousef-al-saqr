@@ -29,6 +29,7 @@ button:disabled{opacity:.5}
 .small{font-size:13px;color:#637269;line-height:1.7}
 .institution-row{background:#f5f8f5;border:1px solid #dce5de;border-radius:9px;padding:12px;margin:12px 0}
 .institution-row strong{display:block;color:#17613e;margin-bottom:5px}
+.status{color:#168542;font-weight:bold;margin-top:6px}
 hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 .actions{display:flex;flex-wrap:wrap;gap:5px}
 .actions button{flex:1}
@@ -60,7 +61,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 <button class="red" onclick="logoutUser()">تسجيل الخروج</button>
 </div>
 
-<!-- إضافة مؤسسة -->
 <div class="card">
 <h3>إضافة مؤسسة إلى قائمة التسجيل</h3>
 
@@ -74,11 +74,10 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 <button class="gray" onclick="clearInstitutionForm()">إلغاء</button>
 
 <p class="small">
-المؤسسات التي تضيفها تُحفظ في قاعدة البيانات وتظهر في قائمة الاختيار عند تسجيل المستفيدين، دون عرض قائمة أسمائها هنا.
+المؤسسات التي تضيفها تُحفظ في قاعدة البيانات وتظهر في قائمة الاختيار عند تسجيل المستفيدين.
 </p>
 </div>
 
-<!-- إضافة وتعديل سجل -->
 <div class="card">
 <h3 id="recordFormTitle">إضافة سجل لمستفيد</h3>
 
@@ -115,12 +114,8 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 إلغاء
 </button>
 
-<p class="small">
-عند تعديل سجل موجود، يتم تعديل المؤسسة الأولى وإضافة أي مؤسسات أخرى تختارها كسجلات جديدة، مع الاحتفاظ بالسجلات القديمة.
-</p>
 </div>
 
-<!-- البحث -->
 <div class="card">
 <h3>البحث في السجلات</h3>
 
@@ -146,7 +141,6 @@ let availableInstitutions=[];
 
 const el=id=>document.getElementById(id);
 
-// الرسائل
 function msg(t,type="success"){
  const e=el("message");
  e.textContent=t;
@@ -159,7 +153,6 @@ function hideMsg(){
  el("message").style.display="none";
 }
 
-// تسجيل الدخول
 async function loginUser(){
 
  hideMsg();
@@ -180,7 +173,6 @@ async function loginUser(){
  await checkAdmin();
 }
 
-// التحقق من المدير
 async function checkAdmin(){
 
  const {data:{user}}=await db.auth.getUser();
@@ -216,14 +208,12 @@ function showLogin(){
  el("loginSection").classList.remove("hidden");
 }
 
-// تسجيل الخروج
 async function logoutUser(){
  await db.auth.signOut();
  showLogin();
  msg("تم تسجيل الخروج");
 }
 
-// تحميل المؤسسات
 async function loadInstitutions(){
 
  const {data,error}=await db.from("institutions")
@@ -237,14 +227,12 @@ async function loadInstitutions(){
 
  availableInstitutions=data||[];
 
- // تحديث قوائم الاختيار
  document.querySelectorAll(".institution-choice").forEach(select=>{
   const selected=select.value;
   fillSelect(select,selected);
  });
 }
 
-// حفظ مؤسسة جديدة
 async function saveInstitution(){
 
  hideMsg();
@@ -271,7 +259,7 @@ async function saveInstitution(){
   clearInstitutionForm();
   await loadInstitutions();
 
-  msg("تم حفظ المؤسسة بنجاح، وأصبحت متاحة في قوائم التسجيل");
+  msg("تم حفظ المؤسسة بنجاح");
 
  }catch(e){
 
@@ -288,7 +276,6 @@ function clearInstitutionForm(){
  el("institutionType").value="";
 }
 
-// تعبئة قائمة المؤسسات
 function fillSelect(select,selected=""){
 
  select.innerHTML="";
@@ -310,8 +297,7 @@ function fillSelect(select,selected=""){
  select.value=selected;
 }
 
-// إضافة خانة مؤسسة
-function addInstitutionField(name="",date=""){
+function addInstitutionField(name=""){
 
  const box=el("institutionFields");
 
@@ -325,14 +311,6 @@ function addInstitutionField(name="",date=""){
  select.className="institution-choice";
  fillSelect(select,name);
 
- const dateLabel=document.createElement("label");
- dateLabel.textContent="تاريخ التسجيل";
-
- const dateInput=document.createElement("input");
- dateInput.type="date";
- dateInput.className="institution-date";
- dateInput.value=date;
-
  const remove=document.createElement("button");
  remove.type="button";
  remove.className="red";
@@ -343,11 +321,10 @@ function addInstitutionField(name="",date=""){
   updateInstitutionNumbers();
  };
 
- row.append(title,select,dateLabel,dateInput,remove);
+ row.append(title,select,remove);
  box.appendChild(row);
 }
 
-// تحديث الترقيم
 function updateInstitutionNumbers(){
 
  const rows=el("institutionFields").children;
@@ -357,14 +334,12 @@ function updateInstitutionNumbers(){
  });
 }
 
-// إعادة تجهيز الخانات
-function fillInstitutionFields(name="",date=""){
+function fillInstitutionFields(name=""){
 
  el("institutionFields").innerHTML="";
- addInstitutionField(name,date);
+ addInstitutionField(name);
 }
 
-// حفظ السجلات
 async function saveRecord(){
 
  hideMsg();
@@ -383,8 +358,7 @@ async function saveRecord(){
  );
 
  const records=rows.map(row=>({
-  institution_name:row.querySelector(".institution-choice").value,
-  registration_date:row.querySelector(".institution-date").value
+  institution_name:row.querySelector(".institution-choice").value
  }));
 
  if(!beneficiary_name||!national_id||!search_code)
@@ -396,11 +370,11 @@ async function saveRecord(){
  if(records.length===0)
   return msg("أضف مؤسسة واحدة على الأقل","error");
 
- if(records.some(r=>!r.institution_name||!r.registration_date))
-  return msg("اختر المؤسسة والتاريخ في كل خانة","error");
+ if(records.some(r=>!r.institution_name))
+  return msg("اختر المؤسسة في كل خانة","error");
 
- // منع تكرار المؤسسة في الخانات نفسها
  const names=records.map(r=>r.institution_name);
+
  if(new Set(names).size!==names.length)
   return msg("لا تختَر المؤسسة نفسها أكثر من مرة","error");
 
@@ -419,7 +393,6 @@ async function saveRecord(){
 
   if(id){
 
-   // تحديث السجل القديم بالمؤسسة الأولى
    const {error:updateError}=await db
     .from("beneficiary_records")
     .update({
@@ -430,7 +403,6 @@ async function saveRecord(){
 
    if(updateError) throw updateError;
 
-   // إضافة المؤسسات الجديدة كسجلات مستقلة
    if(records.length>1){
 
     const newRecords=records.slice(1).map(r=>({
@@ -447,7 +419,6 @@ async function saveRecord(){
 
   }else{
 
-   // إضافة مستفيد جديد في عدة مؤسسات
    const newRecords=records.map(r=>({
     ...base,
     ...r
@@ -465,7 +436,7 @@ async function saveRecord(){
   el("adminSearch").value=search_code;
   await searchRecords();
 
-  msg("تم حفظ التعديل وإضافة المؤسسات بنجاح");
+  msg("تم حفظ السجلات بنجاح");
 
  }catch(e){
 
@@ -479,7 +450,6 @@ async function saveRecord(){
  }
 }
 
-// البحث
 async function searchRecords(){
 
  const term=el("adminSearch").value.trim();
@@ -533,8 +503,9 @@ async function searchRecords(){
   const c=document.createElement("p");
   c.textContent="رقم البحث: "+(x.search_code||"");
 
-  const date=document.createElement("p");
-  date.textContent="تاريخ التسجيل: "+(x.registration_date||"");
+  const status=document.createElement("p");
+  status.className="status";
+  status.textContent="مسجل في النظام ✅";
 
   const edit=document.createElement("button");
   edit.className="gold";
@@ -546,12 +517,11 @@ async function searchRecords(){
   del.textContent="حذف";
   del.onclick=()=>deleteRecord(x.id);
 
-  d.append(p,n,i,c,date,edit,del);
+  d.append(p,n,i,c,status,edit,del);
   box.append(d);
  });
 }
 
-// تعديل سجل موجود
 function editRecord(x){
 
  el("recordId").value=x.id;
@@ -563,15 +533,11 @@ function editRecord(x){
  el("recordHelp").textContent=
   "الخانة الأولى لتعديل المؤسسة الحالية، وأضف خانات أخرى لإضافة مؤسسات جديدة.";
 
- fillInstitutionFields(
-  x.institution_name||"",
-  x.registration_date||""
- );
+ fillInstitutionFields(x.institution_name||"");
 
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// حذف سجل
 async function deleteRecord(id){
 
  if(!confirm("هل تريد حذف هذا السجل؟"))return;
@@ -587,7 +553,6 @@ async function deleteRecord(id){
  msg("تم حذف السجل");
 }
 
-// إلغاء وإعادة النموذج
 function clearRecordForm(){
 
  el("recordId").value="";
@@ -602,7 +567,6 @@ function clearRecordForm(){
  fillInstitutionFields();
 }
 
-// فحص الجلسة
 db.auth.getSession().then(({data})=>{
  if(data.session) checkAdmin();
  else showLogin();
