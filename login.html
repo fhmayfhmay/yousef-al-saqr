@@ -33,6 +33,27 @@ button:disabled{opacity:.5}
 hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 .actions{display:flex;flex-wrap:wrap;gap:5px}
 .actions button{flex:1}
+
+/* خانة عدد المسجلين */
+.counter-card{
+ background:#e1f4e7;
+ border:1px solid #b8dfc4;
+ text-align:center;
+ padding:22px;
+ border-radius:12px;
+ margin-bottom:18px;
+}
+.counter-title{
+ color:#145b3b;
+ font-size:18px;
+ font-weight:bold;
+}
+.counter-number{
+ color:#17613e;
+ font-size:38px;
+ font-weight:bold;
+ margin-top:10px;
+}
 </style>
 </head>
 
@@ -55,6 +76,12 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </section>
 
 <section id="dashboard" class="hidden">
+
+<!-- عدد المسجلين في النظام -->
+<div class="counter-card">
+ <div class="counter-title">المسجلين في النظام</div>
+ <div class="counter-number" id="registeredCount">...</div>
+</div>
 
 <div class="card">
 <h3>لوحة الإدارة</h3>
@@ -153,6 +180,25 @@ function hideMsg(){
  el("message").style.display="none";
 }
 
+/* حساب عدد السجلات في النظام */
+async function loadRegisteredCount(){
+
+ const number=el("registeredCount");
+ number.textContent="...";
+
+ const {count,error}=await db
+  .from("beneficiary_records")
+  .select("*",{count:"exact",head:true});
+
+ if(error){
+  number.textContent="—";
+  console.error("تعذر حساب المسجلين:",error.message);
+  return;
+ }
+
+ number.textContent=(count||0).toLocaleString("en-US");
+}
+
 async function loginUser(){
 
  hideMsg();
@@ -199,6 +245,7 @@ async function checkAdmin(){
  el("dashboard").classList.remove("hidden");
 
  await loadInstitutions();
+ await loadRegisteredCount();
  fillInstitutionFields();
 }
 
@@ -433,6 +480,8 @@ async function saveRecord(){
 
   clearRecordForm();
 
+  await loadRegisteredCount();
+
   el("adminSearch").value=search_code;
   await searchRecords();
 
@@ -549,6 +598,7 @@ async function deleteRecord(id){
  if(error)
   return msg("تعذر الحذف: "+error.message,"error");
 
+ await loadRegisteredCount();
  await searchRecords();
  msg("تم حذف السجل");
 }
