@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f2f6f3;color:#24352b}
 header{background:#145b3b;color:white;text-align:center;padding:20px}
-main{max-width:850px;margin:20px auto;padding:12px}
+main{max-width:1100px;margin:20px auto;padding:12px}
 .card{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #0001}
 h3{color:#17613e;margin-top:0}
 input,select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd8cf;border-radius:7px;font-size:16px;background:white}
@@ -33,6 +33,14 @@ button:disabled{opacity:.5}
 hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 .actions{display:flex;flex-wrap:wrap;gap:5px}
 .actions button{flex:1}
+
+/* ترتيب أعلى لوحة الإدارة */
+.top-dashboard{
+ display:grid;
+ grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.5fr);
+ gap:18px;
+ align-items:start;
+}
 
 /* عداد المسجلين */
 .counter-card{
@@ -76,6 +84,15 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
  background:#fde7e7;
  border-radius:6px;
 }
+
+/* ترتيب مناسب للموبايل */
+@media(max-width:700px){
+ .top-dashboard{
+  grid-template-columns:1fr;
+  gap:0;
+ }
+ main{padding:10px}
+}
 </style>
 </head>
 
@@ -99,32 +116,13 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 
 <section id="dashboard" class="hidden">
 
+<!-- أعلى لوحة الإدارة: العداد وإضافة المستفيد بجانب بعض -->
+<div class="top-dashboard">
+
 <div class="counter-card">
  <div class="counter-title">المسجلين في النظام</div>
  <div class="counter-number" id="registeredCount">...</div>
  <div class="counter-description">عدد أرقام الهويات المسجلة دون تكرار</div>
-</div>
-
-<div class="card">
-<h3>لوحة الإدارة</h3>
-<button class="red" onclick="logoutUser()">تسجيل الخروج</button>
-</div>
-
-<div class="card">
-<h3>إضافة مؤسسة إلى قائمة التسجيل</h3>
-
-<label>اسم المؤسسة</label>
-<input id="institutionName" placeholder="اسم المؤسسة">
-
-<label>نوع المؤسسة</label>
-<input id="institutionType" placeholder="نوع المؤسسة">
-
-<button onclick="saveInstitution()">حفظ المؤسسة</button>
-<button class="gray" onclick="clearInstitutionForm()">إلغاء</button>
-
-<p class="small">
-المؤسسات التي تضيفها تُحفظ في قاعدة البيانات وتظهر في قائمة الاختيار عند تسجيل المستفيدين.
-</p>
 </div>
 
 <div class="card">
@@ -164,6 +162,31 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 إلغاء
 </button>
 
+</div>
+
+</div>
+
+<div class="card">
+<h3>لوحة الإدارة</h3>
+<button class="red" onclick="logoutUser()">تسجيل الخروج</button>
+</div>
+
+<!-- إضافة المؤسسة أصبحت أسفل إضافة المستفيد -->
+<div class="card">
+<h3>إضافة مؤسسة إلى قائمة التسجيل</h3>
+
+<label>اسم المؤسسة</label>
+<input id="institutionName" placeholder="اسم المؤسسة">
+
+<label>نوع المؤسسة</label>
+<input id="institutionType" placeholder="نوع المؤسسة">
+
+<button onclick="saveInstitution()">حفظ المؤسسة</button>
+<button class="gray" onclick="clearInstitutionForm()">إلغاء</button>
+
+<p class="small">
+المؤسسات التي تضيفها تُحفظ في قاعدة البيانات وتظهر في قائمة الاختيار عند تسجيل المستفيدين.
+</p>
 </div>
 
 <div class="card">
