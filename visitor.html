@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>يوسف الصقر - البحث عن التسجيل</title>
+<title>البحث عن التسجيل - يوسف الصقر</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -15,15 +15,15 @@ background:#000;
 color:#fff;
 font-family:Arial,sans-serif;
 margin:0;
-padding:15px;
+padding:8px;
 text-align:center
 }
 
 .main{
-border:2px solid #d4af37;
-border-radius:20px;
-padding:20px 15px;
-max-width:450px;
+border:1.5px solid #d4af37;
+border-radius:15px;
+padding:12px 10px;
+max-width:390px;
 margin:auto;
 background:#111
 }
@@ -31,42 +31,30 @@ background:#111
 .notice{
 background:#241d08;
 border:1px solid #d4af37;
-border-radius:12px;
-padding:13px 10px;
+border-radius:9px;
+padding:8px;
 color:#ffe28a;
-font-size:16px;
-line-height:1.9;
-margin-bottom:20px;
+font-size:13px;
+line-height:1.6;
+margin-bottom:12px;
 font-weight:bold
-}
-
-h1{
-color:#e8c33c;
-font-size:32px;
-margin:10px 0 5px
-}
-
-.sub{
-color:#e8c33c;
-font-size:20px;
-margin:5px 0 25px
 }
 
 h2{
 color:#e8c33c;
-font-size:26px;
-margin:15px 0
+font-size:21px;
+margin:8px 0 12px
 }
 
 input{
 width:100%;
-padding:16px;
-border-radius:12px;
-border:2px solid #d4af37;
+padding:11px;
+border-radius:9px;
+border:1.5px solid #d4af37;
 background:#000;
 color:#fff;
 text-align:center;
-font-size:26px;
+font-size:21px;
 outline:none
 }
 
@@ -74,22 +62,22 @@ outline:none
 background:#e8c33c;
 color:#000;
 width:100%;
-padding:16px;
+padding:11px;
 border:none;
-border-radius:12px;
-font-size:22px;
+border-radius:9px;
+font-size:18px;
 font-weight:bold;
-margin-top:15px;
+margin-top:9px;
 cursor:pointer
 }
 
 #result{
 display:none;
-margin-top:15px;
-padding:16px;
-border-radius:12px;
-font-size:18px;
-line-height:2;
+margin-top:10px;
+padding:10px;
+border-radius:9px;
+font-size:15px;
+line-height:1.7;
 word-break:break-all
 }
 
@@ -102,71 +90,54 @@ border:1px solid #2ecc71
 
 h3{
 color:#e8c33c;
-font-size:24px;
-margin-top:25px
+font-size:19px;
+margin:13px 0 7px
 }
 
 .contact-info{
 background:#241d08;
 border:1px solid #d4af37;
-border-radius:12px;
-padding:13px;
+border-radius:9px;
+padding:8px;
 color:#ffe28a;
-font-size:17px;
-line-height:1.9;
-margin:12px 0 15px;
+font-size:14px;
+line-height:1.6;
+margin:7px 0 9px;
 font-weight:bold
+}
+
+.btn-wa,.btn-phone,.btn-insta{
+width:100%;
+padding:10px;
+border:none;
+border-radius:9px;
+font-size:17px;
+font-weight:bold;
+margin-top:7px;
+cursor:pointer;
+display:block;
+text-decoration:none
 }
 
 .btn-wa{
 background:#22c55e;
-color:#fff;
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-font-size:22px;
-font-weight:bold;
-margin-top:10px;
-cursor:pointer;
-display:block;
-text-decoration:none
+color:#fff
 }
 
 .btn-phone{
 background:#c9a227;
-color:#000;
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-font-size:24px;
-font-weight:bold;
-margin-top:12px;
-cursor:pointer;
-display:block;
-text-decoration:none
+color:#000
 }
 
 .btn-insta{
 background:#ec4899;
-color:#fff;
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-font-size:22px;
-font-weight:bold;
-margin-top:12px;
-cursor:pointer;
-display:block;
-text-decoration:none
+color:#fff
 }
 
 .footer{
 color:#888;
-font-size:13px;
-margin-top:20px
+font-size:11px;
+margin-top:10px
 }
 </style>
 </head>
@@ -175,25 +146,20 @@ margin-top:20px
 
 <div class="main">
 
-<!-- التنبيه التوضيحي أعلى الصفحة -->
 <div class="notice">
 📌 البيانات الظاهرة في نتائج البحث ناتجة عن الفحص وتسجيل يوسف الصقر، ولا تُعد اعتمادًا أو تأكيدًا للتسجيل من أي جمعية أو مؤسسة.
 </div>
 
-<h1>🦅 يوسف الصقر</h1>
-<div class="sub">✨ لخدمتكم دائماً ✨</div>
-
 <h2>🔍 البحث عن التسجيل</h2>
 
-<input id="searchNum" type="text" placeholder="802718000" maxlength="9" inputmode="numeric">
+<input id="searchNum" type="text" placeholder="أدخل رقم الهوية" maxlength="9" inputmode="numeric">
 
 <button class="btn-search" id="searchBtn" onclick="doSearch()">ابحث عن تسجيلك</button>
 
 <div id="result"></div>
 
-<h3>التواصل مع يوسف الصقر:</h3>
+<h3>📞 التواصل والاستفسار</h3>
 
-<!-- توضيح خدمات التواصل -->
 <div class="contact-info">
 🤝 نقدر نفحص ليك ونسجل ونوثق ليك بياناتك من خلال التواصل معنا مباشرة.
 </div>
@@ -209,8 +175,6 @@ margin-top:20px
 </div>
 
 <script>
-
-/* نفس مشروع Supabase المستخدم في لوحة المدير */
 
 const SUPABASE_URL = "https://nbkhsvgafvyeoarfoqrw.supabase.co";
 
@@ -245,8 +209,6 @@ button.disabled = true;
 
 try{
 
-/* نفس دالة البحث الأصلية دون تغيير */
-
 const { data, error } = await supabaseClient.rpc(
 'lookup_beneficiary_by_search_code',
 { p_search_code: num }
@@ -280,7 +242,7 @@ result.appendChild(name);
 const institutionTitle=document.createElement('div');
 institutionTitle.textContent='المؤسسات المسجل فيها:';
 institutionTitle.style.fontWeight='bold';
-institutionTitle.style.marginTop='10px';
+institutionTitle.style.marginTop='8px';
 result.appendChild(institutionTitle);
 
 data.forEach((record,index)=>{
@@ -289,9 +251,9 @@ const item=document.createElement('div');
 
 item.style.background='#123c25';
 item.style.border='1px solid #347a4d';
-item.style.borderRadius='9px';
-item.style.padding='8px';
-item.style.margin='8px 0';
+item.style.borderRadius='8px';
+item.style.padding='7px';
+item.style.margin='6px 0';
 
 const institution=document.createElement('div');
 institution.textContent=(index+1)+'. '+(record.institution_name || '-');
