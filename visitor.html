@@ -9,27 +9,176 @@
 
 <style>
 *{box-sizing:border-box}
-body{background:#000;color:#fff;font-family:Arial,sans-serif;margin:0;padding:15px;text-align:center}
-.main{border:2px solid #d4af37;border-radius:20px;padding:20px 15px;max-width:450px;margin:auto;background:#111}
-h1{color:#e8c33c;font-size:32px;margin:10px 0 5px}
-.sub{color:#e8c33c;font-size:20px;margin:5px 0 25px}
-h2{color:#e8c33c;font-size:26px;margin:15px 0}
-input{width:100%;padding:16px;border-radius:12px;border:2px solid #d4af37;background:#000;color:#fff;text-align:center;font-size:26px;outline:none}
-.btn-search{background:#e8c33c;color:#000;width:100%;padding:16px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:15px;cursor:pointer}
-#result{display:none;margin-top:15px;padding:16px;border-radius:12px;font-size:18px;line-height:2;word-break:break-all}
+
+body{
+background:#000;
+color:#fff;
+font-family:Arial,sans-serif;
+margin:0;
+padding:15px;
+text-align:center
+}
+
+.main{
+border:2px solid #d4af37;
+border-radius:20px;
+padding:20px 15px;
+max-width:450px;
+margin:auto;
+background:#111
+}
+
+.notice{
+background:#241d08;
+border:1px solid #d4af37;
+border-radius:12px;
+padding:13px 10px;
+color:#ffe28a;
+font-size:16px;
+line-height:1.9;
+margin-bottom:20px;
+font-weight:bold
+}
+
+h1{
+color:#e8c33c;
+font-size:32px;
+margin:10px 0 5px
+}
+
+.sub{
+color:#e8c33c;
+font-size:20px;
+margin:5px 0 25px
+}
+
+h2{
+color:#e8c33c;
+font-size:26px;
+margin:15px 0
+}
+
+input{
+width:100%;
+padding:16px;
+border-radius:12px;
+border:2px solid #d4af37;
+background:#000;
+color:#fff;
+text-align:center;
+font-size:26px;
+outline:none
+}
+
+.btn-search{
+background:#e8c33c;
+color:#000;
+width:100%;
+padding:16px;
+border:none;
+border-radius:12px;
+font-size:22px;
+font-weight:bold;
+margin-top:15px;
+cursor:pointer
+}
+
+#result{
+display:none;
+margin-top:15px;
+padding:16px;
+border-radius:12px;
+font-size:18px;
+line-height:2;
+word-break:break-all
+}
+
 .error{background:#5a0f0f !important}
-.success{background:#0a3a1a !important;border:1px solid #2ecc71}
-h3{color:#e8c33c;font-size:24px;margin-top:25px}
-.btn-wa{background:#22c55e;color:#fff;width:100%;padding:15px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:10px;cursor:pointer;display:block;text-decoration:none}
-.btn-phone{background:#c9a227;color:#000;width:100%;padding:15px;border:none;border-radius:12px;font-size:24px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
-.btn-insta{background:#ec4899;color:#fff;width:100%;padding:15px;border:none;border-radius:12px;font-size:22px;font-weight:bold;margin-top:12px;cursor:pointer;display:block;text-decoration:none}
-.footer{color:#888;font-size:13px;margin-top:20px}
+
+.success{
+background:#0a3a1a !important;
+border:1px solid #2ecc71
+}
+
+h3{
+color:#e8c33c;
+font-size:24px;
+margin-top:25px
+}
+
+.contact-info{
+background:#241d08;
+border:1px solid #d4af37;
+border-radius:12px;
+padding:13px;
+color:#ffe28a;
+font-size:17px;
+line-height:1.9;
+margin:12px 0 15px;
+font-weight:bold
+}
+
+.btn-wa{
+background:#22c55e;
+color:#fff;
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+font-size:22px;
+font-weight:bold;
+margin-top:10px;
+cursor:pointer;
+display:block;
+text-decoration:none
+}
+
+.btn-phone{
+background:#c9a227;
+color:#000;
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+font-size:24px;
+font-weight:bold;
+margin-top:12px;
+cursor:pointer;
+display:block;
+text-decoration:none
+}
+
+.btn-insta{
+background:#ec4899;
+color:#fff;
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+font-size:22px;
+font-weight:bold;
+margin-top:12px;
+cursor:pointer;
+display:block;
+text-decoration:none
+}
+
+.footer{
+color:#888;
+font-size:13px;
+margin-top:20px
+}
 </style>
 </head>
 
 <body>
 
 <div class="main">
+
+<!-- التنبيه التوضيحي أعلى الصفحة -->
+<div class="notice">
+📌 البيانات الظاهرة في نتائج البحث ناتجة عن الفحص وتسجيل يوسف الصقر، ولا تُعد اعتمادًا أو تأكيدًا للتسجيل من أي جمعية أو مؤسسة.
+</div>
 
 <h1>🦅 يوسف الصقر</h1>
 <div class="sub">✨ لخدمتكم دائماً ✨</div>
@@ -43,6 +192,11 @@ h3{color:#e8c33c;font-size:24px;margin-top:25px}
 <div id="result"></div>
 
 <h3>التواصل مع يوسف الصقر:</h3>
+
+<!-- توضيح خدمات التواصل -->
+<div class="contact-info">
+🤝 نقدر نفحص ليك ونسجل ونوثق ليك بياناتك من خلال التواصل معنا مباشرة.
+</div>
 
 <a class="btn-wa" href="https://wa.me/970595405711" target="_blank">💬 واتساب</a>
 
@@ -143,8 +297,6 @@ const institution=document.createElement('div');
 institution.textContent=(index+1)+'. '+(record.institution_name || '-');
 institution.style.fontWeight='bold';
 item.appendChild(institution);
-
-/* إظهار حالة التسجيل بدلاً من التاريخ */
 
 const status=document.createElement('div');
 status.textContent='مسجل في النظام ✅';
