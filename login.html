@@ -99,7 +99,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 
 <section id="dashboard" class="hidden">
 
-<!-- عدد الهويات دون تكرار -->
 <div class="counter-card">
  <div class="counter-title">المسجلين في النظام</div>
  <div class="counter-number" id="registeredCount">...</div>
@@ -257,9 +256,11 @@ function clearDuplicateWarnings(){
 
  document.querySelectorAll(".duplicate-warning").forEach(warning=>{
   warning.remove();
-});
+ });
 
-/* فحص التكرار في قاعدة البيانات والخانات الحالية */
+}
+
+/* فحص المؤسسة حسب رقم الهوية في قاعدة البيانات كلها */
 async function checkDuplicateInstitutions(national_id,rows,currentId){
 
  clearDuplicateWarnings();
@@ -269,12 +270,12 @@ async function checkDuplicateInstitutions(national_id,rows,currentId){
  if(!national_id) return false;
 
  const selectedNames=rows.map(row=>
-  row.querySelector(".institution-choice").value
+  row.querySelector(".institution-choice").value.trim()
  );
 
  const duplicates=new Set();
 
- /* فحص تكرار المؤسسة داخل الخانات نفسها */
+ /* فحص تكرار المؤسسة داخل الخانات الحالية */
  const nameCounts={};
 
  selectedNames.forEach(name=>{
@@ -289,38 +290,36 @@ async function checkDuplicateInstitutions(national_id,rows,currentId){
   }
  });
 
- /* فحص المؤسسات الموجودة مسبقاً لنفس الهوية */
+ /* فحص جميع السجلات السابقة لنفس الهوية والمؤسسات المختارة */
  const namesToCheck=[...new Set(selectedNames.filter(Boolean))];
 
  if(namesToCheck.length){
 
-  let query=db
+  const {data,error}=await db
    .from("beneficiary_records")
-   .select("id,institution_name")
+   .select("id,national_id,institution_name")
    .eq("national_id",national_id)
    .in("institution_name",namesToCheck);
-
-  const {data,error}=await query;
 
   if(error) throw error;
 
   (data||[]).forEach(record=>{
 
-   /* تجاهل السجل الحالي عند التعديل */
+   /* تجاهل السجل الحالي فقط عند التعديل */
    if(currentId && String(record.id)===String(currentId)){
     return;
    }
 
-   duplicates.add(record.institution_name);
+   duplicates.add(String(record.institution_name||"").trim());
 
   });
  }
 
- /* وضع الإشارة الحمراء على كل مؤسسة مكررة */
+ /* إظهار التحذير على كل مؤسسة مكررة */
  rows.forEach(row=>{
 
   const select=row.querySelector(".institution-choice");
-  const name=select.value;
+  const name=select.value.trim();
 
   if(name && duplicates.has(name)){
 
@@ -328,7 +327,7 @@ async function checkDuplicateInstitutions(national_id,rows,currentId){
 
    const warning=document.createElement("div");
    warning.className="duplicate-warning";
-   warning.textContent="⚠ هذه المؤسسة مسجلة مسبقاً لنفس رقم الهوية";
+   warning.textContent="⚠ موجودة على الرقم — هذا المستفيد مسجل مسبقاً في هذه المؤسسة";
 
    row.appendChild(warning);
   }
@@ -347,23 +346,28 @@ async function checkCurrentDuplicateInstitutions(){
   el("institutionFields").querySelectorAll(".institution-row")
  );
 
- if(!national_id) {
+ if(!national_id){
   clearDuplicateWarnings();
   return;
  }
 
  try{
 
-  await checkDuplicateInstitutions(
+  const duplicated=await checkDuplicateInstitutions(
    national_id,
    rows,
    el("recordId").value
   );
 
+  if(duplicated){
+   msg("⚠ توجد مؤسسة مسجلة مسبقاً لنفس رقم الهوية. احذف المؤسسة المكررة قبل الحفظ.","error");
+  }else{
+   hideMsg();
+  }
+
  }catch(error){
 
   console.error("خطأ فحص تكرار المؤسسة:",error.message);
-
   msg("تعذر التحقق من تكرار المؤسسة: "+error.message,"error");
 
  }
@@ -528,7 +532,6 @@ function addInstitutionField(name=""){
  select.className="institution-choice";
  fillSelect(select,name);
 
- /* فحص مباشر عند اختيار المؤسسة */
  select.addEventListener("change",()=>{
   checkCurrentDuplicateInstitutions();
  });
@@ -557,17 +560,19 @@ function updateInstitutionNumbers(){
  });
 }
 
+/* إنشاء خانة المؤسسة */
 function fillInstitutionFields(name=""){
 
  el("institutionFields").innerHTML="";
  addInstitutionField(name);
 }
 
-/* فحص رقم الهوية عند إدخاله */
+/* فحص رقم الهوية عند الخروج من الحقل */
 el("nationalId").addEventListener("blur",()=>{
  checkCurrentDuplicateInstitutions();
 });
 
+/* الحفظ */
 async function saveRecord(){
 
  hideMsg();
@@ -586,7 +591,7 @@ async function saveRecord(){
  );
 
  const records=rows.map(row=>({
-  institution_name:row.querySelector(".institution-choice").value
+  institution_name:row.querySelector(".institution-choice").value.trim()
  }));
 
  if(!beneficiary_name||!national_id||!search_code)
@@ -601,9 +606,13 @@ async function saveRecord(){
  if(records.some(r=>!r.institution_name))
   return msg("اختر المؤسسة في كل خانة","error");
 
- /* فحص التكرار قبل السماح بالحفظ */
+ const button=el("saveRecordBtn");
+ button.disabled=true;
+ button.textContent="جارٍ التحقق...";
+
  try{
 
+  /* الفحص النهائي قبل أي عملية حفظ */
   const duplicated=await checkDuplicateInstitutions(
    national_id,
    rows,
@@ -612,35 +621,23 @@ async function saveRecord(){
 
   if(duplicated){
 
+   button.disabled=false;
+   button.textContent="حفظ جميع المؤسسات";
+
    return msg(
-    "لا يمكن الحفظ: توجد مؤسسة مسجلة مسبقاً لنفس رقم الهوية. راجع الخانات المحددة بالأحمر.",
+    "⚠ لا يمكن الحفظ! توجد مؤسسة مسجلة مسبقاً على رقم الهوية. احذف المؤسسة المكررة أولاً.",
     "error"
    );
   }
 
- }catch(e){
+  const base={
+   beneficiary_name,
+   national_id,
+   search_code,
+   created_by:currentUser.id
+  };
 
-  console.error(e);
-
-  return msg(
-   "تعذر التحقق من تكرار المؤسسات: "+e.message,
-   "error"
-  );
-
- }
-
- const base={
-  beneficiary_name,
-  national_id,
-  search_code,
-  created_by:currentUser.id
- };
-
- const button=el("saveRecordBtn");
- button.disabled=true;
- button.textContent="جارٍ الحفظ...";
-
- try{
+  button.textContent="جارٍ الحفظ...";
 
   if(id){
 
