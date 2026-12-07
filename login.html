@@ -108,7 +108,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 <button class="red" onclick="logoutUser()">تسجيل الخروج</button>
 </div>
 
-<!-- المستفيدون والمؤسسات -->
 <div id="panel-beneficiaries">
 <div class="top-dashboard">
 <div class="counter-card">
@@ -154,7 +153,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </div>
 </div>
 
-<!-- الروابط -->
 <div id="panel-links" class="hidden">
 <div class="card">
 <h3>إضافة رابط موثوق</h3>
@@ -182,7 +180,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </div>
 </div>
 
-<!-- الأخبار -->
 <div id="panel-news" class="hidden">
 <div class="card">
 <h3>إضافة خبر أو إعلان تسجيل</h3>
@@ -206,7 +203,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </div>
 </div>
 
-<!-- معرض الصور -->
 <div id="panel-gallery" class="hidden">
 <div class="card">
 <h3 id="galleryFormTitle">🖼️ رفع صورة جديدة</h3>
@@ -237,7 +233,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </div>
 </div>
 
-<!-- المنشورات -->
 <div id="panel-posts" class="hidden">
 <div class="card">
 <h3 id="postFormTitle">📝 إضافة منشور جديد</h3>
@@ -267,7 +262,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </div>
 </div>
 
-<!-- طلبات الاشتراك -->
 <div id="panel-subscriptions" class="hidden">
 <div class="card">
 <h3>📩 طلبات الاشتراك والتسجيل</h3>
@@ -282,7 +276,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </div>
 </div>
 
-<!-- مشاركة واتساب -->
 <div id="panel-whatsapp" class="hidden">
 <div class="card">
 <h3>مشاركة الأخبار والروابط عبر واتساب</h3>
@@ -305,7 +298,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </div>
 </div>
 
-<!-- الإحصائيات -->
 <div id="panel-statistics" class="hidden">
 <div class="card">
 <h3>إحصائيات الموقع</h3>
@@ -558,6 +550,13 @@ function addInstitutionField(name=""){
  box.appendChild(row);
 }
 
+/* إصلاح دالة تعبئة المؤسسات */
+function fillInstitutionFields(name=""){
+ const box=el("institutionFields");
+ box.innerHTML="";
+ addInstitutionField(name);
+}
+
 function updateInstitutionNumbers(){
  Array.from(el("institutionFields").children).forEach((row,index)=>{
   row.querySelector("strong").textContent="مؤسسة رقم "+(index+1);
@@ -727,7 +726,7 @@ function editLink(x){
 async function deleteLink(id){
  if(!confirm("هل تريد حذف هذا الرابط؟"))return;
  const {error}=await db.from("site_links").delete().eq("id",id);
- if(error)return msg("تعذر الحذف: "+error.message,"error");
+ if(error)return msg("تعذر حذف الرابط: "+error.message,"error");
  await loadLinks();msg("تم حذف الرابط");
 }
 
@@ -777,7 +776,7 @@ function editNews(x){
 async function deleteNews(id){
  if(!confirm("هل تريد حذف هذا الخبر؟"))return;
  const {error}=await db.from("site_news").delete().eq("id",id);
- if(error)return msg("تعذر الحذف: "+error.message,"error");
+ if(error)return msg("تعذر حذف الخبر: "+error.message,"error");
  await loadNews();msg("تم حذف الخبر");
 }
 
@@ -944,10 +943,25 @@ async function loadPosts(){
  if(!cachedPosts.length){box.textContent="لا توجد منشورات";return}
  cachedPosts.forEach(x=>{
   const item=makeItem(x.title,x.content);
-  if(x.image_url){const img=document.createElement("img");img.src=x.image_url;img.alt=x.title||"صورة منشور";img.className="preview";item.prepend(img)}
-  const status=document.createElement("p");status.className=x.is_published?"published":"unpublished";
+  if(x.image_url){
+   const img=document.createElement("img");
+   img.src=x.image_url;
+   img.alt=x.title||"صورة منشور";
+   img.className="preview";
+   img.loading="lazy";
+   item.prepend(img);
+  }
+
+  const date=document.createElement("p");
+  date.className="small";
+  date.textContent="تاريخ النشر: "+(x.created_at?new Date(x.created_at).toLocaleString("ar"):"غير محدد");
+  item.appendChild(date);
+
+  const status=document.createElement("p");
+  status.className=x.is_published?"published":"unpublished";
   status.textContent=x.is_published?"منشور للزوار":"مسودة";
   item.appendChild(status);
+
   addAction(item,"تعديل","gold",()=>editPost(x));
   addAction(item,x.is_published?"إخفاء":"نشر",x.is_published?"gray":"whatsapp",()=>togglePost(x));
   addAction(item,"حذف","red",()=>deletePost(x));
@@ -957,12 +971,19 @@ async function loadPosts(){
 }
 
 function editPost(x){
- el("postEditId").value=x.id;el("postOldPath").value=x.storage_path||"";
- el("postTitle").value=x.title||"";el("postContent").value=x.content||"";
+ el("postEditId").value=x.id;
+ el("postOldPath").value=x.storage_path||"";
+ el("postTitle").value=x.title||"";
+ el("postContent").value=x.content||"";
  el("postPublished").value=String(!!x.is_published);
- if(x.image_url){el("postPreview").src=x.image_url;el("postPreview").classList.remove("hidden")}
- else el("postPreview").classList.add("hidden");
+ if(x.image_url){
+  el("postPreview").src=x.image_url;
+  el("postPreview").classList.remove("hidden");
+ }else{
+  el("postPreview").classList.add("hidden");
+ }
  el("postFormTitle").textContent="تعديل المنشور";
+ el("savePostBtn").textContent="حفظ التعديلات";
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
