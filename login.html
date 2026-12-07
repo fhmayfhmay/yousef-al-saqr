@@ -6,23 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>يوسف الصقر | نظام الإدارة</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f2f6f3;color:#24352b}
 header{background:#145b3b;color:white;text-align:center;padding:20px}
 main{max-width:1100px;margin:20px auto;padding:12px}
-.card{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #0001}
+.card,.counter-card{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #0001}
 h3{color:#17613e;margin-top:0}
-input,select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd8cf;border-radius:7px;font-size:16px;background:white}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd8cf;border-radius:7px;font-size:16px;background:white;font-family:Arial}
+textarea{min-height:100px;resize:vertical}
 button{padding:11px 16px;border:0;border-radius:7px;background:#17613e;color:white;font-size:15px;margin:4px;cursor:pointer}
 button:disabled{opacity:.5}
 .red{background:#a83232}
 .gray{background:#65736a}
 .gold{background:#a77b20}
+.whatsapp{background:#168b50}
 .add{background:#267a4e;width:100%;margin:10px 0}
-.item{border:1px solid #dce5de;border-radius:8px;padding:12px;margin:10px 0}
-.hidden{display:none}
+.hidden{display:none!important}
 #message{padding:10px;border-radius:7px;margin:10px 0;display:none}
 .success{background:#e1f4e7;color:#145b3b}
 .error{background:#fde7e7;color:#9a2525}
@@ -33,69 +33,34 @@ button:disabled{opacity:.5}
 hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 .actions{display:flex;flex-wrap:wrap;gap:5px}
 .actions button{flex:1}
-
-/* ترتيب أعلى لوحة الإدارة */
-.top-dashboard{
- display:grid;
- grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.5fr);
- gap:18px;
- align-items:start;
-}
-
-/* عداد المسجلين */
-.counter-card{
- background:white;
- padding:22px;
- border-radius:12px;
- margin-bottom:18px;
- text-align:center;
- box-shadow:0 2px 10px #0001;
- border:1px solid #dce5de;
-}
-.counter-title{
- color:#17613e;
- font-size:18px;
- font-weight:bold;
-}
-.counter-number{
- color:#145b3b;
- font-size:38px;
- font-weight:bold;
- margin-top:10px;
-}
-.counter-description{
- color:#637269;
- font-size:13px;
- margin-top:6px;
-}
-
-/* تنبيه المؤسسة المكررة */
-.duplicate-field{
- border:2px solid #d93030 !important;
- background:#fff0f0 !important;
- color:#a83232;
-}
-.duplicate-warning{
- color:#b42323;
- font-weight:bold;
- font-size:13px;
- margin:6px 0;
- padding:8px;
- background:#fde7e7;
- border-radius:6px;
-}
-
-/* ترتيب مناسب للموبايل */
+.top-dashboard{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.counter-card{text-align:center;border:1px solid #dce5de}
+.counter-title{color:#17613e;font-size:18px;font-weight:bold}
+.counter-number{color:#145b3b;font-size:38px;font-weight:bold;margin-top:10px}
+.counter-description{color:#637269;font-size:13px;margin-top:6px}
+.duplicate-field{border:2px solid #d93030!important;background:#fff0f0!important;color:#a83232}
+.duplicate-warning{color:#b42323;font-weight:bold;font-size:13px;margin:6px 0;padding:8px;background:#fde7e7;border-radius:6px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.nav button{margin:0;min-height:45px}
+.nav button.active{background:#a77b20}
+.item{border:1px solid #dce5de;border-radius:9px;padding:13px;margin:12px 0;overflow-wrap:anywhere;background:#fff}
+.item p{line-height:1.7}
+.item-title{font-weight:bold;color:#145b3b;font-size:17px}
+.published{color:#168542;font-weight:bold}
+.unpublished{color:#a83232;font-weight:bold}
+.notice{padding:13px;background:#fff7e5;border:1px solid #ead6a5;border-radius:8px;color:#765515;line-height:1.8;margin:12px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-box{background:#f4f8f5;border:1px solid #dce5de;padding:18px;border-radius:10px;text-align:center}
+.stat-box strong{display:block;font-size:28px;color:#145b3b;margin-top:8px}
+.ltr{direction:ltr;text-align:left;overflow-wrap:anywhere}
 @media(max-width:700px){
- .top-dashboard{
-  grid-template-columns:1fr;
-  gap:0;
- }
+ .top-dashboard{grid-template-columns:1fr;gap:0}
  main{padding:10px}
+ .nav{grid-template-columns:repeat(2,1fr)}
+ .stat-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -104,7 +69,6 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </header>
 
 <main>
-
 <div id="message"></div>
 
 <section class="card" id="loginSection">
@@ -116,101 +80,169 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 
 <section id="dashboard" class="hidden">
 
-<!-- أعلى لوحة الإدارة: العداد وإضافة المستفيد بجانب بعض -->
-<div class="top-dashboard">
+<div class="card">
+<h3>لوحة الإدارة الرئيسية</h3>
+<div class="small">اختر القسم الذي تريد إدارته</div>
+<div class="nav">
+<button class="active" onclick="showPanel('beneficiaries',this)">المستفيدون والمؤسسات</button>
+<button onclick="showPanel('links',this)">الروابط الموثوقة</button>
+<button onclick="showPanel('news',this)">الأخبار والإعلانات</button>
+<button onclick="showPanel('whatsapp',this)">مشاركة واتساب</button>
+<button onclick="showPanel('statistics',this)">الإحصائيات</button>
+</div>
+<button class="red" onclick="logoutUser()">تسجيل الخروج</button>
+</div>
 
+<!-- قسم المستفيدين الأصلي -->
+<div id="panel-beneficiaries">
+
+<div class="top-dashboard">
 <div class="counter-card">
- <div class="counter-title">المسجلين في النظام</div>
- <div class="counter-number" id="registeredCount">...</div>
- <div class="counter-description">عدد أرقام الهويات المسجلة دون تكرار</div>
+<div class="counter-title">المسجلين في النظام</div>
+<div class="counter-number" id="registeredCount">...</div>
+<div class="counter-description">عدد أرقام الهويات المسجلة دون تكرار</div>
 </div>
 
 <div class="card">
 <h3 id="recordFormTitle">إضافة سجل لمستفيد</h3>
-
 <input id="recordId" type="hidden">
-
 <label>اسم المستفيد</label>
 <input id="fullName" placeholder="اسم المستفيد">
-
 <label>رقم الهوية</label>
 <input id="nationalId" inputmode="numeric" placeholder="رقم الهوية">
-
 <label>رقم البحث (9 أرقام)</label>
 <input id="searchCode" inputmode="numeric" maxlength="9" placeholder="رقم البحث">
-
 <hr>
-
 <h3>المؤسسات المسجل فيها المستفيد</h3>
-
-<p class="small" id="recordHelp">
-أدخل بيانات المستفيد مرة واحدة، ثم اختر المؤسسات التي تريد تسجيله فيها.
-إذا كانت المؤسسة مسجلة مسبقاً لنفس رقم الهوية ستظهر إشارة حمراء.
-</p>
-
+<p class="small" id="recordHelp">أدخل بيانات المستفيد مرة واحدة، ثم اختر المؤسسات التي تريد تسجيله فيها. إذا كانت المؤسسة مسجلة مسبقاً لنفس رقم الهوية ستظهر إشارة حمراء.</p>
 <div id="institutionFields"></div>
-
-<button type="button" class="add" onclick="addInstitutionField()">
-＋ إضافة مؤسسة أخرى
-</button>
-
-<button onclick="saveRecord()" id="saveRecordBtn">
-حفظ جميع المؤسسات
-</button>
-
-<button class="gray" onclick="clearRecordForm()">
-إلغاء
-</button>
-
+<button type="button" class="add" onclick="addInstitutionField()">＋ إضافة مؤسسة أخرى</button>
+<button onclick="saveRecord()" id="saveRecordBtn">حفظ جميع المؤسسات</button>
+<button class="gray" onclick="clearRecordForm()">إلغاء</button>
+</div>
 </div>
 
-</div>
-
-<div class="card">
-<h3>لوحة الإدارة</h3>
-<button class="red" onclick="logoutUser()">تسجيل الخروج</button>
-</div>
-
-<!-- إضافة المؤسسة أصبحت أسفل إضافة المستفيد -->
 <div class="card">
 <h3>إضافة مؤسسة إلى قائمة التسجيل</h3>
-
 <label>اسم المؤسسة</label>
 <input id="institutionName" placeholder="اسم المؤسسة">
-
 <label>نوع المؤسسة</label>
 <input id="institutionType" placeholder="نوع المؤسسة">
-
 <button onclick="saveInstitution()">حفظ المؤسسة</button>
 <button class="gray" onclick="clearInstitutionForm()">إلغاء</button>
-
-<p class="small">
-المؤسسات التي تضيفها تُحفظ في قاعدة البيانات وتظهر في قائمة الاختيار عند تسجيل المستفيدين.
-</p>
+<p class="small">المؤسسات التي تضيفها تُحفظ في قاعدة البيانات وتظهر في قائمة الاختيار.</p>
 </div>
 
 <div class="card">
 <h3>البحث في السجلات</h3>
-
 <input id="adminSearch" placeholder="رقم الهوية أو رقم البحث">
-
 <button onclick="searchRecords()">بحث</button>
-
 <div id="recordResults"></div>
+</div>
+</div>
+
+<!-- قسم الروابط -->
+<div id="panel-links" class="hidden">
+<div class="card">
+<h3>إضافة رابط موثوق</h3>
+<input id="linkEditId" type="hidden">
+<label>اسم الرابط</label>
+<input id="linkTitle" placeholder="اسم الرابط">
+<label>الرابط الإلكتروني</label>
+<input id="linkUrl" type="url" placeholder="https://example.com">
+<label>وصف الرابط</label>
+<textarea id="linkDescription" placeholder="وصف مختصر للرابط"></textarea>
+<label>تصنيف الرابط</label>
+<input id="linkCategory" placeholder="مثال: تسجيل، مساعدات، خدمات">
+<label>حالة النشر</label>
+<select id="linkPublished">
+<option value="true">منشور للزوار</option>
+<option value="false">مسودة - غير منشور</option>
+</select>
+<button onclick="saveLink()" id="saveLinkBtn">حفظ الرابط</button>
+<button class="gray" onclick="clearLinkForm()">إلغاء</button>
+</div>
+<div class="card">
+<h3>الروابط المضافة</h3>
+<button onclick="loadLinks()">تحديث القائمة</button>
+<div id="linksList"></div>
+</div>
+</div>
+
+<!-- قسم الأخبار -->
+<div id="panel-news" class="hidden">
+<div class="card">
+<h3>إضافة خبر أو إعلان تسجيل</h3>
+<input id="newsEditId" type="hidden">
+<label>عنوان الخبر</label>
+<input id="newsTitle" placeholder="عنوان الخبر">
+<label>تفاصيل الخبر</label>
+<textarea id="newsContent" placeholder="اكتب تفاصيل الخبر هنا"></textarea>
+<label>حالة النشر</label>
+<select id="newsPublished">
+<option value="true">منشور للزوار</option>
+<option value="false">مسودة - غير منشور</option>
+</select>
+<button onclick="saveNews()" id="saveNewsBtn">حفظ الخبر</button>
+<button class="gray" onclick="clearNewsForm()">إلغاء</button>
+</div>
+<div class="card">
+<h3>الأخبار والإعلانات المضافة</h3>
+<button onclick="loadNews()">تحديث القائمة</button>
+<div id="newsList"></div>
+</div>
+</div>
+
+<!-- مشاركة واتساب -->
+<div id="panel-whatsapp" class="hidden">
+<div class="card">
+<h3>مشاركة الأخبار والروابط عبر واتساب</h3>
+<p class="small">اختر خبراً أو رابطاً محفوظاً، وسيتم تجهيز رسالة واتساب. بعدها تختار الأشخاص أو المجموعة وترسل بنفسك.</p>
+<label>نوع المشاركة</label>
+<select id="shareType" onchange="loadShareItems()">
+<option value="news">أخبار التسجيل</option>
+<option value="links">الروابط الموثوقة</option>
+</select>
+<label>اختر المحتوى</label>
+<select id="shareItem" onchange="prepareShareMessage()">
+<option value="">اختر المحتوى</option>
+</select>
+<label>نص الرسالة</label>
+<textarea id="shareMessage" placeholder="ستظهر الرسالة هنا بعد اختيار المحتوى"></textarea>
+<button class="whatsapp" onclick="shareWhatsApp()">فتح واتساب للمشاركة</button>
+<button class="gray" onclick="copyShareMessage()">نسخ الرسالة</button>
+<div class="notice">المشاركة يدوية من حساب واتساب الخاص بك. الموقع لا يرسل رسائل تلقائية ولا يختار المستلمين بدلاً منك.</div>
+</div>
+</div>
+
+<!-- الإحصائيات -->
+<div id="panel-statistics" class="hidden">
+<div class="card">
+<h3>إحصائيات الموقع</h3>
+<div class="stat-grid">
+<div class="stat-box">أرقام الهويات المسجلة<strong id="statsRegistered">...</strong></div>
+<div class="stat-box">إجمالي الزيارات<strong id="statsVisits">...</strong></div>
+<div class="stat-box">اشتراكات الإشعارات<strong id="statsSubscribers">...</strong></div>
+<div class="stat-box">الروابط المنشورة<strong id="statsLinks">...</strong></div>
+<div class="stat-box">الأخبار المنشورة<strong id="statsNews">...</strong></div>
+</div>
+<button onclick="loadStatistics()">تحديث الإحصائيات</button>
+<p class="small">اشتراكات الإشعارات ليست أرقام واتساب. وعدّاد الزيارات يعتمد على تسجيل الزيارات من صفحة الزوار.</p>
+</div>
 </div>
 
 </section>
 </main>
 
 <script>
-
 const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
 const SUPABASE_KEY="sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null;
 let availableInstitutions=[];
+let cachedLinks=[];
+let cachedNews=[];
 
 const el=id=>document.getElementById(id);
 
@@ -221,214 +253,131 @@ function msg(t,type="success"){
  e.style.display="block";
  window.scrollTo({top:0,behavior:"smooth"});
 }
+function hideMsg(){el("message").style.display="none"}
 
-function hideMsg(){
- el("message").style.display="none";
+function showPanel(name,button){
+ document.querySelectorAll('[id^="panel-"]').forEach(p=>p.classList.add("hidden"));
+ el("panel-"+name).classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+
+ if(name==="links")loadLinks();
+ if(name==="news")loadNews();
+ if(name==="whatsapp")loadShareItems();
+ if(name==="statistics")loadStatistics();
 }
 
 /* حساب الهويات المختلفة دون تكرار */
 async function loadRegisteredCount(){
-
  const number=el("registeredCount");
  number.textContent="...";
-
  try{
-
   const uniqueIds=new Set();
   let from=0;
   const pageSize=1000;
-
   while(true){
-
-   const {data,error}=await db
-    .from("beneficiary_records")
+   const {data,error}=await db.from("beneficiary_records")
     .select("id,national_id")
     .not("national_id","is",null)
     .order("national_id",{ascending:true})
     .order("id",{ascending:true})
     .range(from,from+pageSize-1);
-
-   if(error) throw error;
-
+   if(error)throw error;
    data.forEach(row=>{
     const id=String(row.national_id||"").trim();
-    if(id) uniqueIds.add(id);
+    if(id)uniqueIds.add(id);
    });
-
-   if(data.length<pageSize) break;
-
+   if(data.length<pageSize)break;
    from+=pageSize;
   }
-
   number.textContent=uniqueIds.size.toLocaleString("en-US");
-
+  return uniqueIds.size;
  }catch(error){
-
-  console.error("تعذر حساب المسجلين:",error.message);
+  console.error(error);
   number.textContent="—";
-
+  return null;
  }
 }
 
-/* إزالة إشارات التكرار */
 function clearDuplicateWarnings(){
-
- document.querySelectorAll(".duplicate-field").forEach(select=>{
-  select.classList.remove("duplicate-field");
- });
-
- document.querySelectorAll(".duplicate-warning").forEach(warning=>{
-  warning.remove();
- });
-
+ document.querySelectorAll(".duplicate-field").forEach(s=>s.classList.remove("duplicate-field"));
+ document.querySelectorAll(".duplicate-warning").forEach(w=>w.remove());
 }
 
-/* فحص المؤسسة حسب رقم الهوية في قاعدة البيانات كلها */
 async function checkDuplicateInstitutions(national_id,rows,currentId){
-
  clearDuplicateWarnings();
-
  national_id=String(national_id||"").trim();
+ if(!national_id)return false;
 
- if(!national_id) return false;
-
- const selectedNames=rows.map(row=>
-  row.querySelector(".institution-choice").value.trim()
- );
-
+ const selectedNames=rows.map(row=>row.querySelector(".institution-choice").value.trim());
  const duplicates=new Set();
-
- /* فحص تكرار المؤسسة داخل الخانات الحالية */
  const nameCounts={};
 
  selectedNames.forEach(name=>{
-  if(name){
-   nameCounts[name]=(nameCounts[name]||0)+1;
-  }
+  if(name)nameCounts[name]=(nameCounts[name]||0)+1;
  });
-
  Object.keys(nameCounts).forEach(name=>{
-  if(nameCounts[name]>1){
-   duplicates.add(name);
-  }
+  if(nameCounts[name]>1)duplicates.add(name);
  });
 
- /* فحص جميع السجلات السابقة لنفس الهوية والمؤسسات المختارة */
  const namesToCheck=[...new Set(selectedNames.filter(Boolean))];
-
  if(namesToCheck.length){
-
-  const {data,error}=await db
-   .from("beneficiary_records")
+  const {data,error}=await db.from("beneficiary_records")
    .select("id,national_id,institution_name")
    .eq("national_id",national_id)
    .in("institution_name",namesToCheck);
-
-  if(error) throw error;
+  if(error)throw error;
 
   (data||[]).forEach(record=>{
-
-   /* تجاهل السجل الحالي فقط عند التعديل */
-   if(currentId && String(record.id)===String(currentId)){
-    return;
-   }
-
+   if(currentId&&String(record.id)===String(currentId))return;
    duplicates.add(String(record.institution_name||"").trim());
-
   });
  }
 
- /* إظهار التحذير على كل مؤسسة مكررة */
  rows.forEach(row=>{
-
   const select=row.querySelector(".institution-choice");
   const name=select.value.trim();
-
-  if(name && duplicates.has(name)){
-
+  if(name&&duplicates.has(name)){
    select.classList.add("duplicate-field");
-
    const warning=document.createElement("div");
    warning.className="duplicate-warning";
    warning.textContent="⚠ موجودة على الرقم — هذا المستفيد مسجل مسبقاً في هذه المؤسسة";
-
    row.appendChild(warning);
   }
-
  });
-
  return duplicates.size>0;
 }
 
-/* فحص مباشر عند تغيير المؤسسة أو رقم الهوية */
 async function checkCurrentDuplicateInstitutions(){
-
  const national_id=el("nationalId").value.trim();
-
- const rows=Array.from(
-  el("institutionFields").querySelectorAll(".institution-row")
- );
-
- if(!national_id){
-  clearDuplicateWarnings();
-  return;
- }
-
+ const rows=Array.from(el("institutionFields").querySelectorAll(".institution-row"));
+ if(!national_id){clearDuplicateWarnings();return}
  try{
-
-  const duplicated=await checkDuplicateInstitutions(
-   national_id,
-   rows,
-   el("recordId").value
-  );
-
-  if(duplicated){
-   msg("⚠ توجد مؤسسة مسجلة مسبقاً لنفس رقم الهوية. احذف المؤسسة المكررة قبل الحفظ.","error");
-  }else{
-   hideMsg();
-  }
-
+  const duplicated=await checkDuplicateInstitutions(national_id,rows,el("recordId").value);
+  if(duplicated)msg("⚠ توجد مؤسسة مسجلة مسبقاً لنفس رقم الهوية.","error");
+  else hideMsg();
  }catch(error){
-
-  console.error("خطأ فحص تكرار المؤسسة:",error.message);
   msg("تعذر التحقق من تكرار المؤسسة: "+error.message,"error");
-
  }
 }
 
 async function loginUser(){
-
  hideMsg();
-
  const email=el("email").value.trim();
  const password=el("password").value;
+ if(!email||!password)return msg("أدخل بيانات الدخول","error");
 
- if(!email||!password)
-  return msg("أدخل بيانات الدخول","error");
-
- const {error}=await db.auth.signInWithPassword({
-  email,password
- });
-
- if(error)
-  return msg("تعذر الدخول: "+error.message,"error");
-
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error)return msg("تعذر الدخول: "+error.message,"error");
  await checkAdmin();
 }
 
 async function checkAdmin(){
-
  const {data:{user}}=await db.auth.getUser();
-
- if(!user){
-  showLogin();
-  return;
- }
+ if(!user){showLogin();return}
 
  const {data,error}=await db.from("admins")
-  .select("user_id")
-  .eq("user_id",user.id)
-  .maybeSingle();
+  .select("user_id").eq("user_id",user.id).maybeSingle();
 
  if(error||!data){
   await db.auth.signOut();
@@ -437,10 +386,8 @@ async function checkAdmin(){
  }
 
  currentUser=user;
-
  el("loginSection").classList.add("hidden");
  el("dashboard").classList.remove("hidden");
-
  await loadInstitutions();
  await loadRegisteredCount();
  fillInstitutionFields();
@@ -459,18 +406,10 @@ async function logoutUser(){
 }
 
 async function loadInstitutions(){
-
  const {data,error}=await db.from("institutions")
-  .select("id,name,type")
-  .order("id",{ascending:true});
-
- if(error){
-  msg("تعذر تحميل المؤسسات: "+error.message,"error");
-  return;
- }
-
+  .select("id,name,type").order("id",{ascending:true});
+ if(error){msg("تعذر تحميل المؤسسات: "+error.message,"error");return}
  availableInstitutions=data||[];
-
  document.querySelectorAll(".institution-choice").forEach(select=>{
   const selected=select.value;
   fillSelect(select,selected);
@@ -478,41 +417,22 @@ async function loadInstitutions(){
 }
 
 async function saveInstitution(){
-
  hideMsg();
-
  const name=el("institutionName").value.trim();
  const type=el("institutionType").value.trim();
+ if(!name||!type)return msg("أكمل بيانات المؤسسة","error");
 
- if(!name||!type)
-  return msg("أكمل بيانات المؤسسة","error");
-
- const button=document.querySelector(
-  'button[onclick="saveInstitution()"]'
- );
-
+ const button=document.querySelector('button[onclick="saveInstitution()"]');
  button.disabled=true;
-
  try{
-
-  const {error}=await db.from("institutions")
-   .insert({name,type});
-
-  if(error) throw error;
-
+  const {error}=await db.from("institutions").insert({name,type});
+  if(error)throw error;
   clearInstitutionForm();
   await loadInstitutions();
-
   msg("تم حفظ المؤسسة بنجاح");
-
  }catch(e){
-
   msg("تعذر حفظ المؤسسة: "+e.message,"error");
-
- }finally{
-
-  button.disabled=false;
- }
+ }finally{button.disabled=false}
 }
 
 function clearInstitutionForm(){
@@ -521,335 +441,499 @@ function clearInstitutionForm(){
 }
 
 function fillSelect(select,selected=""){
-
  select.innerHTML="";
-
  const first=document.createElement("option");
  first.value="";
  first.textContent="اختر المؤسسة";
  select.appendChild(first);
-
  availableInstitutions.forEach(inst=>{
-
   const option=document.createElement("option");
   option.value=inst.name;
   option.textContent=inst.name;
-
   select.appendChild(option);
  });
-
  select.value=selected;
 }
 
 function addInstitutionField(name=""){
-
  const box=el("institutionFields");
-
  const row=document.createElement("div");
  row.className="institution-row";
-
  const title=document.createElement("strong");
  title.textContent="مؤسسة رقم "+(box.children.length+1);
-
  const select=document.createElement("select");
  select.className="institution-choice";
  fillSelect(select,name);
-
- select.addEventListener("change",()=>{
-  checkCurrentDuplicateInstitutions();
- });
-
+ select.addEventListener("change",checkCurrentDuplicateInstitutions);
  const remove=document.createElement("button");
  remove.type="button";
  remove.className="red";
  remove.textContent="حذف هذه المؤسسة";
-
  remove.onclick=()=>{
   row.remove();
   updateInstitutionNumbers();
   checkCurrentDuplicateInstitutions();
  };
-
  row.append(title,select,remove);
  box.appendChild(row);
 }
 
 function updateInstitutionNumbers(){
-
- const rows=el("institutionFields").children;
-
- Array.from(rows).forEach((row,index)=>{
+ Array.from(el("institutionFields").children).forEach((row,index)=>{
   row.querySelector("strong").textContent="مؤسسة رقم "+(index+1);
  });
 }
 
-/* إنشاء خانة المؤسسة */
 function fillInstitutionFields(name=""){
-
  el("institutionFields").innerHTML="";
  addInstitutionField(name);
 }
 
-/* فحص رقم الهوية عند الخروج من الحقل */
-el("nationalId").addEventListener("blur",()=>{
- checkCurrentDuplicateInstitutions();
-});
+el("nationalId").addEventListener("blur",checkCurrentDuplicateInstitutions);
 
-/* الحفظ */
 async function saveRecord(){
-
  hideMsg();
-
- if(!currentUser)
-  return msg("سجّل الدخول أولاً","error");
+ if(!currentUser)return msg("سجّل الدخول أولاً","error");
 
  const id=el("recordId").value;
-
  const beneficiary_name=el("fullName").value.trim();
  const national_id=el("nationalId").value.trim();
  const search_code=el("searchCode").value.trim();
+ const rows=Array.from(el("institutionFields").querySelectorAll(".institution-row"));
+ const records=rows.map(row=>({institution_name:row.querySelector(".institution-choice").value.trim()}));
 
- const rows=Array.from(
-  el("institutionFields").querySelectorAll(".institution-row")
- );
-
- const records=rows.map(row=>({
-  institution_name:row.querySelector(".institution-choice").value.trim()
- }));
-
- if(!beneficiary_name||!national_id||!search_code)
-  return msg("أكمل بيانات المستفيد","error");
-
- if(!/^[0-9]{9}$/.test(search_code))
-  return msg("رقم البحث يجب أن يتكون من 9 أرقام","error");
-
- if(records.length===0)
-  return msg("أضف مؤسسة واحدة على الأقل","error");
-
- if(records.some(r=>!r.institution_name))
-  return msg("اختر المؤسسة في كل خانة","error");
+ if(!beneficiary_name||!national_id||!search_code)return msg("أكمل بيانات المستفيد","error");
+ if(!/^[0-9]{9}$/.test(search_code))return msg("رقم البحث يجب أن يتكون من 9 أرقام","error");
+ if(records.length===0)return msg("أضف مؤسسة واحدة على الأقل","error");
+ if(records.some(r=>!r.institution_name))return msg("اختر المؤسسة في كل خانة","error");
 
  const button=el("saveRecordBtn");
  button.disabled=true;
  button.textContent="جارٍ التحقق...";
 
  try{
-
-  /* الفحص النهائي قبل أي عملية حفظ */
-  const duplicated=await checkDuplicateInstitutions(
-   national_id,
-   rows,
-   id
-  );
-
+  const duplicated=await checkDuplicateInstitutions(national_id,rows,id);
   if(duplicated){
-
    button.disabled=false;
    button.textContent="حفظ جميع المؤسسات";
-
-   return msg(
-    "⚠ لا يمكن الحفظ! توجد مؤسسة مسجلة مسبقاً على رقم الهوية. احذف المؤسسة المكررة أولاً.",
-    "error"
-   );
+   return msg("⚠ لا يمكن الحفظ! توجد مؤسسة مسجلة مسبقاً على رقم الهوية.","error");
   }
 
-  const base={
-   beneficiary_name,
-   national_id,
-   search_code,
-   created_by:currentUser.id
-  };
-
+  const base={beneficiary_name,national_id,search_code,created_by:currentUser.id};
   button.textContent="جارٍ الحفظ...";
 
   if(id){
-
-   const {error:updateError}=await db
-    .from("beneficiary_records")
-    .update({
-     ...base,
-     ...records[0]
-    })
-    .eq("id",id);
-
-   if(updateError) throw updateError;
+   const {error:updateError}=await db.from("beneficiary_records")
+    .update({...base,...records[0]}).eq("id",id);
+   if(updateError)throw updateError;
 
    if(records.length>1){
-
-    const newRecords=records.slice(1).map(r=>({
-     ...base,
-     ...r
-    }));
-
-    const {error:insertError}=await db
-     .from("beneficiary_records")
-     .insert(newRecords);
-
-    if(insertError) throw insertError;
+    const newRecords=records.slice(1).map(r=>({...base,...r}));
+    const {error:insertError}=await db.from("beneficiary_records").insert(newRecords);
+    if(insertError)throw insertError;
    }
-
   }else{
-
-   const newRecords=records.map(r=>({
-    ...base,
-    ...r
-   }));
-
-   const {error}=await db
-    .from("beneficiary_records")
-    .insert(newRecords);
-
-   if(error) throw error;
+   const newRecords=records.map(r=>({...base,...r}));
+   const {error}=await db.from("beneficiary_records").insert(newRecords);
+   if(error)throw error;
   }
 
   clearRecordForm();
-
   await loadRegisteredCount();
-
   el("adminSearch").value=search_code;
   await searchRecords();
-
   msg("تم حفظ السجلات بنجاح");
-
  }catch(e){
-
   console.error(e);
   msg("تعذر الحفظ: "+e.message,"error");
-
  }finally{
-
   button.disabled=false;
   button.textContent="حفظ جميع المؤسسات";
  }
 }
 
 async function searchRecords(){
-
  const term=el("adminSearch").value.trim();
  const box=el("recordResults");
-
- if(!term)
-  return msg("أدخل رقم البحث أو الهوية","error");
-
+ if(!term)return msg("أدخل رقم البحث أو الهوية","error");
  box.textContent="جارٍ البحث...";
 
  let query=db.from("beneficiary_records").select("*");
-
  if(/^[0-9]+$/.test(term)){
-  query=query.or(
-   "national_id.eq."+term+",search_code.eq."+term
-  );
+  query=query.or("national_id.eq."+term+",search_code.eq."+term);
  }else{
   query=query.eq("national_id",term);
  }
 
- const {data,error}=await query.order(
-  "created_at",{ascending:false}
- );
-
- if(error){
-  box.textContent="تعذر البحث: "+error.message;
-  return;
- }
-
+ const {data,error}=await query.order("created_at",{ascending:false});
+ if(error){box.textContent="تعذر البحث: "+error.message;return}
  box.innerHTML="";
-
- if(!data||!data.length){
-  box.textContent="لا توجد سجلات";
-  return;
- }
+ if(!data||!data.length){box.textContent="لا توجد سجلات";return}
 
  data.forEach(x=>{
-
   const d=document.createElement("div");
   d.className="item";
-
-  const p=document.createElement("p");
-  p.textContent="الاسم: "+(x.beneficiary_name||"");
-
-  const n=document.createElement("p");
-  n.textContent="رقم الهوية: "+(x.national_id||"");
-
-  const i=document.createElement("p");
-  i.textContent="المؤسسة: "+(x.institution_name||"");
-
-  const c=document.createElement("p");
-  c.textContent="رقم البحث: "+(x.search_code||"");
-
-  const status=document.createElement("p");
-  status.className="status";
-  status.textContent="مسجل في النظام ✅";
-
-  const edit=document.createElement("button");
-  edit.className="gold";
-  edit.textContent="تعديل";
-  edit.onclick=()=>editRecord(x);
-
-  const del=document.createElement("button");
-  del.className="red";
-  del.textContent="حذف";
-  del.onclick=()=>deleteRecord(x.id);
-
+  const p=document.createElement("p");p.textContent="الاسم: "+(x.beneficiary_name||"");
+  const n=document.createElement("p");n.textContent="رقم الهوية: "+(x.national_id||"");
+  const i=document.createElement("p");i.textContent="المؤسسة: "+(x.institution_name||"");
+  const c=document.createElement("p");c.textContent="رقم البحث: "+(x.search_code||"");
+  const status=document.createElement("p");status.className="status";status.textContent="مسجل في النظام ✅";
+  const edit=document.createElement("button");edit.className="gold";edit.textContent="تعديل";edit.onclick=()=>editRecord(x);
+  const del=document.createElement("button");del.className="red";del.textContent="حذف";del.onclick=()=>deleteRecord(x.id);
   d.append(p,n,i,c,status,edit,del);
   box.append(d);
  });
 }
 
 function editRecord(x){
-
  el("recordId").value=x.id;
  el("fullName").value=x.beneficiary_name||"";
  el("nationalId").value=x.national_id||"";
  el("searchCode").value=x.search_code||"";
-
  el("recordFormTitle").textContent="تعديل سجل وإضافة مؤسسات";
- el("recordHelp").textContent=
-  "الخانة الأولى لتعديل المؤسسة الحالية، وأضف خانات أخرى لإضافة مؤسسات جديدة.";
-
+ el("recordHelp").textContent="الخانة الأولى لتعديل المؤسسة الحالية، وأضف خانات أخرى لإضافة مؤسسات جديدة.";
  fillInstitutionFields(x.institution_name||"");
-
  checkCurrentDuplicateInstitutions();
-
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function deleteRecord(id){
-
  if(!confirm("هل تريد حذف هذا السجل؟"))return;
-
- const {error}=await db.from("beneficiary_records")
-  .delete()
-  .eq("id",id);
-
- if(error)
-  return msg("تعذر الحذف: "+error.message,"error");
-
+ const {error}=await db.from("beneficiary_records").delete().eq("id",id);
+ if(error)return msg("تعذر الحذف: "+error.message,"error");
  await loadRegisteredCount();
  await searchRecords();
-
  msg("تم حذف السجل");
 }
 
 function clearRecordForm(){
-
  el("recordId").value="";
  el("fullName").value="";
  el("nationalId").value="";
  el("searchCode").value="";
-
  el("recordFormTitle").textContent="إضافة سجل لمستفيد";
- el("recordHelp").textContent=
-  "أدخل بيانات المستفيد مرة واحدة، ثم اختر المؤسسات التي تريد تسجيله فيها.";
-
+ el("recordHelp").textContent="أدخل بيانات المستفيد مرة واحدة، ثم اختر المؤسسات التي تريد تسجيله فيها. إذا كانت المؤسسة مسجلة مسبقاً لنفس رقم الهوية ستظهر إشارة حمراء.";
  fillInstitutionFields();
  clearDuplicateWarnings();
 }
 
-db.auth.getSession().then(({data})=>{
- if(data.session) checkAdmin();
+/* أدوات عامة لعرض بيانات آمنة */
+function makeItem(title,description){
+ const box=document.createElement("div");
+ box.className="item";
+ const h=document.createElement("div");
+ h.className="item-title";
+ h.textContent=title||"بدون عنوان";
+ box.appendChild(h);
+ if(description){
+  const p=document.createElement("p");
+  p.textContent=description;
+  box.appendChild(p);
+ }
+ return box;
+}
+function addAction(box,label,cls,fn){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.className=cls||"";
+ b.onclick=fn;
+ box.appendChild(b);
+ return b;
+}
+function safeWebUrl(value){
+ try{
+  const u=new URL(value);
+  if(u.protocol==="https:"||u.protocol==="http:")return u.href;
+ }catch(e){}
+ return null;
+}
+
+/* إدارة الروابط */
+async function saveLink(){
+ hideMsg();
+ const id=el("linkEditId").value;
+ const title=el("linkTitle").value.trim();
+ const url=safeWebUrl(el("linkUrl").value.trim());
+ const description=el("linkDescription").value.trim();
+ const category=el("linkCategory").value.trim()||"عام";
+ const is_published=el("linkPublished").value==="true";
+
+ if(!title||!url)return msg("أدخل اسم الرابط ورابطاً صحيحاً يبدأ بـ https أو http","error");
+
+ const button=el("saveLinkBtn");
+ button.disabled=true;
+ try{
+  const record={title,url,description,category,is_published};
+  const result=id
+   ?await db.from("site_links").update(record).eq("id",id)
+   :await db.from("site_links").insert(record);
+  if(result.error)throw result.error;
+  clearLinkForm();
+  await loadLinks();
+  msg(id?"تم تعديل الرابط بنجاح":"تم إضافة الرابط بنجاح");
+ }catch(e){
+  msg("تعذر حفظ الرابط: "+e.message,"error");
+ }finally{button.disabled=false}
+}
+
+function clearLinkForm(){
+ el("linkEditId").value="";
+ el("linkTitle").value="";
+ el("linkUrl").value="";
+ el("linkDescription").value="";
+ el("linkCategory").value="";
+ el("linkPublished").value="true";
+ el("saveLinkBtn").textContent="حفظ الرابط";
+}
+
+async function loadLinks(){
+ const box=el("linksList");
+ box.textContent="جارٍ تحميل الروابط...";
+ const {data,error}=await db.from("site_links").select("*").order("created_at",{ascending:false});
+ if(error){box.textContent="تعذر تحميل الروابط: "+error.message;return}
+ cachedLinks=data||[];
+ box.innerHTML="";
+ if(!cachedLinks.length){box.textContent="لا توجد روابط مضافة حتى الآن";return}
+
+ cachedLinks.forEach(link=>{
+  const item=makeItem(link.title,link.description);
+  const url=document.createElement("p");
+  url.className="ltr";
+  url.textContent=link.url;
+  const cat=document.createElement("p");
+  cat.textContent="التصنيف: "+(link.category||"عام");
+  const status=document.createElement("p");
+  status.className=link.is_published?"published":"unpublished";
+  status.textContent=link.is_published?"منشور للزوار":"مسودة - غير منشور";
+  item.append(url,cat,status);
+  addAction(item,"تعديل","gold",()=>editLink(link));
+  addAction(item,"حذف","red",()=>deleteLink(link.id));
+  addAction(item,"مشاركة واتساب","whatsapp",()=>shareSpecific("links",link.id));
+  box.append(item);
+ });
+}
+
+function editLink(link){
+ el("linkEditId").value=link.id;
+ el("linkTitle").value=link.title||"";
+ el("linkUrl").value=link.url||"";
+ el("linkDescription").value=link.description||"";
+ el("linkCategory").value=link.category||"";
+ el("linkPublished").value=String(!!link.is_published);
+ el("saveLinkBtn").textContent="حفظ التعديلات";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteLink(id){
+ if(!confirm("هل تريد حذف هذا الرابط؟"))return;
+ const {error}=await db.from("site_links").delete().eq("id",id);
+ if(error)return msg("تعذر حذف الرابط: "+error.message,"error");
+ await loadLinks();
+ msg("تم حذف الرابط");
+}
+
+/* إدارة الأخبار */
+async function saveNews(){
+ hideMsg();
+ const id=el("newsEditId").value;
+ const title=el("newsTitle").value.trim();
+ const content=el("newsContent").value.trim();
+ const is_published=el("newsPublished").value==="true";
+ if(!title||!content)return msg("أدخل عنوان الخبر وتفاصيله","error");
+
+ const button=el("saveNewsBtn");
+ button.disabled=true;
+ try{
+  const record={title,content,is_published};
+  const result=id
+   ?await db.from("site_news").update(record).eq("id",id)
+   :await db.from("site_news").insert(record);
+  if(result.error)throw result.error;
+  clearNewsForm();
+  await loadNews();
+  msg(id?"تم تعديل الخبر بنجاح":"تم إضافة الخبر بنجاح");
+ }catch(e){
+  msg("تعذر حفظ الخبر: "+e.message,"error");
+ }finally{button.disabled=false}
+}
+
+function clearNewsForm(){
+ el("newsEditId").value="";
+ el("newsTitle").value="";
+ el("newsContent").value="";
+ el("newsPublished").value="true";
+ el("saveNewsBtn").textContent="حفظ الخبر";
+}
+
+async function loadNews(){
+ const box=el("newsList");
+ box.textContent="جارٍ تحميل الأخبار...";
+ const {data,error}=await db.from("site_news").select("*").order("created_at",{ascending:false});
+ if(error){box.textContent="تعذر تحميل الأخبار: "+error.message;return}
+ cachedNews=data||[];
+ box.innerHTML="";
+ if(!cachedNews.length){box.textContent="لا توجد أخبار مضافة حتى الآن";return}
+
+ cachedNews.forEach(news=>{
+  const item=makeItem(news.title,news.content);
+  const status=document.createElement("p");
+  status.className=news.is_published?"published":"unpublished";
+  status.textContent=news.is_published?"منشور للزوار":"مسودة - غير منشور";
+  item.appendChild(status);
+  addAction(item,"تعديل","gold",()=>editNews(news));
+  addAction(item,"حذف","red",()=>deleteNews(news.id));
+  addAction(item,"مشاركة واتساب","whatsapp",()=>shareSpecific("news",news.id));
+  box.append(item);
+ });
+}
+
+function editNews(news){
+ el("newsEditId").value=news.id;
+ el("newsTitle").value=news.title||"";
+ el("newsContent").value=news.content||"";
+ el("newsPublished").value=String(!!news.is_published);
+ el("saveNewsBtn").textContent="حفظ التعديلات";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteNews(id){
+ if(!confirm("هل تريد حذف هذا الخبر؟"))return;
+ const {error}=await db.from("site_news").delete().eq("id",id);
+ if(error)return msg("تعذر حذف الخبر: "+error.message,"error");
+ await loadNews();
+ msg("تم حذف الخبر");
+}
+
+/* تجهيز المشاركة اليدوية في واتساب */
+async function loadShareItems(){
+ const type=el("shareType").value;
+ const select=el("shareItem");
+ select.innerHTML="";
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent="اختر المحتوى";
+ select.appendChild(first);
+
+ let items=[];
+ if(type==="news"){
+  const {data,error}=await db.from("site_news").select("*").order("created_at",{ascending:false});
+  if(error)return msg("تعذر تحميل الأخبار: "+error.message,"error");
+  cachedNews=data||[];
+  items=cachedNews;
+ }else{
+  const {data,error}=await db.from("site_links").select("*").order("created_at",{ascending:false});
+  if(error)return msg("تعذر تحميل الروابط: "+error.message,"error");
+  cachedLinks=data||[];
+  items=cachedLinks;
+ }
+
+ items.forEach(item=>{
+  const option=document.createElement("option");
+  option.value=item.id;
+  option.textContent=(item.is_published?"منشور: ":"مسودة: ")+(item.title||"");
+  select.appendChild(option);
+ });
+ el("shareMessage").value="";
+}
+
+function prepareShareMessage(){
+ const type=el("shareType").value;
+ const id=el("shareItem").value;
+ if(!id){el("shareMessage").value="";return}
+
+ const items=type==="news"?cachedNews:cachedLinks;
+ const item=items.find(x=>String(x.id)===String(id));
+ if(!item)return;
+
+ const visitorUrl=new URL("visitor.html",window.location.href).href;
+ let text="";
+
+ if(type==="news"){
+  text="📢 "+item.title+"\n\n"+item.content+"\n\nللمزيد من الأخبار والروابط:\n"+visitorUrl+"\n\nيوسف الصقر";
+ }else{
+  text="🔗 "+item.title+"\n\n"+(item.description||"")+"\n\nرابط الخدمة:\n"+item.url+"\n\nالمزيد من الروابط:\n"+visitorUrl+"\n\nيوسف الصقر";
+ }
+ el("shareMessage").value=text;
+}
+
+function shareSpecific(type,id){
+ const items=type==="news"?cachedNews:cachedLinks;
+ const item=items.find(x=>String(x.id)===String(id));
+ if(!item){
+  msg("حدّث القائمة ثم حاول مرة أخرى","error");
+  return;
+ }
+ el("shareType").value=type;
+ loadShareItems().then(()=>{
+  el("shareItem").value=String(id);
+  prepareShareMessage();
+  showPanel("whatsapp",document.querySelectorAll(".nav button")[3]);
+ });
+}
+
+function shareWhatsApp(){
+ const text=el("shareMessage").value.trim();
+ if(!text)return msg("اختر خبراً أو رابطاً أولاً","error");
+ const url="https://wa.me/?text="+encodeURIComponent(text);
+ window.open(url,"_blank");
+}
+
+async function copyShareMessage(){
+ const text=el("shareMessage").value.trim();
+ if(!text)return msg("لا توجد رسالة لنسخها","error");
+ try{
+  await navigator.clipboard.writeText(text);
+  msg("تم نسخ الرسالة");
+ }catch(e){
+  el("shareMessage").select();
+  msg("حدد النص وانسخه يدوياً","error");
+ }
+}
+
+/* الإحصائيات */
+async function countRows(table,filterColumn){
+ let query=db.from(table).select("id",{count:"exact",head:true});
+ if(filterColumn)query=query.eq(filterColumn,true);
+ const {count,error}=await query;
+ if(error)throw error;
+ return count||0;
+}
+
+async function loadStatistics(){
+ el("statsRegistered").textContent="...";
+ el("statsVisits").textContent="...";
+ el("statsSubscribers").textContent="...";
+ el("statsLinks").textContent="...";
+ el("statsNews").textContent="...";
+
+ try{
+  const registered=await loadRegisteredCount();
+  el("statsRegistered").textContent=registered===null?"—":registered.toLocaleString("en-US");
+
+  const [visits,subscribers,links,news]=await Promise.all([
+   countRows("site_visits"),
+   countRows("push_subscriptions","active"),
+   countRows("site_links","is_published"),
+   countRows("site_news","is_published")
+  ]);
+
+  el("statsVisits").textContent=visits.toLocaleString("en-US");
+  el("statsSubscribers").textContent=subscribers.toLocaleString("en-US");
+  el("statsLinks").textContent=links.toLocaleString("en-US");
+  el("statsNews").textContent=news.toLocaleString("en-US");
+
+ }catch(e){
+  console.error(e);
+  msg("تعذر تحميل بعض الإحصائيات: "+e.message,"error");
+ }
+}
+
+/* التحقق من الجلسة */
+db.auth.getSession().then(({data,error})=>{
+ if(error){showLogin();return}
+ if(data.session)checkAdmin();
  else showLogin();
 });
-
 </script>
 </body>
 </html>
