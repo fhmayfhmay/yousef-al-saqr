@@ -4,179 +4,185 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>يوسف الصقر | البحث عن التسجيل</title>
-<meta name="description" content="ابحث عن تسجيلك وتابع الروابط الموثوقة والأخبار والمنشورات مع يوسف الصقر.">
-<meta name="theme-color" content="#000000">
+<title>مستقر اليتيم مع يوسف الصقر</title>
+<meta name="description" content="مستقر اليتيم مع يوسف الصقر: منصة للبحث عن التسجيلات ومتابعة الروابط الموثوقة والأخبار والمنشورات المفيدة.">
+<meta name="theme-color" content="#080808">
+<meta property="og:title" content="مستقر اليتيم مع يوسف الصقر">
+<meta property="og:description" content="البحث عن التسجيلات والروابط الموثوقة">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-margin:0;padding:9px;background:#000;color:#fff;
-font-family:Arial,sans-serif;text-align:center
+margin:0;background:#080808;color:#fff;
+font-family:Arial,sans-serif;text-align:center;
+padding:10px
 }
-.main{
-width:100%;max-width:550px;margin:auto;
-background:#111;border:2px solid #d4af37;
-border-radius:16px;padding:13px;min-height:100vh
+.main{max-width:650px;margin:auto}
+header{
+background:linear-gradient(145deg,#1d190d,#101010 60%);
+border:1px solid #c9a53b;border-radius:18px;
+padding:22px 14px;margin-bottom:12px;
+box-shadow:0 5px 25px #c9a53b15
 }
-.corner-brand{
-display:table;margin:0 0 12px auto;padding:8px 13px;
-background:linear-gradient(135deg,#f5dc80,#b58b20);
-color:#171000;border-radius:0 0 0 13px;
-font-size:17px;font-weight:bold;
-box-shadow:0 3px 12px #d4af3740
+.logo{
+width:58px;height:58px;margin:auto auto 10px;
+display:grid;place-items:center;
+background:#d8b64e;color:#111;
+border-radius:50%;font-size:29px;
+box-shadow:0 0 22px #d8b64e40
 }
-.subtitle{font-size:12px;color:#aaa;margin-bottom:13px}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+.brand{font-size:23px;color:#f3d477;font-weight:bold}
+.subtitle{font-size:12px;color:#bbb;margin-top:9px}
+nav{
+display:flex;flex-wrap:wrap;justify-content:center;
+gap:7px;margin:13px 0
+}
 nav a{
-color:#ffe28a;text-decoration:none;border:1px solid #80691e;
-border-radius:18px;padding:7px 10px;font-size:12px
+text-decoration:none;color:#f1d47b;
+border:1px solid #715d27;border-radius:20px;
+padding:8px 12px;font-size:12px
 }
 .notice{
-background:#241d08;border:1px solid #80691e;
-border-radius:9px;padding:8px;color:#ffe28a;
-font-size:12px;line-height:1.7;margin:12px 0
+background:#211b0c;border:1px solid #705b24;
+color:#f3d477;padding:10px;border-radius:10px;
+font-size:12px;line-height:1.8;margin:12px 0
 }
 section{
-margin:13px 0;padding:12px 9px;
-background:#171717;border:1px solid #51451d;
-border-radius:12px
+background:#141414;border:1px solid #51431e;
+border-radius:15px;padding:16px 12px;
+margin:13px 0;scroll-margin-top:12px
 }
-h2,h3{color:#e8c33c;margin:5px 0 12px}
-h2{font-size:21px}
-h3{font-size:18px}
+h2,h3{color:#e9c65e;margin:3px 0 15px}
+h2{font-size:21px}h3{font-size:18px}
+.search-box{
+background:#0c0c0c;border:1px solid #675323;
+border-radius:12px;padding:13px
+}
 input{
-width:100%;max-width:330px;padding:12px;
-border-radius:9px;border:1.5px solid #d4af37;
-background:#000;color:#fff;text-align:center;
-font-size:20px;outline:none
+width:100%;padding:13px;
+border:1px solid #c5a13a;border-radius:9px;
+background:#000;color:#fff;
+font-size:19px;text-align:center;outline:none
 }
+button{cursor:pointer}
 .btn-search{
-display:block;width:100%;max-width:330px;margin:9px auto 0;
-padding:11px;background:#e8c33c;color:#000;
-border:0;border-radius:9px;font-size:18px;
-font-weight:bold;cursor:pointer
+width:100%;margin-top:9px;padding:12px;
+background:linear-gradient(135deg,#f3dc8c,#c39b30);
+border:0;border-radius:9px;color:#111;
+font-size:16px;font-weight:bold
 }
 button:disabled{opacity:.6}
 #result{
-display:none;margin-top:12px;padding:11px;
-border-radius:10px;font-size:15px;line-height:1.8;
+display:none;margin-top:12px;padding:12px;
+border-radius:10px;font-size:14px;line-height:1.9;
 word-break:break-word
 }
-.error{background:#5a0f0f!important}
-.success{background:#0a3a1a!important;border:1px solid #2ecc71}
+.error{background:#541313}
+.success{background:#10351f;border:1px solid #32945a}
 .ad-area{
-margin:12px auto;padding:7px;min-height:50px;
-border:1px dashed #55491f;border-radius:8px;
-color:#777;font-size:10px
+min-height:55px;border:1px dashed #57491f;
+border-radius:10px;padding:10px;margin:12px 0;
+color:#777;font-size:11px
 }
 .list-card{
-background:#222;border:1px solid #66551e;
-border-radius:9px;padding:10px;margin:8px 0;text-align:right
+background:#202020;border:1px solid #55471e;
+border-radius:11px;padding:12px;
+margin:9px 0;text-align:right
 }
-.list-card h4{color:#f4d56d;font-size:15px;margin:0 0 6px}
+.list-card h4{
+color:#f2d36e;font-size:15px;margin:0 0 8px
+}
 .list-card p{
-color:#ddd;font-size:13px;line-height:1.7;
-margin:5px 0 9px;white-space:pre-wrap
+color:#ddd;font-size:13px;line-height:1.8;
+white-space:pre-wrap;margin:5px 0 10px
 }
-.category{color:#aaa;font-size:11px;margin-bottom:5px}
+.category{font-size:11px;color:#aaa;margin-bottom:6px}
 .item-link{
-display:inline-block;background:#d4af37;color:#000;
-padding:8px 13px;border-radius:7px;text-decoration:none;
-font-weight:bold;font-size:13px
+display:inline-block;background:#d7b344;
+color:#111;text-decoration:none;
+padding:9px 15px;border-radius:7px;
+font-size:13px;font-weight:bold
 }
-.empty{color:#aaa;font-size:13px;padding:8px}
-.stats{display:flex;gap:7px}
+.empty{color:#aaa;font-size:13px;padding:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .stat{
-flex:1;background:#241d08;border:1px solid #80691e;
-border-radius:9px;padding:9px 3px;color:#ffe28a;font-size:11px
+background:#211b0d;border:1px solid #695525;
+border-radius:11px;padding:12px;
+color:#e9d28b;font-size:12px
 }
-.stat strong{display:block;color:#e8c33c;font-size:19px;margin-top:5px}
-.contact-info{
-color:#ffe28a;background:#241d08;border:1px solid #80691e;
-border-radius:9px;padding:9px;font-size:13px;line-height:1.7
+.stat strong{
+display:block;font-size:22px;
+color:#f0ce64;margin-top:6px
 }
-.btn-wa,.btn-phone,.btn-insta{
-display:block;width:100%;padding:11px;border:0;
-border-radius:9px;font-size:16px;font-weight:bold;
-margin-top:8px;text-decoration:none
-}
-.btn-wa{background:#22c55e;color:#fff}
-.btn-phone{background:#c9a227;color:#000}
-.btn-insta{background:#ec4899;color:#fff}
-.small-text{font-size:12px;color:#bbb;line-height:1.8}
-.footer{
-margin-top:13px;padding-top:10px;
-border-top:1px solid #443b20;color:#888;
-font-size:11px;line-height:2
-}
-.footer a{color:#e8c33c}
-
-/* تصميم المنشورات */
 .post-card{
-background:#202020;
-border:1px solid #80691e;
-border-radius:12px;
-padding:10px;
-margin:12px 0;
-text-align:right;
-overflow:hidden
+background:#202020;border:1px solid #80691e;
+border-radius:13px;padding:11px;
+margin:12px 0;text-align:right;overflow:hidden
 }
 .post-image-wrap{
-width:100%;
-overflow:hidden;
-border-radius:9px;
-background:#111;
+width:100%;overflow:hidden;
+border-radius:10px;background:#101010;
 margin-bottom:10px
 }
 .post-image{
-display:block;
-width:100%;
-max-height:360px;
-object-fit:cover;
-animation:postReveal 1.1s ease both;
-transition:transform .5s ease;
+display:block;width:100%;max-height:380px;
+object-fit:cover;animation:reveal 1.2s ease both;
+transition:transform .5s ease
 }
 .post-card:hover .post-image{transform:scale(1.035)}
-@keyframes postReveal{
+@keyframes reveal{
 from{opacity:0;transform:scale(1.06)}
 to{opacity:1;transform:scale(1)}
 }
 .post-title{
-color:#f4d56d;
-font-size:17px;
-font-weight:bold;
-margin:5px 0 8px
+color:#f3d477;font-size:18px;
+font-weight:bold;margin:9px 0
 }
 .post-content{
-color:#eee;
-font-size:14px;
-line-height:1.9;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-margin:7px 0 10px
+color:#eee;font-size:14px;
+line-height:1.9;white-space:pre-wrap;
+overflow-wrap:anywhere
 }
-.post-date{
-color:#aaa;
-font-size:11px;
-margin:8px 0
-}
+.post-date{color:#aaa;font-size:11px;margin:10px 0}
 .post-share{
-display:inline-block;
-background:#22c55e;
-color:white;
-padding:9px 14px;
-border-radius:8px;
-text-decoration:none;
-font-size:13px;
-font-weight:bold
+display:inline-block;background:#22a85a;
+color:white;padding:9px 13px;
+border-radius:8px;text-decoration:none;
+font-size:12px;font-weight:bold
+}
+.contact-info{
+background:#211b0d;border:1px solid #705b24;
+color:#f3d477;border-radius:10px;
+padding:12px;font-size:13px;line-height:1.8
+}
+.contact-btn{
+display:block;width:100%;padding:12px;
+margin-top:9px;border-radius:9px;
+text-decoration:none;font-weight:bold;font-size:15px
+}
+.whatsapp{background:#20b65a;color:white}
+.phone{background:#d5b044;color:#111}
+.instagram{background:#d83c83;color:white}
+.small-text{font-size:12px;color:#bbb;line-height:1.9}
+.footer{
+border-top:1px solid #51431e;
+margin-top:15px;padding:15px 5px;
+color:#999;font-size:11px;line-height:2
+}
+.footer a{color:#e8c65d;text-decoration:none}
+.floating-wa{
+position:fixed;bottom:16px;left:14px;
+background:#20b65a;color:white;
+padding:12px 16px;border-radius:30px;
+text-decoration:none;font-size:13px;
+font-weight:bold;box-shadow:0 3px 15px #0009;
+z-index:10
 }
 @media(max-width:380px){
-.stats{flex-wrap:wrap}
-.stat{min-width:42%}
-nav a{font-size:11px;padding:7px 8px}
+.brand{font-size:20px}
+nav a{font-size:11px;padding:7px 9px}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -188,36 +194,45 @@ html{scroll-behavior:auto}
 <body>
 <div class="main">
 
-<div class="corner-brand">🦅 يوسف الصقر</div>
-
-<div class="subtitle">البحث عن التسجيل والروابط الموثوقة</div>
+<header>
+<div class="logo">🦅</div>
+<div class="brand">مستقر اليتيم</div>
+<div style="color:#f3d477;font-weight:bold;margin-top:6px">
+مع يوسف الصقر
+</div>
+<div class="subtitle">منصة البحث عن التسجيلات والروابط الموثوقة</div>
+</header>
 
 <nav>
-<a href="#search">البحث</a>
-<a href="#links">الروابط</a>
-<a href="#news">الأخبار</a>
-<a href="#posts">المنشورات</a>
-<a href="#contact">التواصل</a>
+<a href="#search">🔍 البحث</a>
+<a href="#links">🔗 الروابط</a>
+<a href="#news">📢 الأخبار</a>
+<a href="#posts">🖼️ المنشورات</a>
+<a href="#contact">📞 التواصل</a>
 </nav>
 
 <div class="notice">
-📌 النتائج للفحص والمتابعة ولا تمثل اعتماداً رسمياً من المؤسسات.
+أهلاً بكم في مستقر اليتيم مع يوسف الصقر.
+منصة لمتابعة التسجيلات والروابط والأخبار المنشورة.
+<br>
+النتائج المعروضة للفحص والمتابعة ولا تمثل اعتماداً رسمياً من المؤسسات.
 </div>
 
 <section id="search">
-<h2>🔍 ابحث عن تسجيلك</h2>
+<h2>🔍 البحث عن التسجيل</h2>
+<div class="search-box">
 <input id="searchNum" type="text"
-placeholder="رقم الهوية أو البحث"
+placeholder="أدخل رقم البحث المكوّن من 9 أرقام"
 maxlength="9" inputmode="numeric">
 <button class="btn-search" id="searchBtn" onclick="doSearch()">
 ابحث الآن
 </button>
 <div id="result"></div>
+</div>
 </section>
 
 <div class="ad-area">
 مساحة إعلانية
-<!-- مكان إعلان AdSense بعد الموافقة -->
 </div>
 
 <section id="links">
@@ -230,13 +245,19 @@ maxlength="9" inputmode="numeric">
 <div id="newsList" class="empty">جاري تحميل الأخبار...</div>
 </section>
 
-<!-- قسم المنشورات الجديد -->
 <section id="posts">
-<h3>🖼️ آخر المنشورات</h3>
+<h3>🖼️ المنشورات والإعلانات</h3>
 <div id="postsList" class="empty">جاري تحميل المنشورات...</div>
 </section>
 
-<section>
+<section id="gallery">
+<h3>📸 معرض الصور</h3>
+<div id="galleryList" class="empty">
+سيتم عرض الصور المنشورة هنا.
+</div>
+</section>
+
+<section id="stats">
 <h3>📊 إحصائيات الموقع</h3>
 <div class="stats">
 <div class="stat">الزيارات<strong id="visitCount">...</strong></div>
@@ -246,83 +267,104 @@ maxlength="9" inputmode="numeric">
 </div>
 </section>
 
+<section id="subscribe">
+<h3>📋 الاشتراك والاستفسار</h3>
+<p class="small-text">
+للاستفسار عن التسجيل أو الخدمات المتاحة، يرجى التواصل معنا عبر واتساب.
+</p>
+<a class="contact-btn whatsapp"
+href="https://wa.me/972595405711?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83"
+target="_blank" rel="noopener">
+📋 الاستفسار عن الاشتراك
+</a>
+</section>
+
 <div class="ad-area">
 مساحة إعلانية
-<!-- مكان إعلان AdSense بعد الموافقة -->
 </div>
 
 <section id="contact">
-<h3>📞 التواصل والاستفسار</h3>
+<h3>📞 التواصل مع يوسف الصقر</h3>
 <div class="contact-info">
-نقدر نفحص ليك ونسجل ونوثق ليك بياناتك.
+نقدر نفحص ليك ونسجل ونوثق ليك بياناتك من خلال التواصل.
 </div>
-<a class="btn-wa" href="https://wa.me/972595405711" target="_blank" rel="noopener">💬 واتساب</a>
-<a class="btn-phone" href="tel:0595405711">📞 0595405711</a>
-<a class="btn-insta" href="https://instagram.com/yousef.al.saqr" target="_blank" rel="noopener">📸 إنستجرام</a>
+<a class="contact-btn whatsapp"
+href="https://wa.me/972595405711"
+target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>
+<a class="contact-btn phone"
+href="tel:0595405711">📞 0595405711</a>
+<a class="contact-btn instagram"
+href="https://instagram.com/yousef.al.saqr"
+target="_blank" rel="noopener">📸 إنستجرام</a>
 </section>
 
 <section id="about">
 <h3>من نحن</h3>
-<p class="small-text">منصة يوسف الصقر للبحث عن التسجيلات ونشر الروابط والأخبار المفيدة.</p>
+<p class="small-text">
+مستقر اليتيم مع يوسف الصقر منصة لنشر الروابط والأخبار والمعلومات المفيدة،
+وتسهيل البحث عن التسجيلات ومتابعة المستجدات.
+</p>
 </section>
 
 <section id="privacy">
 <h3>سياسة الخصوصية</h3>
-<p class="small-text">نستخدم البيانات المدخلة لتنفيذ البحث، ونسجل الزيارات لأغراض إحصائية. وقد تستخدم خدمات الإعلانات ملفات تعريف الارتباط وفق سياساتها.</p>
+<p class="small-text">
+نستخدم البيانات المدخلة لتنفيذ البحث وتقديم الخدمة المطلوبة.
+وقد نسجل الزيارات لأغراض إحصائية وتحسين الموقع.
+ولا نطلب من الزوار مشاركة كلمات المرور أو البيانات البنكية.
+</p>
 </section>
 
 <div class="footer">
-© 2026 يوسف الصقر ❤️
+© 2026 مستقر اليتيم مع يوسف الصقر ❤️
 <br>
 <a href="#about">من نحن</a> |
-<a href="#privacy">الخصوصية</a> |
+<a href="#privacy">سياسة الخصوصية</a> |
 <a href="#contact">تواصل معنا</a>
 </div>
-
 </div>
 
+<a class="floating-wa" href="https://wa.me/972595405711"
+target="_blank" rel="noopener">💬 تواصل معنا</a>
+
 <script>
-const SUPABASE_URL = "https://nbkhsvgafvyeoarfoqrw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
-const supabaseClient = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
+const SUPABASE_KEY="sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-// البحث الأصلي
+function el(id){return document.getElementById(id)}
+
+// البحث
 async function doSearch(){
-
-const input=document.getElementById('searchNum');
+const input=el('searchNum');
 const num=input.value.trim()
 .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
 .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-
 input.value=num;
 
-const result=document.getElementById('result');
-const button=document.getElementById('searchBtn');
-
+const result=el('result');
+const button=el('searchBtn');
 result.style.display='block';
 result.className='';
-result.innerText='جاري البحث...';
+result.textContent='جاري البحث...';
 
 if(!/^[0-9]{9}$/.test(num)){
 result.className='error';
-result.innerText='اكتب رقم من 9 أرقام';
+result.textContent='يرجى إدخال رقم صحيح مكوّن من 9 أرقام.';
 return;
 }
 
 button.disabled=true;
-
 try{
-
-const {data,error}=await supabaseClient.rpc(
+const {data,error}=await db.rpc(
 'lookup_beneficiary_by_search_code',
 {p_search_code:num}
 );
+if(error)throw error;
 
-if(error) throw error;
-
-if(!data || data.length===0){
+if(!data||!data.length){
 result.className='error';
-result.innerText='لا يوجد تسجيل بهذا الرقم';
+result.textContent='لا يوجد تسجيل بهذا الرقم.';
 return;
 }
 
@@ -335,93 +377,76 @@ heading.style.fontWeight='bold';
 result.appendChild(heading);
 
 const name=document.createElement('div');
-const label=document.createElement('b');
-label.textContent='الاسم: ';
-name.appendChild(label);
-name.appendChild(document.createTextNode(data[0].beneficiary_name || '-'));
+name.textContent='الاسم: '+(data[0].beneficiary_name||'-');
 result.appendChild(name);
 
-const institutionTitle=document.createElement('div');
-institutionTitle.textContent='المؤسسات المسجل فيها:';
-institutionTitle.style.fontWeight='bold';
-institutionTitle.style.marginTop='8px';
-result.appendChild(institutionTitle);
+const heading2=document.createElement('div');
+heading2.textContent='المؤسسات المسجل فيها:';
+heading2.style.fontWeight='bold';
+heading2.style.marginTop='8px';
+result.appendChild(heading2);
 
-data.forEach((record,index)=>{
+data.forEach((record,i)=>{
 const item=document.createElement('div');
 item.style.background='#123c25';
-item.style.border='1px solid #347a4d';
-item.style.borderRadius='8px';
-item.style.padding='7px';
+item.style.padding='8px';
 item.style.margin='7px 0';
-
-const institution=document.createElement('div');
-institution.textContent=(index+1)+'. '+(record.institution_name || '-');
-institution.style.fontWeight='bold';
-item.appendChild(institution);
-
-const status=document.createElement('div');
-status.textContent='مسجل في النظام ✅';
-status.style.color='#4ade80';
-status.style.fontWeight='bold';
-item.appendChild(status);
-
+item.style.borderRadius='8px';
+item.textContent=(i+1)+'. '+(record.institution_name||'-')+' — مسجل في النظام ✅';
 result.appendChild(item);
 });
-
 }catch(e){
-console.error('Search error:',e);
+console.error(e);
 result.className='error';
-result.innerText='خطأ في الاتصال. حاول مرة أخرى.';
+result.textContent='حدث خطأ أثناء البحث. حاول مرة أخرى.';
 }finally{
 button.disabled=false;
 }
 }
 
-document.getElementById('searchNum').addEventListener('keydown',e=>{
+el('searchNum').addEventListener('keydown',e=>{
 if(e.key==='Enter')doSearch();
 });
 
 // الروابط
 async function loadLinks(){
-const container=document.getElementById('linksList');
+const box=el('linksList');
 try{
-const {data,error}=await supabaseClient
-.from('site_links')
+const {data,error}=await db.from('site_links')
 .select('id,title,url,description,category,created_at')
 .eq('is_published',true)
 .order('created_at',{ascending:false});
 if(error)throw error;
 
-document.getElementById('linkCount').textContent=(data||[]).length;
-container.replaceChildren();
+el('linkCount').textContent=(data||[]).length;
+box.replaceChildren();
 
-if(!data || !data.length){
-container.textContent='لا توجد روابط منشورة حالياً.';
+if(!data?.length){
+box.textContent='لا توجد روابط منشورة حالياً.';
 return;
 }
 
-data.forEach(link=>{
+data.forEach(x=>{
 const card=document.createElement('div');
 card.className='list-card';
 
 const category=document.createElement('div');
 category.className='category';
-category.textContent=link.category || 'عام';
+category.textContent=x.category||'عام';
 
 const title=document.createElement('h4');
-title.textContent=link.title || 'رابط';
+title.textContent=x.title||'رابط';
 
 const description=document.createElement('p');
-description.textContent=link.description || '';
+description.textContent=x.description||'';
 
 card.append(category,title,description);
 
 try{
-const url=new URL(link.url);
-if(url.protocol==='https:' || url.protocol==='http:'){
+const u=new URL(x.url);
+if(['https:','http:'].includes(u.protocol)){
 const a=document.createElement('a');
-a.href=url.href;
+a.href=u.href;
 a.target='_blank';
 a.rel='noopener noreferrer';
 a.className='item-link';
@@ -430,186 +455,166 @@ card.appendChild(a);
 }
 }catch(e){}
 
-container.appendChild(card);
+box.appendChild(card);
 });
 }catch(e){
 console.error(e);
-container.textContent='تعذر تحميل الروابط حالياً.';
+box.textContent='تعذر تحميل الروابط حالياً.';
 }
 }
 
 // الأخبار
 async function loadNews(){
-const container=document.getElementById('newsList');
+const box=el('newsList');
 try{
-const {data,error}=await supabaseClient
-.from('site_news')
+const {data,error}=await db.from('site_news')
 .select('id,title,content,created_at')
 .eq('is_published',true)
 .order('created_at',{ascending:false});
 if(error)throw error;
 
-document.getElementById('newsCount').textContent=(data||[]).length;
-container.replaceChildren();
+el('newsCount').textContent=(data||[]).length;
+box.replaceChildren();
 
-if(!data || !data.length){
-container.textContent='لا توجد أخبار حالياً.';
+if(!data?.length){
+box.textContent='لا توجد أخبار حالياً.';
 return;
 }
 
-data.forEach(news=>{
+data.forEach(x=>{
 const card=document.createElement('div');
 card.className='list-card';
 
 const title=document.createElement('h4');
-title.textContent='📢 '+(news.title || 'إعلان');
+title.textContent='📢 '+(x.title||'إعلان');
 
 const content=document.createElement('p');
-content.textContent=news.content || '';
+content.textContent=x.content||'';
 
 const date=document.createElement('div');
 date.className='category';
-if(news.created_at){
-date.textContent=new Date(news.created_at).toLocaleDateString('ar');
-}
+date.textContent=x.created_at?
+new Date(x.created_at).toLocaleDateString('ar'):'';
 
 card.append(title,content,date);
-container.appendChild(card);
+box.appendChild(card);
 });
 }catch(e){
 console.error(e);
-container.textContent='تعذر تحميل الأخبار حالياً.';
+box.textContent='تعذر تحميل الأخبار حالياً.';
 }
 }
 
-// المنشورات الجديدة
+// المنشورات
 async function loadPosts(){
-const container=document.getElementById('postsList');
-
+const box=el('postsList');
 try{
-const {data,error}=await supabaseClient
-.from('site_posts')
+const {data,error}=await db.from('site_posts')
 .select('id,title,content,image_url,created_at')
 .eq('is_published',true)
 .order('created_at',{ascending:false});
-
 if(error)throw error;
 
-document.getElementById('postCount').textContent=(data||[]).length;
-container.replaceChildren();
+el('postCount').textContent=(data||[]).length;
+box.replaceChildren();
 
-if(!data || !data.length){
-container.textContent='لا توجد منشورات حالياً.';
+if(!data?.length){
+box.textContent='لا توجد منشورات منشورة حالياً.';
 return;
 }
 
-data.forEach(post=>{
+data.forEach(x=>{
 const card=document.createElement('article');
 card.className='post-card';
 
-// صورة المنشور
-if(post.image_url){
-const imageWrap=document.createElement('div');
-imageWrap.className='post-image-wrap';
+if(x.image_url){
+const wrap=document.createElement('div');
+wrap.className='post-image-wrap';
 
-const image=document.createElement('img');
-image.className='post-image';
-image.src=post.image_url;
-image.alt=post.title || 'صورة المنشور';
-image.loading='lazy';
-image.onerror=()=>imageWrap.remove();
+const img=document.createElement('img');
+img.className='post-image';
+img.src=x.image_url;
+img.alt=x.title||'صورة المنشور';
+img.loading='lazy';
+img.onerror=()=>wrap.remove();
 
-imageWrap.appendChild(image);
-card.appendChild(imageWrap);
+wrap.appendChild(img);
+card.appendChild(wrap);
 }
 
-// عنوان المنشور
 const title=document.createElement('div');
 title.className='post-title';
-title.textContent=post.title || 'منشور جديد';
-card.appendChild(title);
+title.textContent=x.title||'منشور جديد';
 
-// نص المنشور
 const content=document.createElement('div');
 content.className='post-content';
-content.textContent=post.content || '';
-card.appendChild(content);
+content.textContent=x.content||'';
 
-// التاريخ
 const date=document.createElement('div');
 date.className='post-date';
+date.textContent=x.created_at?
+'📅 '+new Date(x.created_at).toLocaleDateString('ar'):'';
 
-if(post.created_at){
-date.textContent='📅 '+new Date(post.created_at).toLocaleDateString('ar');
-}
-card.appendChild(date);
-
-// مشاركة واتساب
 const share=document.createElement('a');
 share.className='post-share';
-share.textContent='💬 مشاركة المنشور على واتساب';
+share.textContent='💬 مشاركة المنشور';
 share.target='_blank';
 share.rel='noopener noreferrer';
 
-const pageUrl=window.location.origin+
-window.location.pathname+'#posts';
+const url=location.origin+location.pathname+'#posts';
+share.href='https://wa.me/?text='+encodeURIComponent(
+(x.title||'منشور جديد')+'\n\n'+
+(x.content||'')+'\n\n'+url
+);
 
-const shareText=
-(post.title || 'منشور جديد')+'\n\n'+
-(post.content || '')+'\n\n'+
-'للمشاهدة عبر موقع يوسف الصقر:\n'+pageUrl;
-
-share.href='https://wa.me/?text='+encodeURIComponent(shareText);
-
-card.appendChild(share);
-container.appendChild(card);
+card.append(title,content,date,share);
+box.appendChild(card);
 });
-
 }catch(e){
-console.error('Posts error:',e);
-container.textContent='تعذر تحميل المنشورات حالياً.';
-document.getElementById('postCount').textContent='—';
+console.error(e);
+box.textContent='تعذر تحميل المنشورات حالياً.';
+el('postCount').textContent='—';
 }
 }
 
-// تسجيل الزيارة
-function getVisitorKey(){
+// معرض الصور
+// لا يتم استدعاء الجدول قبل التأكد من اسم الجدول والأعمدة.
+async function loadGallery(){
+const box=el('galleryList');
+box.textContent='معرض الصور سيظهر هنا بعد ربط جدول المعرض في قاعدة البيانات.';
+}
+
+// الزيارات
+function visitorKey(){
 let key=localStorage.getItem('yousef_saqr_visitor');
 if(!key){
-if(window.crypto && crypto.randomUUID){
-key=crypto.randomUUID();
-}else{
-key='visitor-'+Date.now()+'-'+Math.random().toString(36).slice(2);
-}
+key=window.crypto?.randomUUID?
+crypto.randomUUID():
+'visitor-'+Date.now()+'-'+Math.random().toString(36).slice(2);
 localStorage.setItem('yousef_saqr_visitor',key);
 }
 return key;
 }
 
-async function recordVisit(){
-try{
-const {error}=await supabaseClient
-.from('site_visits')
-.insert({visitor_key:getVisitorKey()});
-if(error && error.code!=='23505')console.error(error);
-}catch(e){
-console.error(e);
-}
-await loadVisitCount();
-}
-
 async function loadVisitCount(){
-const element=document.getElementById('visitCount');
 try{
-const {count,error}=await supabaseClient
-.from('site_visits')
+const {count,error}=await db.from('site_visits')
 .select('id',{count:'exact',head:true});
 if(error)throw error;
-element.textContent=(count??0).toLocaleString('en');
+el('visitCount').textContent=(count??0).toLocaleString('en');
 }catch(e){
 console.error(e);
-element.textContent='—';
+el('visitCount').textContent='—';
 }
+}
+
+async function recordVisit(){
+try{
+const {error}=await db.from('site_visits')
+.insert({visitor_key:visitorKey()});
+if(error&&error.code!=='23505')console.error(error);
+}catch(e){console.error(e)}
+await loadVisitCount();
 }
 
 async function startPage(){
@@ -617,6 +622,7 @@ await Promise.all([
 loadLinks(),
 loadNews(),
 loadPosts(),
+loadGallery(),
 recordVisit()
 ]);
 }
