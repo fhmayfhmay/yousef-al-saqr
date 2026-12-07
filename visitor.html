@@ -3,548 +3,225 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>يوسف الصقر | البحث عن التسجيل والروابط الموثوقة</title>
-
-<meta name="description" content="منصة يوسف الصقر للبحث عن التسجيلات، ومتابعة الأخبار والإعلانات، والوصول إلى الروابط والخدمات الموثوقة.">
-
-<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>يوسف الصقر | البحث عن التسجيل</title>
+<meta name="description" content="ابحث عن تسجيلك وتابع الروابط الموثوقة والأخبار مع يوسف الصقر.">
 <meta name="theme-color" content="#000000">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!--
-بعد قبول موقعك في Google AdSense:
-1- ضع كود AdSense الذي تعطيك إياه Google هنا.
-2- ضع وحدات الإعلانات داخل الأماكن المحددة بالأسفل.
-لا تضع معرفاً تجريبياً أو معرف ناشر غير حقيقي.
--->
 
 <style>
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
-margin:0;
-padding:9px;
-background:#000;
-color:#fff;
-font-family:Arial,sans-serif;
-text-align:center;
+margin:0;padding:9px;background:#000;color:#fff;
+font-family:Arial,sans-serif;text-align:center
 }
-
 .main{
-width:100%;
-max-width:680px;
-min-height:100vh;
-margin:auto;
-background:#111;
-border:2px solid #d4af37;
-border-radius:18px;
-padding:15px;
+width:100%;max-width:550px;margin:auto;
+background:#111;border:2px solid #d4af37;
+border-radius:16px;padding:13px;min-height:100vh
 }
-
-.brand{
-color:#e8c33c;
-font-size:30px;
-font-weight:bold;
-margin:12px 0 5px;
-}
-
-.subtitle{
-color:#ccc;
-font-size:14px;
-margin-bottom:16px;
-line-height:1.8;
-}
-
-nav{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:7px;
-margin:15px 0 20px;
-}
-
-nav a{
-color:#ffe28a;
-text-decoration:none;
-border:1px solid #80691e;
-border-radius:20px;
-padding:9px 12px;
-font-size:13px;
-}
-
-.notice{
-background:#241d08;
-border:1px solid #d4af37;
-border-radius:12px;
-padding:13px 10px;
-color:#ffe28a;
-font-size:14px;
-line-height:1.9;
-margin-bottom:15px;
-font-weight:bold;
-}
-
-section{
-margin:20px 0;
-padding:15px 10px;
-background:#171717;
-border:1px solid #51451d;
-border-radius:14px;
-}
-
-h2,h3{
-color:#e8c33c;
-}
-
-h2{
-font-size:25px;
-margin:12px 0 18px;
-}
-
-h3{
-font-size:22px;
-margin:8px 0 13px;
-}
-
-p{
-line-height:1.9;
-}
-
-input{
-width:100%;
-padding:17px;
-border-radius:12px;
-border:2px solid #d4af37;
-background:#000;
-color:#fff;
-text-align:center;
-font-size:25px;
-outline:none;
-}
-
-.btn-search{
-background:#e8c33c;
-color:#000;
-width:100%;
-padding:17px;
-border:none;
-border-radius:12px;
-font-size:21px;
-font-weight:bold;
-margin-top:12px;
-cursor:pointer;
-}
-
-button:disabled{
-opacity:.6;
-}
-
-#result{
-display:none;
-margin-top:15px;
-padding:14px;
-border-radius:12px;
+.corner-brand{
+display:table;
+margin:0 0 12px auto;
+padding:8px 13px;
+background:linear-gradient(135deg,#f5dc80,#b58b20);
+color:#171000;
+border-radius:0 0 0 13px;
 font-size:17px;
-line-height:1.9;
-word-break:break-word;
+font-weight:bold;
+box-shadow:0 3px 12px #d4af3740;
 }
-
-.error{
-background:#5a0f0f!important;
+.subtitle{font-size:12px;color:#aaa;margin-bottom:13px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+nav a{
+color:#ffe28a;text-decoration:none;border:1px solid #80691e;
+border-radius:18px;padding:7px 10px;font-size:12px
 }
-
-.success{
-background:#0a3a1a!important;
-border:1px solid #2ecc71;
+.notice{
+background:#241d08;border:1px solid #80691e;
+border-radius:9px;padding:8px;color:#ffe28a;
+font-size:12px;line-height:1.7;margin:12px 0
 }
-
+section{
+margin:13px 0;padding:12px 9px;
+background:#171717;border:1px solid #51451d;
+border-radius:12px
+}
+h2,h3{color:#e8c33c;margin:5px 0 12px}
+h2{font-size:21px}
+h3{font-size:18px}
+input{
+width:100%;max-width:330px;padding:12px;
+border-radius:9px;border:1.5px solid #d4af37;
+background:#000;color:#fff;text-align:center;
+font-size:20px;outline:none
+}
+.btn-search{
+display:block;width:100%;max-width:330px;margin:9px auto 0;
+padding:11px;background:#e8c33c;color:#000;
+border:0;border-radius:9px;font-size:18px;
+font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.6}
+#result{
+display:none;margin-top:12px;padding:11px;
+border-radius:10px;font-size:15px;line-height:1.8;
+word-break:break-word
+}
+.error{background:#5a0f0f!important}
+.success{background:#0a3a1a!important;border:1px solid #2ecc71}
 .ad-area{
-background:#080808;
-border:1px dashed #756326;
-border-radius:10px;
-padding:12px 8px;
-margin:17px 0;
-min-height:75px;
-color:#aaa;
-font-size:12px;
+margin:12px auto;padding:7px;min-height:50px;
+border:1px dashed #55491f;border-radius:8px;
+color:#777;font-size:10px
 }
-
-.ad-label{
-color:#888;
-font-size:11px;
-margin-bottom:7px;
-}
-
-/* مكان الإعلان بعد تفعيل AdSense */
-.adsbygoogle{
-display:block;
-min-height:60px;
-}
-
 .list-card{
-background:#222;
-border:1px solid #66551e;
-border-radius:12px;
-padding:13px;
-margin:10px 0;
-text-align:right;
+background:#222;border:1px solid #66551e;
+border-radius:9px;padding:10px;margin:8px 0;text-align:right
 }
-
-.list-card h4{
-color:#f4d56d;
-font-size:18px;
-margin:0 0 8px;
-}
-
-.list-card p{
-color:#ddd;
-line-height:1.9;
-margin:5px 0 12px;
-white-space:pre-wrap;
-}
-
-.category{
-color:#aaa;
-font-size:12px;
-margin-bottom:7px;
-}
-
+.list-card h4{color:#f4d56d;font-size:15px;margin:0 0 6px}
+.list-card p{color:#ddd;font-size:13px;line-height:1.7;margin:5px 0 9px;white-space:pre-wrap}
+.category{color:#aaa;font-size:11px;margin-bottom:5px}
 .item-link{
-display:inline-block;
-background:#d4af37;
-color:#000;
-padding:10px 16px;
-border-radius:9px;
-text-decoration:none;
-font-weight:bold;
+display:inline-block;background:#d4af37;color:#000;
+padding:8px 13px;border-radius:7px;text-decoration:none;
+font-weight:bold;font-size:13px
 }
-
-.empty{
-color:#aaa;
-padding:15px;
-line-height:1.8;
-}
-
-.stats{
-display:flex;
-gap:9px;
-justify-content:center;
-flex-wrap:wrap;
-}
-
+.empty{color:#aaa;font-size:13px;padding:8px}
+.stats{display:flex;gap:7px}
 .stat{
-flex:1;
-min-width:105px;
-background:#241d08;
-border:1px solid #d4af37;
-border-radius:12px;
-padding:13px 5px;
-color:#ffe28a;
-font-size:13px;
+flex:1;background:#241d08;border:1px solid #80691e;
+border-radius:9px;padding:9px 3px;color:#ffe28a;font-size:11px
 }
-
-.stat strong{
-display:block;
-color:#e8c33c;
-font-size:23px;
-margin-top:7px;
-}
-
+.stat strong{display:block;color:#e8c33c;font-size:19px;margin-top:5px}
 .contact-info{
-background:#241d08;
-border:1px solid #d4af37;
-border-radius:12px;
-padding:13px;
-color:#ffe28a;
-font-size:16px;
-line-height:1.9;
-margin:10px 0;
-font-weight:bold;
+color:#ffe28a;background:#241d08;border:1px solid #80691e;
+border-radius:9px;padding:9px;font-size:13px;line-height:1.7
 }
-
 .btn-wa,.btn-phone,.btn-insta{
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-font-size:19px;
-font-weight:bold;
-margin-top:10px;
-cursor:pointer;
-display:block;
-text-decoration:none;
+display:block;width:100%;padding:11px;border:0;
+border-radius:9px;font-size:16px;font-weight:bold;
+margin-top:8px;text-decoration:none
 }
-
-.btn-wa{
-background:#22c55e;
-color:#fff;
-}
-
-.btn-phone{
-background:#c9a227;
-color:#000;
-}
-
-.btn-insta{
-background:#ec4899;
-color:#fff;
-}
-
-.about-text{
-color:#ddd;
-line-height:2;
-font-size:15px;
-}
-
+.btn-wa{background:#22c55e;color:#fff}
+.btn-phone{background:#c9a227;color:#000}
+.btn-insta{background:#ec4899;color:#fff}
+.small-text{font-size:12px;color:#bbb;line-height:1.8}
 .footer{
-margin-top:20px;
-padding-top:15px;
-border-top:1px solid #443b20;
-color:#999;
-font-size:12px;
-line-height:2;
+margin-top:13px;padding-top:10px;
+border-top:1px solid #443b20;color:#888;
+font-size:11px;line-height:2
 }
-
-.footer a{
-color:#e8c33c;
-}
-
-@media(max-width:480px){
-.notice{font-size:13px}
-h2{font-size:23px}
-.brand{font-size:27px}
-}
+.footer a{color:#e8c33c}
 </style>
 </head>
 
 <body>
-
 <div class="main">
 
-<div class="brand">🦅 يوسف الصقر</div>
+<div class="corner-brand">🦅 يوسف الصقر</div>
 
-<div class="subtitle">
-منصة البحث عن التسجيل والروابط الموثوقة
-</div>
+<div class="subtitle">البحث عن التسجيل والروابط الموثوقة</div>
 
 <nav>
 <a href="#search">البحث</a>
 <a href="#links">الروابط</a>
 <a href="#news">الأخبار</a>
 <a href="#contact">التواصل</a>
-<a href="#about">من نحن</a>
-<a href="#privacy">الخصوصية</a>
 </nav>
 
 <div class="notice">
-📌 البيانات الظاهرة في نتائج البحث ناتجة عن الفحص وتسجيل يوسف الصقر، ولا تُعد اعتمادًا أو تأكيدًا للتسجيل من أي جمعية أو مؤسسة.
+📌 النتائج للفحص والمتابعة ولا تمثل اعتماداً رسمياً من المؤسسات.
 </div>
 
-<!-- البحث عن التسجيل -->
 <section id="search">
-
-<h2>🔍 البحث عن التسجيل</h2>
-
-<input
-id="searchNum"
-type="text"
-placeholder="أدخل رقم الهوية"
-maxlength="9"
-inputmode="numeric"
->
-
+<h2>🔍 ابحث عن تسجيلك</h2>
+<input id="searchNum" type="text"
+placeholder="رقم الهوية أو البحث"
+maxlength="9" inputmode="numeric">
 <button class="btn-search" id="searchBtn" onclick="doSearch()">
-ابحث عن تسجيلك
+ابحث الآن
 </button>
-
 <div id="result"></div>
-
 </section>
 
-<!-- مساحة إعلان 1 -->
 <div class="ad-area">
-<div class="ad-label">مساحة إعلانية</div>
-<!-- ضع وحدة AdSense هنا بعد الموافقة -->
+مساحة إعلانية
+<!-- مكان إعلان AdSense بعد الموافقة -->
 </div>
 
-<!-- الروابط الموثوقة -->
 <section id="links">
-
 <h3>🔗 الروابط الموثوقة</h3>
-
-<p class="about-text">
-روابط وخدمات مهمة يتم نشرها من خلال إدارة الموقع.
-</p>
-
-<div id="linksList" class="empty">
-جاري تحميل الروابط...
-</div>
-
+<div id="linksList" class="empty">جاري تحميل الروابط...</div>
 </section>
 
-<!-- الأخبار -->
 <section id="news">
-
-<h3>📢 الأخبار والإعلانات</h3>
-
-<p class="about-text">
-تابع آخر الأخبار والإعلانات والتحديثات المنشورة.
-</p>
-
-<div id="newsList" class="empty">
-جاري تحميل الأخبار...
-</div>
-
+<h3>📢 آخر الأخبار</h3>
+<div id="newsList" class="empty">جاري تحميل الأخبار...</div>
 </section>
 
-<!-- مساحة إعلان 2 -->
-<div class="ad-area">
-<div class="ad-label">مساحة إعلانية</div>
-<!-- ضع وحدة AdSense هنا بعد الموافقة -->
-</div>
-
-<!-- الإحصائيات -->
 <section>
-
 <h3>📊 إحصائيات الموقع</h3>
-
 <div class="stats">
-
-<div class="stat">
-عدد الزيارات
-<strong id="visitCount">...</strong>
+<div class="stat">الزيارات<strong id="visitCount">...</strong></div>
+<div class="stat">الروابط<strong id="linkCount">...</strong></div>
+<div class="stat">الأخبار<strong id="newsCount">...</strong></div>
 </div>
-
-<div class="stat">
-الروابط المنشورة
-<strong id="linkCount">...</strong>
-</div>
-
-<div class="stat">
-الأخبار المنشورة
-<strong id="newsCount">...</strong>
-</div>
-
-</div>
-
 </section>
 
-<!-- التواصل -->
+<div class="ad-area">
+مساحة إعلانية
+<!-- مكان إعلان AdSense بعد الموافقة -->
+</div>
+
 <section id="contact">
-
-<div class="brand">🦅 يوسف الصقر</div>
-
 <h3>📞 التواصل والاستفسار</h3>
-
 <div class="contact-info">
-🤝 نقدر نفحص ليك ونسجل ونوثق ليك بياناتك من خلال التواصل معنا مباشرة.
+نقدر نفحص ليك ونسجل ونوثق ليك بياناتك.
 </div>
-
-<a
-class="btn-wa"
-href="https://wa.me/972595405711"
-target="_blank"
-rel="noopener">
-💬 تواصل عبر واتساب
-</a>
-
-<a
-class="btn-phone"
-href="tel:0595405711">
-📞 0595405711
-</a>
-
-<a
-class="btn-insta"
-href="https://instagram.com/yousef.al.saqr"
-target="_blank"
-rel="noopener">
-📸 انستجرام
-</a>
-
+<a class="btn-wa" href="https://wa.me/972595405711" target="_blank" rel="noopener">💬 واتساب</a>
+<a class="btn-phone" href="tel:0595405711">📞 0595405711</a>
+<a class="btn-insta" href="https://instagram.com/yousef.al.saqr" target="_blank" rel="noopener">📸 إنستجرام</a>
 </section>
 
-<!-- من نحن -->
 <section id="about">
-
-<h3>ℹ️ من نحن</h3>
-
-<p class="about-text">
-منصة يوسف الصقر منصة إلكترونية تهدف إلى تسهيل البحث عن بيانات التسجيل،
-وتوفير روابط مفيدة، ونشر الأخبار والإعلانات التي تهم الزوار والمستفيدين.
-نسعى إلى تقديم المعلومات بطريقة واضحة وسهلة الاستخدام.
-</p>
-
+<h3>من نحن</h3>
+<p class="small-text">منصة يوسف الصقر للبحث عن التسجيلات ونشر الروابط والأخبار المفيدة.</p>
 </section>
 
-<!-- الخصوصية -->
 <section id="privacy">
-
-<h3>🔒 سياسة الخصوصية</h3>
-
-<p class="about-text">
-نحترم خصوصية زوار الموقع.
-يستخدم الموقع رقم البحث الذي يدخله الزائر لإجراء عملية البحث
-وعرض النتيجة المتاحة في النظام.
-كما يتم تسجيل عدد الزيارات اليومية لأغراض إحصائية.
-وقد تستخدم خدمات إعلانية خارجية مثل Google AdSense ملفات تعريف الارتباط
-لعرض الإعلانات وفقاً لسياسات تلك الخدمات.
-يمكن للزائر مراجعة إعدادات الإعلانات والخصوصية الخاصة به.
-</p>
-
+<h3>سياسة الخصوصية</h3>
+<p class="small-text">نستخدم البيانات المدخلة لتنفيذ البحث، ونسجل الزيارات لأغراض إحصائية. وقد تستخدم خدمات الإعلانات ملفات تعريف الارتباط وفق سياساتها.</p>
 </section>
 
 <div class="footer">
-
-© 2026 يوسف الصقر - جميع الحقوق محفوظة ❤️
-
+© 2026 يوسف الصقر ❤️
 <br>
-
-الموقع منصة مساعدة للفحص والبحث، وليس جهة اعتماد رسمية.
-
-<br>
-
-<a href="#privacy">سياسة الخصوصية</a>
-|
-<a href="#about">من نحن</a>
-|
+<a href="#about">من نحن</a> |
+<a href="#privacy">الخصوصية</a> |
 <a href="#contact">تواصل معنا</a>
-
 </div>
 
 </div>
 
 <script>
 const SUPABASE_URL = "https://nbkhsvgafvyeoarfoqrw.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
+const supabaseClient = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const supabaseClient = supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-
-// ==============================
-// البحث الأصلي عن التسجيل
-// ==============================
-
+// البحث الأصلي
 async function doSearch(){
 
-const input = document.getElementById('searchNum');
+const input=document.getElementById('searchNum');
+const num=input.value.trim()
+.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 
-const num = input.value.trim()
-.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+input.value=num;
 
-input.value = num;
-
-const result = document.getElementById('result');
-const button = document.getElementById('searchBtn');
+const result=document.getElementById('result');
+const button=document.getElementById('searchBtn');
 
 result.style.display='block';
 result.className='';
@@ -556,23 +233,21 @@ result.innerText='اكتب رقم من 9 أرقام';
 return;
 }
 
-button.disabled = true;
+button.disabled=true;
 
 try{
 
-const { data, error } = await supabaseClient.rpc(
+const {data,error}=await supabaseClient.rpc(
 'lookup_beneficiary_by_search_code',
-{ p_search_code: num }
+{p_search_code:num}
 );
 
 if(error) throw error;
 
 if(!data || data.length===0){
-
 result.className='error';
 result.innerText='لا يوجد تسجيل بهذا الرقم';
 return;
-
 }
 
 result.className='success';
@@ -587,26 +262,22 @@ const name=document.createElement('div');
 const label=document.createElement('b');
 label.textContent='الاسم: ';
 name.appendChild(label);
-name.appendChild(
-document.createTextNode(data[0].beneficiary_name || '-')
-);
+name.appendChild(document.createTextNode(data[0].beneficiary_name || '-'));
 result.appendChild(name);
 
 const institutionTitle=document.createElement('div');
 institutionTitle.textContent='المؤسسات المسجل فيها:';
 institutionTitle.style.fontWeight='bold';
-institutionTitle.style.marginTop='10px';
+institutionTitle.style.marginTop='8px';
 result.appendChild(institutionTitle);
 
 data.forEach((record,index)=>{
-
 const item=document.createElement('div');
-
 item.style.background='#123c25';
 item.style.border='1px solid #347a4d';
-item.style.borderRadius='9px';
-item.style.padding='8px';
-item.style.margin='8px 0';
+item.style.borderRadius='8px';
+item.style.padding='7px';
+item.style.margin='7px 0';
 
 const institution=document.createElement('div');
 institution.textContent=(index+1)+'. '+(record.institution_name || '-');
@@ -620,57 +291,41 @@ status.style.fontWeight='bold';
 item.appendChild(status);
 
 result.appendChild(item);
-
 });
 
 }catch(e){
-
 console.error('Search error:',e);
 result.className='error';
-result.innerText='خطأ في الاتصال. تأكد من الاتصال بالإنترنت أو إعدادات النظام.';
-
+result.innerText='خطأ في الاتصال. حاول مرة أخرى.';
 }finally{
-
 button.disabled=false;
-
 }
-
 }
 
 document.getElementById('searchNum').addEventListener('keydown',e=>{
-if(e.key==='Enter') doSearch();
+if(e.key==='Enter')doSearch();
 });
 
-
-// ==============================
-// تحميل الروابط المنشورة
-// ==============================
-
+// الروابط
 async function loadLinks(){
-
 const container=document.getElementById('linksList');
-
 try{
-
 const {data,error}=await supabaseClient
 .from('site_links')
 .select('id,title,url,description,category,created_at')
 .eq('is_published',true)
 .order('created_at',{ascending:false});
-
-if(error) throw error;
+if(error)throw error;
 
 document.getElementById('linkCount').textContent=(data||[]).length;
-
 container.replaceChildren();
 
-if(!data || data.length===0){
+if(!data || !data.length){
 container.textContent='لا توجد روابط منشورة حالياً.';
 return;
 }
 
 data.forEach(link=>{
-
 const card=document.createElement('div');
 card.className='list-card';
 
@@ -684,75 +339,49 @@ title.textContent=link.title || 'رابط';
 const description=document.createElement('p');
 description.textContent=link.description || '';
 
-card.appendChild(category);
-card.appendChild(title);
-card.appendChild(description);
-
-const button=document.createElement('a');
-
-let safeUrl=null;
+card.append(category,title,description);
 
 try{
-const parsed=new URL(link.url);
-if(parsed.protocol==='https:' || parsed.protocol==='http:'){
-safeUrl=parsed.href;
+const url=new URL(link.url);
+if(url.protocol==='https:' || url.protocol==='http:'){
+const a=document.createElement('a');
+a.href=url.href;
+a.target='_blank';
+a.rel='noopener noreferrer';
+a.className='item-link';
+a.textContent='فتح الرابط';
+card.appendChild(a);
 }
 }catch(e){}
 
-if(safeUrl){
-
-button.href=safeUrl;
-button.target='_blank';
-button.rel='noopener noreferrer';
-button.className='item-link';
-button.textContent='فتح الرابط';
-card.appendChild(button);
-
-}
-
 container.appendChild(card);
-
 });
-
 }catch(e){
-
-console.error('Links error:',e);
+console.error(e);
 container.textContent='تعذر تحميل الروابط حالياً.';
-
+}
 }
 
-}
-
-
-// ==============================
-// تحميل الأخبار المنشورة
-// ==============================
-
+// الأخبار
 async function loadNews(){
-
 const container=document.getElementById('newsList');
-
 try{
-
 const {data,error}=await supabaseClient
 .from('site_news')
 .select('id,title,content,created_at')
 .eq('is_published',true)
 .order('created_at',{ascending:false});
-
-if(error) throw error;
+if(error)throw error;
 
 document.getElementById('newsCount').textContent=(data||[]).length;
-
 container.replaceChildren();
 
-if(!data || data.length===0){
-container.textContent='لا توجد أخبار منشورة حالياً.';
+if(!data || !data.length){
+container.textContent='لا توجد أخبار حالياً.';
 return;
 }
 
 data.forEach(news=>{
-
 const card=document.createElement('div');
 card.className='list-card';
 
@@ -764,125 +393,64 @@ content.textContent=news.content || '';
 
 const date=document.createElement('div');
 date.className='category';
-
 if(news.created_at){
-date.textContent='تاريخ النشر: '+new Date(news.created_at).toLocaleDateString('ar');
+date.textContent=new Date(news.created_at).toLocaleDateString('ar');
 }
 
-card.appendChild(title);
-card.appendChild(content);
-card.appendChild(date);
-
+card.append(title,content,date);
 container.appendChild(card);
-
 });
-
 }catch(e){
-
-console.error('News error:',e);
+console.error(e);
 container.textContent='تعذر تحميل الأخبار حالياً.';
-
+}
 }
 
-}
-
-
-// ==============================
-// تسجيل زيارة يومية لكل جهاز
-// ==============================
-
+// تسجيل الزيارة
 function getVisitorKey(){
-
 let key=localStorage.getItem('yousef_saqr_visitor');
-
 if(!key){
-
 if(window.crypto && crypto.randomUUID){
 key=crypto.randomUUID();
 }else{
 key='visitor-'+Date.now()+'-'+Math.random().toString(36).slice(2);
 }
-
 localStorage.setItem('yousef_saqr_visitor',key);
-
 }
-
 return key;
-
 }
 
 async function recordVisit(){
-
 try{
-
-const visitorKey=getVisitorKey();
-
 const {error}=await supabaseClient
 .from('site_visits')
-.insert({
-visitor_key:visitorKey
-});
-
-if(error && error.code!=='23505'){
-console.error('Visit error:',error);
-}
-
+.insert({visitor_key:getVisitorKey()});
+if(error && error.code!=='23505')console.error(error);
 }catch(e){
-
-console.error('Visit error:',e);
-
+console.error(e);
 }
-
 await loadVisitCount();
-
 }
-
-
-// ==============================
-// تحميل إجمالي الزيارات
-// ==============================
 
 async function loadVisitCount(){
-
 const element=document.getElementById('visitCount');
-
 try{
-
 const {count,error}=await supabaseClient
 .from('site_visits')
 .select('id',{count:'exact',head:true});
-
-if(error) throw error;
-
-element.textContent=(count ?? 0).toLocaleString('en');
-
+if(error)throw error;
+element.textContent=(count??0).toLocaleString('en');
 }catch(e){
-
-console.error('Stats error:',e);
+console.error(e);
 element.textContent='—';
-
 }
-
 }
-
-
-// ==============================
-// تشغيل الصفحة
-// ==============================
 
 async function startPage(){
-
-await Promise.all([
-loadLinks(),
-loadNews(),
-recordVisit()
-]);
-
+await Promise.all([loadLinks(),loadNews(),recordVisit()]);
 }
 
 startPage();
-
 </script>
-
 </body>
 </html>
