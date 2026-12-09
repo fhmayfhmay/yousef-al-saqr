@@ -1,329 +1,263 @@
-<!DOCTYPE html>  <html lang="ar" dir="rtl">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1">  
-<title>مستقر اليتيم مع يوسف الصقر | البحث والروابط الموثوقة</title>  
-<meta name="description" content="مستقر اليتيم مع يوسف الصقر: خدمة للبحث عن التسجيلات ومتابعة الروابط المعلنة والأخبار والمعلومات العامة.">  
-<meta name="robots" content="index,follow,max-image-preview:large">  
-<meta name="theme-color" content="#f7f5ef">  
-<link rel="canonical" href="https://yousef-al-saqr.pages.dev/visitor">  
-<meta property="og:type" content="website">  
-<meta property="og:locale" content="ar_AR">  
-<meta property="og:site_name" content="مستقر اليتيم مع يوسف الصقر">  
-<meta property="og:title" content="مستقر اليتيم مع يوسف الصقر">  
-<meta property="og:description" content="ابحث عن التسجيلات وتابع الروابط المعلنة والأخبار والمعلومات المفيدة.">  
-<meta property="og:url" content="https://yousef-al-saqr.pages.dev/visitor">  
-<meta name="twitter:card" content="summary">  
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
-<style>  
-:root{--ink:#20251f;--muted:#687168;--green:#245b43;--green2:#347454;--gold:#b68a35;--paper:#f7f5ef;--card:#fff;--line:#e5e1d6;--soft:#edf3ed}  
-*{box-sizing:border-box}  
-html{scroll-behavior:smooth;scroll-padding-top:14px}  
-body{margin:0;padding:14px;background:var(--paper);color:var(--ink);font-family:Arial,Tahoma,sans-serif;text-align:center}  
-.main{width:100%;max-width:760px;margin:auto}  
-header{background:linear-gradient(135deg,#183d2e,#286044);color:#fff;border-radius:22px;padding:28px 16px;margin-bottom:14px;box-shadow:0 12px 30px #183d2e20}  
-.logo{width:66px;height:66px;margin:0 auto 12px;display:grid;place-items:center;background:#f2dfaa;color:#203d2c;border-radius:20px;font-size:34px}  
-.brand{font-size:27px;font-weight:800;color:#fff}  
-.brand-sub{font-size:17px;margin-top:7px;font-weight:bold;color:#f4e4b9}  
-.subtitle{font-size:13px;color:#e1ebe3;margin-top:10px;line-height:1.8}  
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}  
-nav a{color:var(--green);background:#fff;border:1px solid var(--line);border-radius:22px;padding:9px 13px;text-decoration:none;font-size:13px;font-weight:bold}  
-nav a:hover{background:var(--soft);border-color:#b7cbbb}  
-.notice{background:#fff9e9;border:1px solid #ead9a9;color:#66501e;padding:13px;border-radius:13px;font-size:13px;line-height:1.9;margin:14px 0}  
-section{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px 15px;margin:14px 0;box-shadow:0 4px 16px #26352608;scroll-margin-top:12px;text-align:center}  
-h2,h3{color:var(--green);margin:2px 0 15px}  
-h2{font-size:22px}h3{font-size:19px}  
-.section-intro{color:var(--muted);font-size:13px;line-height:1.9;margin:-5px 0 14px}  
-.search-box{background:#f7faf7;border:1px solid #dce8dd;border-radius:14px;padding:15px}  
-input{width:100%;padding:14px;border:1px solid #b8cbbb;border-radius:10px;background:#fff;color:#20251f;font-size:18px;text-align:center;outline:none}  
-input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #34745418}  
-.btn-search{width:100%;margin-top:10px;padding:13px;background:var(--green);border:0;border-radius:10px;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}  
-button:disabled{opacity:.6;cursor:wait}  
-#result{display:none;margin-top:13px;padding:13px;border-radius:11px;font-size:14px;line-height:1.9;word-break:break-word;text-align:right}  
-.error{background:#fff0ef;color:#8c2923;border:1px solid #f0c7c3}  
-.success{background:#edf7ef;color:#1c5931;border:1px solid #b9dfc2}  
-.request-box{display:none;margin-top:14px;padding:14px;background:#fffaf0;border:1px solid #ead9ad;border-radius:12px;text-align:right}  
-.request-box h4{margin:0 0 8px;color:#70551e;font-size:15px}  
-.request-box p{font-size:12px;color:#6f6858;line-height:1.8;margin:0 0 10px}  
-.request-box input,.request-box textarea{width:100%;margin:6px 0 9px;padding:12px;border:1px solid #d8c99f;border-radius:9px;background:#fff;color:#20251f;font-size:14px;text-align:right;letter-spacing:normal}  
-.request-box textarea{min-height:75px;resize:vertical}  
-.request-submit{width:100%;padding:12px;border:0;border-radius:9px;background:#80601d;color:#fff;font-weight:bold;font-size:14px;cursor:pointer}  
-.request-message{display:none;margin-top:9px;padding:9px;border-radius:8px;font-size:13px;line-height:1.8}  
-.request-message.ok{display:block;background:#edf7ef;color:#1c5931}  
-.request-message.bad{display:block;background:#fff0ef;color:#8c2923}  .ad-area{min-height:90px;border:1px dashed #c9c5b8;border-radius:12px;padding:16px;margin:14px 0;color:#7c7c72;font-size:12px;background:#fff}
-.list-card{background:#fbfcfa;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;text-align:right}
-.list-card h4{color:var(--green);font-size:16px;margin:0 0 8px}
-.list-card p{color:#414941;font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 11px}
-.category{font-size:12px;color:#788078;margin-bottom:7px}
-.item-link{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:bold}
-.empty{color:#737b73;font-size:13px;padding:12px}
-.post-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;text-align:right;overflow:hidden}
-.post-image-wrap{width:100%;overflow:hidden;border-radius:10px;background:#f1f1ec;margin-bottom:10px}
-.post-image{display:block;width:100%;max-height:390px;object-fit:contain}
-.post-title{color:var(--green);font-size:18px;font-weight:bold;margin:9px 0}
-.post-content{color:#303830;font-size:14px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}
-.post-date{color:#788078;font-size:12px;margin:10px 0}
-.post-share{display:inline-block;background:#198b4a;color:white;padding:9px 13px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold}
-.contact-info{background:var(--soft);border:1px solid #d7e5d8;color:#294d36;border-radius:11px;padding:13px;font-size:14px;line-height:1.9}
-.contact-btn{display:block;width:100%;padding:13px;margin-top:10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:15px}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مستقر اليتيم مع يوسف الصقر</title>
+<meta name="description" content="ابحث عن تسجيلك وتابع الروابط والأخبار والمنشورات والصور.">
+<meta name="theme-color" content="#f7f5ef">
+<link rel="canonical" href="https://yousef-al-saqr.pages.dev/visitor">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#20251f;--muted:#687168;--green:#245b43;--green2:#347454;--gold:#b68a35;--paper:#f7f5ef;--card:#fff;--line:#e5e1d6;--soft:#edf3ed}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;padding:12px;background:var(--paper);color:var(--ink);font-family:Arial,Tahoma,sans-serif;text-align:center}
+.main{width:100%;max-width:760px;margin:auto}
+header{background:linear-gradient(135deg,#183d2e,#286044);color:#fff;border-radius:20px;padding:22px 15px;margin-bottom:12px;box-shadow:0 10px 25px #183d2e20}
+.logo{width:54px;height:54px;margin:0 auto 8px;display:grid;place-items:center;background:#f2dfaa;color:#203d2c;border-radius:17px;font-size:29px}
+.brand{font-size:25px;font-weight:800}.brand-sub{font-size:16px;margin-top:5px;font-weight:bold;color:#f4e4b9}
+.subtitle{font-size:12px;color:#e1ebe3;margin-top:7px;line-height:1.7}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 14px;margin:12px 0;box-shadow:0 4px 16px #26352608;scroll-margin-top:12px}
+h2,h3{color:var(--green);margin:2px 0 12px}h2{font-size:21px}h3{font-size:18px}
+.section-intro{color:var(--muted);font-size:12px;line-height:1.7;margin:-4px 0 12px}
+#search{border:2px solid #c8d9ca;background:#fff}
+.search-box{background:#f7faf7;border:1px solid #dce8dd;border-radius:13px;padding:13px}
+input,textarea{width:100%;padding:13px;border:1px solid #b8cbbb;border-radius:10px;background:#fff;color:#20251f;font-size:16px;text-align:center;outline:none}
+input:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #34745418}
+.btn-search,.request-submit{width:100%;margin-top:9px;padding:13px;background:var(--green);border:0;border-radius:10px;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#result{display:none;margin-top:12px;padding:12px;border-radius:10px;font-size:14px;line-height:1.8;word-break:break-word;text-align:right}
+.error{background:#fff0ef;color:#8c2923;border:1px solid #f0c7c3}.success{background:#edf7ef;color:#1c5931;border:1px solid #b9dfc2}
+.request-box{display:none;margin-top:12px;padding:13px;background:#fffaf0;border:1px solid #ead9ad;border-radius:11px;text-align:right}
+.request-box h4{margin:0 0 7px;color:#70551e;font-size:15px}.request-box p{font-size:12px;color:#6f6858;line-height:1.7;margin:0 0 8px}
+.request-box input,.request-box textarea{margin:5px 0 8px;padding:11px;font-size:14px;text-align:right;letter-spacing:normal}
+.request-box textarea{min-height:65px;resize:vertical}.request-submit{background:#80601d;font-size:14px}
+.request-message{display:none;margin-top:8px;padding:9px;border-radius:8px;font-size:13px;line-height:1.7}.request-message.ok{display:block;background:#edf7ef;color:#1c5931}.request-message.bad{display:block;background:#fff0ef;color:#8c2923}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0}
+nav a{color:var(--green);background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 11px;text-decoration:none;font-size:12px;font-weight:bold}
+.list-card,.post-card{background:#fbfcfa;border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0;text-align:right;overflow:hidden}
+.list-card h4,.post-title{color:var(--green);font-size:16px;margin:0 0 7px}.list-card p{color:#414941;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 10px}
+.category,.post-date{font-size:11px;color:#788078;margin:5px 0 8px}
+.item-link,.post-share{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:bold}
+.post-image-wrap{width:100%;overflow:hidden;border-radius:10px;background:#f1f1ec;margin-bottom:9px}
+.post-image{display:block;width:100%;max-height:360px;object-fit:contain}
+.post-content{color:#303830;font-size:13px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:#737b73;font-size:13px;padding:10px}
+.contact-btn{display:block;width:100%;padding:12px;margin-top:9px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px}
 .whatsapp{background:#168b4b;color:white}.phone{background:#f1e5c6;color:#5b4517}.instagram{background:#a83270;color:white}
-.small-text{font-size:13px;color:#566056;line-height:2;text-align:right}
-.policy-section{text-align:right}
-.policy-section h3{text-align:center}
-.policy-section p,.policy-section li{font-size:13px;line-height:2;color:#4e584f}
-.policy-section ul{padding-right:22px}
-.footer{border-top:1px solid var(--line);margin-top:17px;padding:18px 5px;color:#70786f;font-size:12px;line-height:2.2}
+.footer{border-top:1px solid var(--line);margin-top:15px;padding:15px 5px;color:#70786f;font-size:11px;line-height:2}
 .footer a{color:var(--green);text-decoration:none}
-.floating-wa{position:fixed;bottom:16px;left:14px;background:#168b4b;color:white;padding:12px 16px;border-radius:30px;text-decoration:none;font-size:13px;font-weight:bold;box-shadow:0 3px 15px #0002;z-index:10}
-@media(max-width:420px){body{padding:9px}.brand{font-size:23px}nav a{font-size:12px;padding:8px 10px}section{padding:17px 11px}}
+.floating-wa{position:fixed;bottom:14px;left:12px;background:#168b4b;color:white;padding:11px 15px;border-radius:28px;text-decoration:none;font-size:12px;font-weight:bold;box-shadow:0 3px 15px #0002;z-index:10}
+@media(max-width:420px){body{padding:8px}.brand{font-size:22px}section{padding:15px 10px}nav a{font-size:11px;padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+</head>
+<body>
+<div class="main">
+<header>
+ <div class="logo" aria-hidden="true">🦅</div>
+ <div class="brand">مستقر اليتيم</div>
+ <div class="brand-sub">مع يوسف الصقر</div>
+ <div class="subtitle">منصة البحث والمتابعة والروابط المفيدة</div>
+</header>
 
-</head>  
-<body>  
-<div class="main">  
-<header>  
- <div class="logo" aria-hidden="true">🦅</div>  
- <div class="brand">مستقر اليتيم</div>  
- <div class="brand-sub">مع يوسف الصقر</div>  
- <div class="subtitle">البحث عن التسجيلات ومتابعة الروابط المعلنة والمعلومات المفيدة</div>  
-</header>  <nav aria-label="القائمة الرئيسية">  
- <a href="#search">🔍 البحث</a><a href="#links">🔗 الروابط</a><a href="#news">📢 الأخبار</a>  
- <a href="#posts">📰 المنشورات</a><a href="#gallery">📸 الصور</a><a href="#subscribe">📋 الاستفسار</a>  
- <a href="#contact">📞 التواصل</a><a href="#about">من نحن</a><a href="#privacy">الخصوصية</a>  
-</nav>  <div class="notice">  
-أهلاً بكم في مستقر اليتيم مع يوسف الصقر.  
-<br>النتائج للفحص والمتابعة ولا تمثل اعتماداً رسمياً من المؤسسات، ولا تعني ضمان الحصول على مساعدة.  
-</div>  <section id="search">  
- <h2>🔍 ابحث عن تسجيلك</h2>  
- <p class="section-intro">أدخل رقم البحث المكوّن من 9 أرقام لمعرفة المؤسسات التي يظهر فيها تسجيلك ضمن قاعدة البيانات المتاحة.</p>  
- <div class="search-box">  
-  <input id="searchNum" type="text" placeholder="رقم البحث المكوّن من 9 أرقام" maxlength="9" inputmode="numeric" autocomplete="off" aria-label="رقم البحث">  
-  <button class="btn-search" id="searchBtn" type="button" onclick="doSearch()">ابحث الآن</button>  
-  <div id="result" role="status" aria-live="polite"></div>  
-  <div id="institutionRequestBox" class="request-box">  
-   <h4>➕ طلب إضافة جمعية إلى تسجيلك</h4>  
-   <p>إذا فحصت ولم تجد الجمعية التي سجلت فيها، اكتب اسمها وأرسل طلباً لمراجعته. إرسال الطلب لا يعني اعتماد التسجيل تلقائياً.</p>  
-   <input id="requestInstitutionName" type="text" maxlength="180" placeholder="اكتب اسم الجمعية أو المؤسسة">  
-   <textarea id="requestInstitutionNote" maxlength="1000" placeholder="ملاحظة إضافية (اختياري)"></textarea>  
-   <button id="requestInstitutionBtn" class="request-submit" type="button" onclick="submitInstitutionRequest()">إرسال طلب إضافة الجمعية</button>  
-   <div id="requestInstitutionMessage" class="request-message" aria-live="polite"></div>  
-  </div>  
- </div>  
- <p class="small-text">استخدم رقم البحث الذي تم تزويدك به. لا تدخل كلمة مرور أو بيانات بنكية.</p>  
-</section>  <div class="ad-area" aria-label="مساحة إعلانية">مساحة مخصصة للإعلانات عند تفعيلها</div>  <section id="links">  
- <h3>🔗 الروابط الموثوقة</h3><p class="section-intro">روابط التسجيل والمتابعة التي يتم نشرها في الموقع. تحقق من الجهة قبل إرسال بياناتك.</p>  
- <div id="linksList" class="empty">جاري تحميل الروابط...</div>  
-</section>  <section id="news">  
- <h3>📢 آخر الأخبار والتنبيهات</h3><p class="section-intro">آخر التحديثات والإعلانات المنشورة على الموقع.</p>  
- <div id="newsList" class="empty">جاري تحميل الأخبار...</div>  
-</section>  <section id="posts">  
- <h3>📰 المنشورات والإعلانات</h3><p class="section-intro">منشورات ومعلومات توعوية وإعلانات عامة.</p>  
- <div id="postsList" class="empty">جاري تحميل المنشورات...</div>  
-</section>  <section id="gallery">  
- <h3>📸 معرض الصور</h3><p class="section-intro">مواد وصور توضيحية يتم نشرها من خلال إدارة الموقع.</p>  
- <div id="galleryList" class="empty">لا توجد صور منشورة حالياً.</div>  
-</section>  <section id="subscribe">  
- <h3>📋 الاستفسار عن الاشتراك والخدمات</h3>  
- <p class="small-text">للاستفسار عن الخدمات المتاحة أو طلب متابعة التسجيل، يرجى التواصل عبر واتساب. إرسال الاستفسار لا يعني قبول الطلب أو ضمان تقديم خدمة أو مساعدة.</p>  
- <a class="contact-btn whatsapp" href="https://wa.me/972595405711?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83" target="_blank" rel="noopener noreferrer">📋 الاستفسار عن الاشتراك</a>  
-</section>  <section id="contact">  
- <h3>📞 التواصل</h3>  
- <div class="contact-info">نقدر نفحص ليك ونسجل ونوثق ليك بياناتك من خلال التواصل. خدمات الفحص والمتابعة لا تمثل اعتماداً رسمياً من المؤسسات ولا تضمن الحصول على المساعدة.</div>  
- <a class="contact-btn whatsapp" href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">💬 التواصل عبر واتساب</a>  
- <a class="contact-btn phone" href="tel:+972595405711">📞 الاتصال</a>  
- <a class="contact-btn instagram" href="https://instagram.com/yousef.al.saqr" target="_blank" rel="noopener noreferrer">📸 إنستجرام</a>  
-</section>  <section id="about" class="policy-section">  
- <h3>من نحن</h3>  
- <p>مستقر اليتيم مع يوسف الصقر منصة معلوماتية مستقلة تهدف إلى مساعدة الزوار في الوصول إلى الروابط المعلنة ومتابعة الأخبار والمنشورات، وإجراء فحص لبيانات التسجيل المتاحة من خلال خدمة البحث.</p>  
- <p>الموقع ليس جمعية خيرية ولا مؤسسة حكومية ولا يمثل أي جهة مانحة أو منظمة إنسانية. لا نتخذ قرارات القبول أو الصرف نيابة عن المؤسسات، ولا نملك صلاحية اعتماد المستفيدين أو ضمان حصولهم على المساعدات.</p>  
- <p>يتم نشر الروابط والمعلومات بغرض الإرشاد، وعلى الزائر التأكد من الجهة صاحبة الرابط وشروطها قبل تقديم أي معلومات أو مستندات.</p>  
-</section>  <section id="privacy" class="policy-section">  
- <h3>سياسة الخصوصية</h3>  
- <p><strong>آخر تحديث: 9 ديسمبر 2026</strong></p>  
- <p>نحترم خصوصية زوار الموقع ونسعى إلى التعامل مع المعلومات بأقل قدر لازم لتشغيل الخدمات وتحسينها.</p>  
- <p><strong>المعلومات التي تتم معالجتها:</strong> عند استخدام خدمة البحث، يُرسل رقم البحث الذي تدخله إلى قاعدة البيانات للتحقق من النتائج المرتبطة به. لا تطلب صفحة الزوار كلمات المرور أو بيانات البطاقات البنكية. وإذا تواصلت معنا طوعاً عبر واتساب أو الهاتف، فقد نطّلع على المعلومات التي تختار إرسالها في المحادثة.</p>  
- <p><strong>استخدام المعلومات:</strong> تُستخدم بيانات البحث لعرض نتيجة الفحص المطلوبة، وتُستخدم رسائل التواصل للرد على الاستفسارات ومتابعة الطلب الذي أرسلته. لا ينبغي إرسال وثائق أو معلومات شخصية غير مطلوبة.</p>  
- <p><strong>ملفات تعريف الارتباط والإعلانات:</strong> قد تستخدم Google وشركات إعلانية أخرى ملفات تعريف الارتباط أو تقنيات مشابهة لعرض الإعلانات وقياس أدائها وتخصيصها وفق إعداداتك والقوانين المعمول بها. قد تستخدم Google ملف تعريف الارتباط للإعلانات لعرض إعلانات بناءً على زياراتك لهذا الموقع أو مواقع أخرى. يمكنك إدارة تخصيص الإعلانات من إعدادات إعلانات Google، كما يمكنك إدارة ملفات تعريف الارتباط من إعدادات متصفحك. تعطيل بعض الملفات قد يؤثر في بعض الوظائف.</p>  
- <p><strong>Google AdSense:</strong> قد يعرض الموقع إعلانات من جهات خارجية، ومنها Google، بعد تفعيل الخدمة وقبول الموقع. لمزيد من المعلومات حول كيفية استخدام Google للبيانات عند استخدام مواقع أو تطبيقات شركائها، راجع صفحة Google الخاصة بذلك: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">سياسات Google وشركائها</a>.</p>  
- <p><strong>مشاركة البيانات:</strong> لا نبيع البيانات الشخصية. قد تتم معالجة البيانات بواسطة مزودي الخدمات التقنية اللازمة لتشغيل الموقع وقاعدة البيانات، أو الإفصاح عنها إذا تطلب القانون ذلك. الروابط الخارجية تخضع لسياسات الجهات التي تديرها ولسنا مسؤولين عن ممارسات الخصوصية لديها.</p>  
- <p><strong>الأمان والاحتفاظ:</strong> نتخذ تدابير تقنية معقولة لحماية البيانات، لكن لا يمكن ضمان أمان أي نقل أو تخزين إلكتروني بصورة مطلقة. نحتفظ بالمعلومات للمدة اللازمة لتشغيل الخدمة أو الوفاء بالالتزامات القانونية والتشغيلية.</p>  
- <p><strong>حقوقك والتواصل:</strong> للاستفسار عن معلومات أرسلتها أو طلب تصحيحها، تواصل معنا عبر <a href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">واتساب</a>. قد نحتاج إلى التحقق من هويتك قبل التعامل مع الطلب، وقد لا يمكن حذف معلومات يلزم الاحتفاظ بها لأسباب تشغيلية أو قانونية.</p>  
-</section>  <section id="terms" class="policy-section">  
- <h3>شروط الاستخدام</h3>  
- <ul>  
-  <li>استخدم الموقع لأغراض مشروعة وللاستعلام عن بياناتك أو بيانات من تملك الإذن القانوني بالاستعلام عنها.</li>  
-  <li>أدخل رقم البحث الصحيح الذي تم تزويدك به، ولا تحاول الوصول إلى بيانات أشخاص آخرين أو إساءة استخدام الخدمة.</li>  
-  <li>نتائج البحث معلومات للفحص والمتابعة فقط، وقد تتأثر بمدى توفر البيانات وتحديثها، ولا تمثل قرار قبول أو اعتماد من أي مؤسسة.</li>  
-  <li>لا يضمن الموقع التسجيل لدى أي مؤسسة أو الحصول على مساعدة مالية أو عينية؛ قرارات التسجيل والاستحقاق والصرف تعود إلى المؤسسة المعنية وحدها.</li>  
-  <li>قد تتغير الروابط أو تتوقف الخدمات الخارجية، ويجب مراجعة الجهة صاحبة الرابط قبل إرسال المعلومات إليها.</li>  
-  <li>يحق لإدارة الموقع تحديث المحتوى أو إيقاف أي جزء من الخدمات عند الحاجة، مع السعي إلى إبقاء المعلومات المنشورة دقيقة قدر الإمكان.</li>  
- </ul>  
-</section>  <section id="disclaimer" class="policy-section">  
- <h3>إخلاء المسؤولية</h3>  
- <p>هذا الموقع خدمة مستقلة للمعلومات والفحص والمتابعة، وليس موقعاً رسمياً لأي مؤسسة أو جمعية أو جهة حكومية أو مانحة. نشر رابط أو اسم جهة لا يعني وجود شراكة أو تفويض أو ضمان من تلك الجهة. يجب مراجعة المؤسسة مباشرة للتأكد من شروط التسجيل ومواعيد التقديم وقرارات الاستحقاق.</p>  
-</section>  <div class="footer">  
- © 2026 مستقر اليتيم مع يوسف الصقر  
- <br><a href="#about">من نحن</a> | <a href="#privacy">سياسة الخصوصية</a> |  
- <a href="#terms">شروط الاستخدام</a> | <a href="#disclaimer">إخلاء المسؤولية</a> | <a href="#contact">تواصل معنا</a>  
-</div>  
-</div>  <a class="floating-wa" href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">💬 تواصل معنا</a>
+<!-- البحث أصبح أول قسم مباشرة تحت العنوان -->
+<section id="search">
+ <h2>🔍 ابحث عن تسجيلك</h2>
+ <p class="section-intro">أدخل رقم البحث المكوّن من 9 أرقام.</p>
+ <div class="search-box">
+  <input id="searchNum" type="text" placeholder="رقم البحث (9 أرقام)" maxlength="9" inputmode="numeric" autocomplete="off" aria-label="رقم البحث">
+  <button class="btn-search" id="searchBtn" type="button" onclick="doSearch()">ابحث الآن</button>
+  <div id="result" role="status" aria-live="polite"></div>
+  <div id="institutionRequestBox" class="request-box">
+   <h4>➕ طلب إضافة مؤسسة</h4>
+   <p>اكتب اسم المؤسسة غير الموجودة في النتيجة لإرسالها إلى الإدارة للمراجعة.</p>
+   <input id="requestInstitutionName" type="text" maxlength="180" placeholder="اسم الجمعية أو المؤسسة">
+   <textarea id="requestInstitutionNote" maxlength="1000" placeholder="ملاحظة (اختياري)"></textarea>
+   <button id="requestInstitutionBtn" class="request-submit" type="button" onclick="submitInstitutionRequest()">إرسال الطلب</button>
+   <div id="requestInstitutionMessage" class="request-message" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
 
-<script>  
-const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";  
-const SUPABASE_KEY="sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";  
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);  
-function el(id){return document.getElementById(id)}  
-let currentSearchBeneficiary = null;  
-  
-async function doSearch(){  
- const input=el('searchNum');  
- const num=input.value.trim()  
-  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))  
-  .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));  
- input.value=num;  
- const result=el('result'),button=el('searchBtn');  
- result.style.display='block';result.className='';result.textContent='جاري البحث...';  
- currentSearchBeneficiary=null;  
- el('institutionRequestBox').style.display='none';  
- el('requestInstitutionName').value='';  
- el('requestInstitutionNote').value='';  
- el('requestInstitutionMessage').style.display='none';  
- if(!/^[0-9]{9}$/.test(num)){  
-  result.className='error';result.textContent='اكتب رقم بحث صحيحاً مكوّناً من 9 أرقام.';return;  
- }  
- button.disabled=true;  
- try{  
-  const {data,error}=await db.rpc('lookup_beneficiary_by_search_code',{p_search_code:num});  
-  if(error)throw error;  
-  if(!data||!data.length){result.className='error';result.textContent='لا يوجد تسجيل بهذا الرقم.';return;}  
-  result.className='success';result.replaceChildren();  
-  currentSearchBeneficiary={beneficiary_name:data[0].beneficiary_name||'',search_code:num};  
-  el('institutionRequestBox').style.display='block';  
-  const heading=document.createElement('div');heading.textContent='✅ تم العثور على التسجيل';heading.style.fontWeight='bold';result.appendChild(heading);  
-  const name=document.createElement('div');name.textContent='الاسم: '+(data[0].beneficiary_name||'-');result.appendChild(name);  
-  const heading2=document.createElement('div');heading2.textContent='المؤسسات المسجل فيها:';heading2.style.fontWeight='bold';heading2.style.marginTop='8px';result.appendChild(heading2);  
-  data.forEach((r,i)=>{  
-   const item=document.createElement('div');item.style.background='#dcefe0';item.style.color='#1c5931';item.style.padding='9px';item.style.margin='7px 0';item.style.borderRadius='8px';  
-   item.textContent=(i+1)+'. '+(r.institution_name||'-')+' — مسجل في النظام ✅';result.appendChild(item);  
-  });  
- }catch(e){  
-  console.error(e);result.className='error';result.textContent='تعذر إتمام البحث حالياً. حاول مرة أخرى لاحقاً.';  
- }finally{button.disabled=false;}  
-}  
-el('searchNum').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});  
-el('searchNum').addEventListener('input',e=>{  
- const normalized=e.target.value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));  
- e.target.value=normalized.replace(/[^0-9]/g,'').slice(0,9);  
-});  
-  
-  
-async function submitInstitutionRequest(){  
- const btn=el('requestInstitutionBtn');  
- const msg=el('requestInstitutionMessage');  
- const institutionName=el('requestInstitutionName').value.trim();  
- const note=el('requestInstitutionNote').value.trim();  
- msg.style.display='block';msg.className='request-message';  
- if(!currentSearchBeneficiary){  
-  msg.classList.add('bad');msg.textContent='يرجى إجراء البحث أولاً حتى نربط الطلب برقم البحث الصحيح.';return;  
- }  
- if(!institutionName){  
-  msg.classList.add('bad');msg.textContent='اكتب اسم الجمعية أو المؤسسة أولاً.';return;  
- }  
- btn.disabled=true;btn.textContent='جارٍ إرسال الطلب...';  
- try{  
-  const {error}=await db.from('beneficiary_institution_requests').insert({  
-   beneficiary_name:currentSearchBeneficiary.beneficiary_name,  
-   search_code:currentSearchBeneficiary.search_code,  
-   institution_name:institutionName,  
-   note:note||null,  
-   status:'pending'  
-  });  
-  if(error)throw error;  
-  msg.classList.add('ok');  
-  msg.textContent='تم إرسال طلبك بنجاح. سيظهر لدى الإدارة للمراجعة، ولن تتم إضافة الجمعية إلا بعد التحقق.';  
-  el('requestInstitutionName').value='';  
-  el('requestInstitutionNote').value='';  
- }catch(e){  
-  console.error(e);  
-  msg.classList.add('bad');  
-  msg.textContent='تعذر إرسال الطلب حالياً. تأكد من الاتصال وحاول مرة أخرى.';  
- }finally{  
-  btn.disabled=false;btn.textContent='إرسال طلب إضافة الجمعية';  
- }  
-}  
-  
-async function loadLinks(){  
- const box=el('linksList');  
- try{  
-  const {data,error}=await db.from('site_links').select('id,title,url,description,category,created_at').eq('is_published',true).order('created_at',{ascending:false});  
-  if(error)throw error;box.replaceChildren();  
-  if(!data?.length){box.textContent='لا توجد روابط منشورة حالياً.';return;}  
-  data.forEach(x=>{  
-   const card=document.createElement('div');card.className='list-card';  
-   const category=document.createElement('div');category.className='category';category.textContent=x.category||'عام';  
-   const title=document.createElement('h4');title.textContent=x.title||'رابط';  
-   const desc=document.createElement('p');desc.textContent=x.description||'';  
-   card.append(category,title,desc);  
-   try{const u=new URL(x.url);if(['https:','http:'].includes(u.protocol)){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.className='item-link';a.textContent='فتح الرابط';card.appendChild(a);}}catch(e){}  
-   box.appendChild(card);  
-  });  
- }catch(e){console.error(e);box.textContent='تعذر تحميل الروابط حالياً.';}  
-}  
-async function loadNews(){  
- const box=el('newsList');  
- try{  
-  const {data,error}=await db.from('site_news').select('id,title,content,created_at').eq('is_published',true).order('created_at',{ascending:false});  
-  if(error)throw error;box.replaceChildren();  
-  if(!data?.length){box.textContent='لا توجد أخبار حالياً.';return;}  
-  data.forEach(x=>{  
-   const card=document.createElement('div');card.className='list-card';  
-   const title=document.createElement('h4');title.textContent='📢 '+(x.title||'إعلان');  
-   const content=document.createElement('p');content.textContent=x.content||'';  
-   const date=document.createElement('div');date.className='category';date.textContent=x.created_at?new Date(x.created_at).toLocaleDateString('ar'):'';  
-   card.append(title,content,date);box.appendChild(card);  
-  });  
- }catch(e){console.error(e);box.textContent='تعذر تحميل الأخبار حالياً.';}  
-}  
-async function loadPosts(){  
- const box=el('postsList');  
- try{  
-  const {data,error}=await db.from('site_posts').select('id,title,content,image_url,created_at').eq('is_published',true).order('created_at',{ascending:false});  
-  if(error)throw error;box.replaceChildren();  
-  if(!data?.length){box.textContent='لا توجد منشورات منشورة حالياً.';return;}  
-  data.forEach(x=>{  
-   const card=document.createElement('article');card.className='post-card';  
-   if(x.image_url){  
-    const wrap=document.createElement('div');wrap.className='post-image-wrap';  
-    const img=document.createElement('img');img.className='post-image';img.src=x.image_url;img.alt=x.title||'صورة المنشور';img.loading='lazy';img.onerror=()=>wrap.remove();  
-    wrap.appendChild(img);card.appendChild(wrap);  
-   }  
-   const title=document.createElement('h4');title.className='post-title';title.textContent=x.title||'منشور جديد';  
-   const content=document.createElement('div');content.className='post-content';content.textContent=x.content||'';  
-   const date=document.createElement('div');date.className='post-date';date.textContent=x.created_at?'📅 '+new Date(x.created_at).toLocaleDateString('ar'):'';  
-   const share=document.createElement('a');share.className='post-share';share.textContent='💬 مشاركة المنشور';share.target='_blank';share.rel='noopener noreferrer';  
-   const pageUrl=location.origin+location.pathname+'#posts';share.href='https://wa.me/?text='+encodeURIComponent((x.title||'منشور جديد')+'\n\n'+(x.content||'')+'\n\n'+pageUrl);  
-   card.append(title,content,date,share);box.appendChild(card);  
-  });  
- }catch(e){console.error(e);box.textContent='تعذر تحميل المنشورات حالياً.';}  
-}  
-async function loadGallery(){  
- const box=el('galleryList');  
- try{  
-  const {data,error}=await db.from('site_gallery').select('id,title,image_url,created_at').eq('is_published',true).order('created_at',{ascending:false});  
-  if(error)throw error;box.replaceChildren();  
-  if(!data?.length){box.textContent='لا توجد صور منشورة حالياً.';return;}  
-  data.forEach(x=>{  
-   const card=document.createElement('div');card.className='post-card';  
-   const wrap=document.createElement('div');wrap.className='post-image-wrap';  
-   const img=document.createElement('img');img.className='post-image';img.src=x.image_url;img.alt=x.title||'صورة من المعرض';img.loading='lazy';img.onerror=()=>card.remove();  
-   wrap.appendChild(img);card.appendChild(wrap);  
-   if(x.title){const title=document.createElement('h4');title.className='post-title';title.textContent=x.title;card.appendChild(title);}  
-   box.appendChild(card);  
-  });  
- }catch(e){console.error(e);box.textContent='لا يمكن تحميل المعرض حالياً.';}  
-}  
-async function startPage(){await Promise.all([loadLinks(),loadNews(),loadPosts(),loadGallery()]);}  
-startPage();  
-</script>  </body>  
-</html>  
+<nav aria-label="القائمة الرئيسية">
+ <a href="#links">🔗 الروابط</a><a href="#news">📢 الأخبار</a><a href="#posts">📰 المنشورات</a>
+ <a href="#gallery">📸 الصور</a><a href="#subscribe">📋 الاشتراك</a><a href="#contact">📞 التواصل</a>
+</nav>
+
+<section id="links">
+ <h3>🔗 الروابط الموثوقة</h3>
+ <div id="linksList" class="empty">جاري تحميل الروابط...</div>
+</section>
+
+<section id="news">
+ <h3>📢 الأخبار والتنبيهات</h3>
+ <div id="newsList" class="empty">جاري تحميل الأخبار...</div>
+</section>
+
+<section id="posts">
+ <h3>📰 المنشورات والإعلانات</h3>
+ <div id="postsList" class="empty">جاري تحميل المنشورات...</div>
+</section>
+
+<section id="gallery">
+ <h3>📸 معرض الصور</h3>
+ <div id="galleryList" class="empty">جاري تحميل الصور...</div>
+</section>
+
+<section id="subscribe">
+ <h3>📋 الاستفسار عن الاشتراك</h3>
+ <p class="section-intro">للاستفسار عن الخدمات أو متابعة التسجيل، تواصل معنا عبر واتساب.</p>
+ <a class="contact-btn whatsapp" href="https://wa.me/972595405711?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83" target="_blank" rel="noopener noreferrer">📋 استفسر عن الاشتراك</a>
+</section>
+
+<section id="contact">
+ <h3>📞 التواصل معنا</h3>
+ <a class="contact-btn whatsapp" href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
+ <a class="contact-btn phone" href="tel:+972595405711">📞 اتصال</a>
+ <a class="contact-btn instagram" href="https://instagram.com/yousef.al.saqr" target="_blank" rel="noopener noreferrer">📸 إنستجرام</a>
+</section>
+
+<div class="footer">© 2026 مستقر اليتيم مع يوسف الصقر</div>
+</div>
+<a class="floating-wa" href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">💬 تواصل معنا</a>
+
+<script>
+const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
+const SUPABASE_KEY="sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function el(id){return document.getElementById(id)}
+let currentSearchBeneficiary=null;
+
+function normalizeDigits(value){
+ return value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+             .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+             .replace(/[^0-9]/g,'').slice(0,9);
+}
+async function doSearch(){
+ const input=el('searchNum'),num=normalizeDigits(input.value);input.value=num;
+ const result=el('result'),button=el('searchBtn');
+ result.style.display='block';result.className='';result.textContent='جاري البحث...';
+ currentSearchBeneficiary=null;el('institutionRequestBox').style.display='none';
+ el('requestInstitutionName').value='';el('requestInstitutionNote').value='';
+ el('requestInstitutionMessage').style.display='none';
+ if(!/^[0-9]{9}$/.test(num)){result.className='error';result.textContent='أدخل رقم بحث صحيحاً من 9 أرقام.';return;}
+ button.disabled=true;
+ try{
+  const {data,error}=await db.rpc('lookup_beneficiary_by_search_code',{p_search_code:num});
+  if(error)throw error;
+  if(!data||!data.length){result.className='error';result.textContent='لا يوجد تسجيل بهذا الرقم.';return;}
+  result.className='success';result.replaceChildren();
+  currentSearchBeneficiary={beneficiary_name:data[0].beneficiary_name||'',search_code:num};
+  const heading=document.createElement('div');heading.textContent='✅ تم العثور على التسجيل';heading.style.fontWeight='bold';result.appendChild(heading);
+  const name=document.createElement('div');name.textContent='الاسم: '+(data[0].beneficiary_name||'-');result.appendChild(name);
+  const title=document.createElement('div');title.textContent='المؤسسات المسجل فيها:';title.style.fontWeight='bold';title.style.marginTop='8px';result.appendChild(title);
+  const institutions=[...new Set(data.map(r=>(r.institution_name||'').trim()).filter(Boolean))];
+  institutions.forEach((institution,i)=>{
+   const item=document.createElement('div');item.style.background='#dcefe0';item.style.color='#1c5931';item.style.padding='9px';item.style.margin='7px 0';item.style.borderRadius='8px';
+   item.textContent=(i+1)+'. '+institution+' — مسجل في النظام ✅';result.appendChild(item);
+  });
+  el('institutionRequestBox').style.display='block';
+ }catch(e){console.error(e);result.className='error';result.textContent='تعذر البحث حالياً. قد تكون خدمة البحث غير مفعّلة أو حدث خطأ بالاتصال.';}
+ finally{button.disabled=false;}
+}
+el('searchNum').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+el('searchNum').addEventListener('input',e=>{e.target.value=normalizeDigits(e.target.value)});
+
+async function submitInstitutionRequest(){
+ const btn=el('requestInstitutionBtn'),msg=el('requestInstitutionMessage');
+ const institutionName=el('requestInstitutionName').value.trim(),note=el('requestInstitutionNote').value.trim();
+ msg.style.display='block';msg.className='request-message';
+ if(!currentSearchBeneficiary){msg.classList.add('bad');msg.textContent='ابحث عن رقمك أولاً.';return;}
+ if(!institutionName){msg.classList.add('bad');msg.textContent='اكتب اسم المؤسسة أولاً.';return;}
+ btn.disabled=true;btn.textContent='جارٍ الإرسال...';
+ try{
+  const {error}=await db.from('beneficiary_institution_requests').insert({
+   beneficiary_name:currentSearchBeneficiary.beneficiary_name,
+   search_code:currentSearchBeneficiary.search_code,
+   institution_name:institutionName,note:note||null,status:'pending'
+  });
+  if(error)throw error;
+  msg.classList.add('ok');msg.textContent='تم إرسال الطلب للإدارة للمراجعة.';
+  el('requestInstitutionName').value='';el('requestInstitutionNote').value='';
+ }catch(e){
+  console.error(e);msg.classList.add('bad');
+  msg.textContent='تعذر إرسال الطلب. تحقق من اتصال الإنترنت وصلاحيات قاعدة البيانات ثم حاول مجدداً.';
+ }finally{btn.disabled=false;btn.textContent='إرسال الطلب';}
+}
+
+function safeHttpUrl(value){
+ try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}
+}
+function makeCard(className){const node=document.createElement('div');node.className=className;return node;}
+async function loadLinks(){
+ const box=el('linksList');
+ try{
+  const {data,error}=await db.from('site_links').select('id,title,url,description,category,created_at').eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;box.replaceChildren();
+  if(!data?.length){box.textContent='لا توجد روابط منشورة حالياً.';return;}
+  data.forEach(x=>{
+   const card=makeCard('list-card'),category=document.createElement('div'),title=document.createElement('h4'),desc=document.createElement('p');
+   category.className='category';category.textContent=x.category||'عام';title.textContent=x.title||'رابط';desc.textContent=x.description||'';
+   card.append(category,title,desc);
+   const url=safeHttpUrl(x.url);
+   if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='item-link';a.textContent='فتح الرابط';card.appendChild(a);}
+   box.appendChild(card);
+  });
+ }catch(e){console.error(e);box.textContent='تعذر تحميل الروابط حالياً.';}
+}
+async function loadNews(){
+ const box=el('newsList');
+ try{
+  const {data,error}=await db.from('site_news').select('id,title,content,created_at').eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;box.replaceChildren();
+  if(!data?.length){box.textContent='لا توجد أخبار حالياً.';return;}
+  data.forEach(x=>{
+   const card=makeCard('list-card'),title=document.createElement('h4'),content=document.createElement('p'),date=document.createElement('div');
+   title.textContent='📢 '+(x.title||'إعلان');content.textContent=x.content||'';date.className='category';
+   date.textContent=x.created_at?new Date(x.created_at).toLocaleDateString('ar'):'';
+   card.append(title,content,date);box.appendChild(card);
+  });
+ }catch(e){console.error(e);box.textContent='تعذر تحميل الأخبار حالياً.';}
+}
+async function loadPosts(){
+ const box=el('postsList');
+ try{
+  const {data,error}=await db.from('site_posts').select('id,title,content,image_url,created_at').eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;box.replaceChildren();
+  if(!data?.length){box.textContent='لا توجد منشورات حالياً.';return;}
+  data.forEach(x=>{
+   const card=makeCard('post-card'),imageUrl=safeHttpUrl(x.image_url);
+   if(imageUrl){const wrap=document.createElement('div'),img=document.createElement('img');wrap.className='post-image-wrap';img.className='post-image';img.src=imageUrl;img.alt=x.title||'صورة المنشور';img.loading='lazy';img.onerror=()=>wrap.remove();wrap.appendChild(img);card.appendChild(wrap);}
+   const title=document.createElement('h4'),content=document.createElement('div'),date=document.createElement('div'),share=document.createElement('a');
+   title.className='post-title';title.textContent=x.title||'منشور جديد';content.className='post-content';content.textContent=x.content||'';
+   date.className='post-date';date.textContent=x.created_at?'📅 '+new Date(x.created_at).toLocaleDateString('ar'):'';
+   share.className='post-share';share.textContent='💬 مشاركة المنشور';share.target='_blank';share.rel='noopener noreferrer';
+   share.href='https://wa.me/?text='+encodeURIComponent((x.title||'منشور جديد')+'\n\n'+(x.content||'')+'\n\n'+location.origin+location.pathname+'#posts');
+   card.append(title,content,date,share);box.appendChild(card);
+  });
+ }catch(e){console.error(e);box.textContent='تعذر تحميل المنشورات حالياً.';}
+}
+async function loadGallery(){
+ const box=el('galleryList');
+ try{
+  const {data,error}=await db.from('site_gallery').select('id,title,image_url,created_at').eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;box.replaceChildren();
+  if(!data?.length){box.textContent='لا توجد صور منشورة حالياً.';return;}
+  data.forEach(x=>{
+   const imageUrl=safeHttpUrl(x.image_url);if(!imageUrl)return;
+   const card=makeCard('post-card'),wrap=document.createElement('div'),img=document.createElement('img');
+   wrap.className='post-image-wrap';img.className='post-image';img.src=imageUrl;img.alt=x.title||'صورة من المعرض';img.loading='lazy';img.onerror=()=>card.remove();
+   wrap.appendChild(img);card.appendChild(wrap);
+   if(x.title){const title=document.createElement('h4');title.className='post-title';title.textContent=x.title;card.appendChild(title);}
+   box.appendChild(card);
+  });
+  if(!box.children.length)box.textContent='لا توجد صور منشورة حالياً.';
+ }catch(e){console.error(e);box.textContent='تعذر تحميل الصور حالياً.';}
+}
+async function startPage(){await Promise.all([loadLinks(),loadNews(),loadPosts(),loadGallery()]);}
+startPage();
+</script>
+</body>
+</html>
