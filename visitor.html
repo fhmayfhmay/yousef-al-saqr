@@ -12,17 +12,17 @@
 :root{--ink:#20251f;--muted:#687168;--green:#245b43;--green2:#347454;--gold:#b68a35;--paper:#f7f5ef;--card:#fff;--line:#e5e1d6;--soft:#edf3ed}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:12px}
-body{margin:0;padding:12px;background:var(--paper);color:var(--ink);font-family:Arial,Tahoma,sans-serif;text-align:center}
+body{margin:0;padding:7px;background:var(--paper);color:var(--ink);font-family:Arial,Tahoma,sans-serif;text-align:center}
 .main{width:100%;max-width:760px;margin:auto}
-header{background:linear-gradient(135deg,#183d2e,#286044);color:#fff;border-radius:20px;padding:22px 15px;margin-bottom:12px;box-shadow:0 10px 25px #183d2e20}
-.logo{width:54px;height:54px;margin:0 auto 8px;display:grid;place-items:center;background:#f2dfaa;color:#203d2c;border-radius:17px;font-size:29px}
-.brand{font-size:25px;font-weight:800}.brand-sub{font-size:16px;margin-top:5px;font-weight:bold;color:#f4e4b9}
-.subtitle{font-size:12px;color:#e1ebe3;margin-top:7px;line-height:1.7}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 14px;margin:12px 0;box-shadow:0 4px 16px #26352608;scroll-margin-top:12px}
-h2,h3{color:var(--green);margin:2px 0 12px}h2{font-size:21px}h3{font-size:18px}
-.section-intro{color:var(--muted);font-size:12px;line-height:1.7;margin:-4px 0 12px}
-#search{border:2px solid #c8d9ca;background:#fff}
-.search-box{background:#f7faf7;border:1px solid #dce8dd;border-radius:13px;padding:13px}
+header{background:linear-gradient(135deg,#183d2e,#286044);color:#fff;border-radius:16px;padding:11px 12px;margin-bottom:7px;box-shadow:0 6px 16px #183d2e18}
+.logo{width:38px;height:38px;margin:0 auto 5px;display:grid;place-items:center;background:#f2dfaa;color:#203d2c;border-radius:12px;font-size:21px}
+.brand{font-size:20px;font-weight:800}.brand-sub{font-size:13px;margin-top:2px;font-weight:bold;color:#f4e4b9}
+.subtitle{font-size:10px;color:#e1ebe3;margin-top:3px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 11px;margin:8px 0;box-shadow:0 3px 12px #26352608;scroll-margin-top:8px}
+h2,h3{color:var(--green);margin:1px 0 8px}h2{font-size:18px}h3{font-size:16px}
+.section-intro{color:var(--muted);font-size:11px;line-height:1.5;margin:-3px 0 8px}
+#search{border:2px solid #c8d9ca;background:#fff;padding:10px;margin-top:6px}
+.search-box{background:#f7faf7;border:1px solid #dce8dd;border-radius:11px;padding:9px}
 input,textarea{width:100%;padding:13px;border:1px solid #b8cbbb;border-radius:10px;background:#fff;color:#20251f;font-size:16px;text-align:center;outline:none}
 input:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #34745418}
 .btn-search,.request-submit{width:100%;margin-top:9px;padding:13px;background:var(--green);border:0;border-radius:10px;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
@@ -34,7 +34,7 @@ button:disabled{opacity:.6;cursor:wait}
 .request-box input,.request-box textarea{margin:5px 0 8px;padding:11px;font-size:14px;text-align:right;letter-spacing:normal}
 .request-box textarea{min-height:65px;resize:vertical}.request-submit{background:#80601d;font-size:14px}
 .request-message{display:none;margin-top:8px;padding:9px;border-radius:8px;font-size:13px;line-height:1.7}.request-message.ok{display:block;background:#edf7ef;color:#1c5931}.request-message.bad{display:block;background:#fff0ef;color:#8c2923}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:7px 0}
 nav a{color:var(--green);background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 11px;text-decoration:none;font-size:12px;font-weight:bold}
 .list-card,.post-card{background:#fbfcfa;border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0;text-align:right;overflow:hidden}
 .list-card h4,.post-title{color:var(--green);font-size:16px;margin:0 0 7px}.list-card p{color:#414941;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 10px}
@@ -49,7 +49,7 @@ nav a{color:var(--green);background:#fff;border:1px solid var(--line);border-rad
 .footer{border-top:1px solid var(--line);margin-top:15px;padding:15px 5px;color:#70786f;font-size:11px;line-height:2}
 .footer a{color:var(--green);text-decoration:none}
 .floating-wa{position:fixed;bottom:14px;left:12px;background:#168b4b;color:white;padding:11px 15px;border-radius:28px;text-decoration:none;font-size:12px;font-weight:bold;box-shadow:0 3px 15px #0002;z-index:10}
-@media(max-width:420px){body{padding:8px}.brand{font-size:22px}section{padding:15px 10px}nav a{font-size:11px;padding:7px 9px}}
+@media(max-width:420px){body{padding:5px}.brand{font-size:19px}section{padding:11px 9px;margin:7px 0}nav a{font-size:10px;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -74,7 +74,7 @@ nav a{color:var(--green);background:#fff;border:1px solid var(--line);border-rad
    <h4>➕ طلب إضافة مؤسسة</h4>
    <p>اكتب اسم المؤسسة غير الموجودة في النتيجة لإرسالها إلى الإدارة للمراجعة.</p>
    <input id="requestInstitutionName" type="text" maxlength="180" placeholder="اسم الجمعية أو المؤسسة">
-   <textarea id="requestInstitutionNote" maxlength="1000" placeholder="ملاحظة (اختياري)"></textarea>
+   <textarea id="requestInstitutionNote" maxlength="1000" placeholder="(اختياري)"></textarea>
    <button id="requestInstitutionBtn" class="request-submit" type="button" onclick="submitInstitutionRequest()">إرسال الطلب</button>
    <div id="requestInstitutionMessage" class="request-message" aria-live="polite"></div>
   </div>
