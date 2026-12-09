@@ -1122,3 +1122,260 @@ else showLogin();
 </script>  </body>
 
  </html>
+
+/* ==========================================
+   إدارة طلبات إضافة المؤسسات
+   إضافة مستقلة تحافظ على وظائف لوحة الإدارة
+========================================== */
+
+(function () {
+  const originalShowPanel = window.showPanel;
+
+  // إنشاء قسم إدارة المؤسسات تلقائياً
+  function createInstitutionRequestsPanel() {
+    const panel = document.getElementById("panel-subscriptions");
+    if (!panel || document.getElementById("institutionRequestsAdmin")) return;
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = "institutionRequestsAdmin";
+
+    card.innerHTML = `
+      <hr>
+      <h3>🏢 إدارة طلبات إضافة المؤسسات</h3>
+      <p class="small">
+        راجع طلبات الزوار ووافق على المؤسسة لإضافتها للقائمة
+        وربطها بسجل المستفيد، أو ارفض الطلب.
+      </p>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          جميع الطلبات
+          <strong id="instReqTotal">0</strong>
+        </div>
+        <div class="stat-box">
+          قيد المراجعة
+          <strong id="instReqPending">0</strong>
+        </div>
+        <div class="stat-box">
+          تمت الموافقة
+          <strong id="instReqApproved">0</strong>
+        </div>
+      </div>
+
+      <button type="button" id="refreshInstReq">
+        تحديث الطلبات
+      </button>
+
+      <div id="institutionRequestsList"></div>
+    `;
+
+    panel.appendChild(card);
+
+    document.getElementById("refreshInstReq")
+      .addEventListener("click", loadInstitutionRequests);
+  }
+
+  // تحميل الطلبات
+  async function loadInstitutionRequests() {
+    const box = document.getElementById("institutionRequestsList");
+    if (!box) return;
+
+    box.textContent = "جارٍ تحميل الطلبات...";
+
+    const { data, error } = await db
+      .from("beneficiary_institution_requests")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      box.textContent = "تعذر تحميل الطلبات: " + error.message;
+      return;
+    }
+
+    const requests = data || [];
+
+    document.getElementById("instReqTotal").textContent =
+      requests.length;
+
+    document.getElementById("instReqPending").textContent =
+      requests.filter(x => x.status === "pending").length;
+
+    document.getElementById("instReqApproved").textContent =
+      requests.filter(x => x.status === "approved").length;
+
+    box.innerHTML = "";
+
+    if (!requests.length) {
+      box.textContent = "لا توجد طلبات مؤسسات حالياً.";
+      return;
+    }
+
+    requests.forEach(request => {
+      const item = makeItem(
+        request.institution_name || "مؤسسة بدون اسم",
+        ""
+      );
+
+      function addInfo(label, value) {
+        const p = document.createElement("p");
+        p.textContent = label + ": " + (value || "غير متوفر");
+        item.appendChild(p);
+      }
+
+      addInfo("اسم المستفيد", request.beneficiary_name);
+      addInfo("رقم البحث", request.search_code);
+      addInfo("ملاحظة", request.note);
+
+      if (request.created_at) {
+        addInfo(
+          "تاريخ الطلب",
+          new Date(request.created_at).toLocaleString("ar")
+        );
+      }
+
+      const status = document.createElement("p");
+
+      status.className =
+        request.status === "approved"
+          ? "request-approved"
+          : request.status === "rejected"
+          ? "request-rejected"
+          : "request-pending";
+
+      status.textContent =
+        request.status === "approved"
+          ? "تمت الموافقة والربط ✅"
+          : request.status === "rejected"
+          ? "تم رفض الطلب ❌"
+          : "بانتظار المراجعة ⏳";
+
+      item.appendChild(status);
+
+      if (request.status === "pending") {
+        addAction(
+          item,
+          "موافقة وإضافة وربط بالمستفيد",
+          "gold",
+          () => approveInstitutionRequest(request)
+        );
+
+        addAction(
+          item,
+          "رفض الطلب",
+          "red",
+          () => rejectInstitutionRequest(request)
+        );
+      }
+
+      box.appendChild(item);
+    });
+  }
+
+  // اعتماد المؤسسة وربطها بالمستفيد
+  async function approveInstitutionRequest(request) {
+    if (!currentUser) {
+      return msg("يجب تسجيل الدخول بحساب الإدارة", "error");
+    }
+
+    if (request.status !== "pending") {
+      return msg("تمت معالجة هذا الطلب مسبقاً", "error");
+    }
+
+    if (!confirm(
+      "هل توافق على إضافة المؤسسة:\n" +
+      request.institution_name +
+      "\nوربطها بسجل المستفيد؟"
+    )) return;
+
+    try {
+      const { data, error } = await db.rpc(
+        "approve_beneficiary_institution_request",
+        {
+          p_request_id: request.id
+        }
+      );
+
+      if (error) throw error;
+
+      msg(
+        data?.message ||
+        "تم اعتماد المؤسسة وربطها بالمستفيد بنجاح"
+      );
+
+      await loadInstitutionRequests();
+      await loadInstitutions();
+      await loadRegisteredCount();
+
+    } catch (error) {
+      msg(
+        "تعذر اعتماد الطلب: " + error.message,
+        "error"
+      );
+    }
+  }
+
+  // رفض الطلب
+  async function rejectInstitutionRequest(request) {
+    if (!currentUser) {
+      return msg("يجب تسجيل الدخول بحساب الإدارة", "error");
+    }
+
+    if (request.status !== "pending") {
+      return msg("تمت معالجة هذا الطلب مسبقاً", "error");
+    }
+
+    if (!confirm("هل تريد رفض طلب هذه المؤسسة؟")) return;
+
+    const { error } = await db
+      .from("beneficiary_institution_requests")
+      .update({ status: "rejected" })
+      .eq("id", request.id)
+      .eq("status", "pending");
+
+    if (error) {
+      return msg("تعذر رفض الطلب: " + error.message, "error");
+    }
+
+    msg("تم رفض طلب المؤسسة");
+    await loadInstitutionRequests();
+  }
+
+  // ترتيب المؤسسات أبجدياً في لوحة الإدارة
+  const originalLoadInstitutions = window.loadInstitutions;
+
+  window.loadInstitutions = async function () {
+    await originalLoadInstitutions();
+
+    if (Array.isArray(availableInstitutions)) {
+      availableInstitutions.sort((a, b) =>
+        String(a.name || "").localeCompare(
+          String(b.name || ""),
+          "ar"
+        )
+      );
+
+      document.querySelectorAll(".institution-choice")
+        .forEach(select => {
+          const selected = select.value;
+          fillSelect(select, selected);
+        });
+    }
+  };
+
+  // الإبقاء على التنقل الأصلي وإضافة تحميل الطلبات
+  window.showPanel = function (name, button) {
+    originalShowPanel(name, button);
+
+    if (name === "subscriptions") {
+      createInstitutionRequestsPanel();
+      loadInstitutionRequests();
+    }
+  };
+
+  // إتاحة الدوال للاستخدام من أزرار القسم
+  window.loadInstitutionRequests = loadInstitutionRequests;
+  window.approveInstitutionRequest = approveInstitutionRequest;
+  window.rejectInstitutionRequest = rejectInstitutionRequest;
+
+})();
