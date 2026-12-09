@@ -22,15 +22,12 @@
 html{scroll-behavior:smooth;scroll-padding-top:14px}
 body{margin:0;padding:14px;background:var(--paper);color:var(--ink);font-family:Arial,Tahoma,sans-serif;text-align:center}
 .main{width:100%;max-width:760px;margin:auto}
-header{background:linear-gradient(135deg,#183d2e,#286044);color:#fff;border-radius:22px;padding:17px 15px;margin-bottom:14px;box-shadow:0 12px 30px #183d2e20}
-.top-label{font-size:12px;color:#e7eddf;margin-bottom:8px;font-weight:bold}
-.hero-news{background:#fff;color:var(--ink);border:1px solid #d7d7d7;border-right:5px solid var(--gold);border-radius:13px;padding:14px;text-align:right}
-.hero-kicker{color:#171717;font-size:12px;font-weight:bold;margin-bottom:7px}
-.hero-title{color:var(--green);font-size:19px;font-weight:bold;line-height:1.6;margin:0 0 7px}
-.hero-ad-image{display:block;width:auto;max-width:100%;max-height:125px;object-fit:contain;margin:8px auto 4px;border-radius:9px;cursor:pointer}\n.hero-content{font-size:13px;line-height:1.9;color:#465047;white-space:pre-wrap;overflow-wrap:anywhere}
-.hero-date{font-size:11px;color:#81877f;margin-top:8px}
-.hero-empty{color:#e9eee9;font-size:13px;line-height:1.8}
-.hero-read{display:inline-block;margin-top:10px;background:var(--green);color:#fff;border:0;border-radius:8px;padding:9px 15px;font-size:13px;font-weight:bold;cursor:pointer}
+
+/* إعلان علوي: صورة صغيرة فقط بدون عنوان أو نص */
+header#adHeader{background:transparent;color:inherit;border:0;border-radius:0;padding:0;margin:0 auto 12px;box-shadow:none;min-height:0}
+#topNews{display:flex;justify-content:center;align-items:center;min-height:0}
+.hero-ad-image{display:block;width:170px;height:85px;max-width:75%;max-height:85px;object-fit:contain;margin:0 auto;border-radius:8px;cursor:zoom-in;background:transparent}
+
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
 nav a{color:var(--green);background:#fff;border:1px solid var(--line);border-radius:22px;padding:9px 13px;text-decoration:none;font-size:13px;font-weight:bold}
 nav a:hover{background:var(--soft);border-color:#b7cbbb}
@@ -52,7 +49,7 @@ button:disabled{opacity:.6;cursor:wait}
 .request-box p{font-size:12px;color:#6f6858;line-height:1.8;margin:0 0 10px}
 .request-box input,.request-box textarea{margin:6px 0 9px;padding:12px;font-size:14px}
 .request-box textarea{min-height:75px;resize:vertical}
-.request-submit{width:100%;padding:12px;border:0;border-radius:9px;background:#80601d;color:#fff;font-weight:bold;font-size:14px;cursor:pointer}
+.request-submit{width:100%;padding:12px;border:0;border-radius:9px;background:#171717;color:#fff;font-weight:bold;font-size:14px;cursor:pointer}
 .request-message{display:none;margin-top:9px;padding:9px;border-radius:8px;font-size:13px;line-height:1.8}
 .request-message.ok{display:block;background:#edf7ef;color:#1c5931}
 .request-message.bad{display:block;background:#fff0ef;color:#8c2923}
@@ -80,26 +77,32 @@ button:disabled{opacity:.6;cursor:wait}
 .contact-btn{display:block;width:100%;padding:13px;margin-top:10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:15px}
 .whatsapp{background:#168b4b;color:white}.phone{background:#f1e5c6;color:#5b4517}.instagram{background:#a83270;color:white}
 .small-text{font-size:13px;color:#566056;line-height:2;text-align:right}
-.policy-section{text-align:right}
-.policy-section h3{text-align:center}
-.policy-section p,.policy-section li{font-size:13px;line-height:2;color:#4e584f}
-.policy-section ul{padding-right:22px}
-.footer{border-top:1px solid var(--line);margin-top:17px;padding:18px 5px;color:#70786f;font-size:12px;line-height:2.2}
-.footer a{color:var(--green);text-decoration:none}
+
+/* السياسات مطوية افتراضياً وتفتح عند الضغط */
+.policy-details{background:#fff;border:1px solid #deded8;border-radius:12px;margin:10px 0;padding:13px;text-align:right;scroll-margin-top:12px}
+.policy-details summary{color:#171717;font-weight:bold;font-size:15px;cursor:pointer;padding:5px;list-style-position:inside}
+.policy-details[open] summary{border-bottom:1px solid #ddd;padding-bottom:12px;margin-bottom:10px}
+.policy-details p,.policy-details li{font-size:13px;line-height:2;color:#4e584f}
+.policy-details ul{padding-right:22px}
+.policy-details a{color:var(--green);font-weight:bold}
+.footer{border-top:1px solid var(--line);margin-top:17px;padding:18px 5px;color:#70786f;font-size:12px;line-height:2.2;background:#fff;border-radius:14px}
+.footer-title{font-size:14px;color:#171717;font-weight:bold;margin-bottom:8px}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.footer a{display:inline-block;color:#171717;text-decoration:none;background:#f3f3f3;border:1px solid #ddd;border-radius:9px;padding:7px 11px}
+.footer-copy{margin-top:12px}
 .floating-wa{position:fixed;bottom:16px;left:14px;background:#168b4b;color:white;padding:12px 16px;border-radius:30px;text-decoration:none;font-size:13px;font-weight:bold;box-shadow:0 3px 15px #0002;z-index:10}
 .lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:1000;align-items:center;justify-content:center;padding:18px}
 .lightbox.open{display:flex}
 .lightbox img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px}
 .lightbox-close{position:absolute;top:12px;left:14px;background:#fff;color:#222;border:0;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer}
-@media(max-width:420px){body{padding:9px}nav a{font-size:12px;padding:8px 10px}section{padding:17px 11px}.hero-title{font-size:17px}}
+@media(max-width:420px){body{padding:9px}nav a{font-size:12px;padding:8px 10px}section{padding:17px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="main">
-<header>
- <div class="top-label">📢 آخر إعلان أو خبر</div>
- <div id="topNews" class="hero-empty">جاري تحميل آخر الأخبار...</div>
+<header id="adHeader" aria-label="الإعلان">
+ <div id="topNews"></div>
 </header>
 
 <nav aria-label="القائمة الرئيسية">
@@ -198,53 +201,64 @@ button:disabled{opacity:.6;cursor:wait}
  <a class="contact-btn instagram" href="https://instagram.com/yousef.al.saqr" target="_blank" rel="noopener noreferrer">📸 إنستجرام</a>
 </section>
 
-<section id="about" class="policy-section">
- <h3>من نحن</h3>
- <p>مستقر اليتيم مع يوسف الصقر منصة معلوماتية مستقلة تهدف إلى مساعدة الزوار في الوصول إلى الروابط المعلنة ومتابعة الأخبار والمنشورات، وإجراء فحص لبيانات التسجيل المتاحة من خلال خدمة البحث.</p>
- <p>الموقع ليس جمعية خيرية ولا مؤسسة حكومية ولا يمثل أي جهة مانحة أو منظمة إنسانية. لا نتخذ قرارات القبول أو الصرف نيابة عن المؤسسات، ولا نملك صلاحية اعتماد المستفيدين أو ضمان حصولهم على المساعدات.</p>
- <p>يتم نشر الروابط والمعلومات بغرض الإرشاد، وعلى الزائر التأكد من الجهة صاحبة الرابط وشروطها قبل تقديم أي معلومات أو مستندات.</p>
-</section>
+<!-- السياسات مطوية افتراضياً؛ اضغط على العنوان لقراءة التفاصيل -->
+<details id="about" class="policy-details">
+ <summary>من نحن</summary>
+ <div>
+  <p>مستقر اليتيم مع يوسف الصقر منصة معلوماتية مستقلة تهدف إلى مساعدة الزوار في الوصول إلى الروابط المعلنة ومتابعة الأخبار والمنشورات، وإجراء فحص لبيانات التسجيل المتاحة من خلال خدمة البحث.</p>
+  <p>الموقع ليس جمعية خيرية ولا مؤسسة حكومية ولا يمثل أي جهة مانحة أو منظمة إنسانية. لا نتخذ قرارات القبول أو الصرف نيابة عن المؤسسات، ولا نملك صلاحية اعتماد المستفيدين أو ضمان حصولهم على المساعدات.</p>
+  <p>يتم نشر الروابط والمعلومات بغرض الإرشاد، وعلى الزائر التأكد من الجهة صاحبة الرابط وشروطها قبل تقديم أي معلومات أو مستندات.</p>
+ </div>
+</details>
 
-<section id="privacy" class="policy-section">
- <h3>سياسة الخصوصية</h3>
- <p><strong>آخر تحديث: 9 ديسمبر 2026</strong></p>
- <p>نحترم خصوصية زوار الموقع ونسعى إلى التعامل مع المعلومات بأقل قدر لازم لتشغيل الخدمات وتحسينها.</p>
- <p><strong>المعلومات التي تتم معالجتها:</strong> عند استخدام خدمة البحث، يُرسل رقم البحث الذي تدخله إلى قاعدة البيانات للتحقق من النتائج المرتبطة به. عند إرسال طلب إضافة جمعية، تتم معالجة الاسم ورقم البحث واسم الجمعية والملاحظة التي تكتبها. وعند استخدام نموذج المؤسسات، تتم معالجة بيانات التواصل والطلب التي تقدمها طوعاً. لا تطلب صفحة الزوار كلمات المرور أو بيانات البطاقات البنكية.</p>
- <p><strong>استخدام المعلومات:</strong> تُستخدم بيانات البحث لعرض نتيجة الفحص المطلوبة، وتُستخدم الطلبات الواردة لمراجعتها والتواصل بشأنها. لا ينبغي إرسال وثائق أو معلومات شخصية غير مطلوبة.</p>
- <p><strong>ملفات تعريف الارتباط والإعلانات:</strong> قد تستخدم Google وشركات إعلانية أخرى ملفات تعريف الارتباط أو تقنيات مشابهة لعرض الإعلانات وقياس أدائها وتخصيصها وفق إعداداتك والقوانين المعمول بها. قد تستخدم Google ملف تعريف الارتباط للإعلانات لعرض إعلانات بناءً على زياراتك لهذا الموقع أو مواقع أخرى. يمكنك إدارة تخصيص الإعلانات من إعدادات إعلانات Google، كما يمكنك إدارة ملفات تعريف الارتباط من إعدادات متصفحك. تعطيل بعض الملفات قد يؤثر في بعض الوظائف.</p>
- <p><strong>Google AdSense:</strong> قد يعرض الموقع إعلانات من جهات خارجية، ومنها Google، بعد تفعيل الخدمة وقبول الموقع. لمزيد من المعلومات حول كيفية استخدام Google للبيانات عند استخدام مواقع أو تطبيقات شركائها، راجع <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">سياسات Google وشركائها</a>.</p>
- <p><strong>مشاركة البيانات:</strong> لا نبيع البيانات الشخصية. قد تتم معالجة البيانات بواسطة مزودي الخدمات التقنية اللازمة لتشغيل الموقع وقاعدة البيانات، أو الإفصاح عنها إذا تطلب القانون ذلك. الروابط الخارجية تخضع لسياسات الجهات التي تديرها ولسنا مسؤولين عن ممارسات الخصوصية لديها.</p>
- <p><strong>الأمان والاحتفاظ:</strong> نتخذ تدابير تقنية معقولة لحماية البيانات، لكن لا يمكن ضمان أمان أي نقل أو تخزين إلكتروني بصورة مطلقة. نحتفظ بالمعلومات للمدة اللازمة لتشغيل الخدمة أو الوفاء بالالتزامات القانونية والتشغيلية.</p>
- <p><strong>حقوقك والتواصل:</strong> للاستفسار عن معلومات أرسلتها أو طلب تصحيحها، تواصل معنا عبر <a href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">واتساب</a>. قد نحتاج إلى التحقق من هويتك قبل التعامل مع الطلب، وقد لا يمكن حذف معلومات يلزم الاحتفاظ بها لأسباب تشغيلية أو قانونية.</p>
-</section>
+<details id="privacy" class="policy-details">
+ <summary>سياسة الخصوصية</summary>
+ <div>
+  <p><strong>آخر تحديث: 9 ديسمبر 2026</strong></p>
+  <p>نحترم خصوصية زوار الموقع ونسعى إلى التعامل مع المعلومات بأقل قدر لازم لتشغيل الخدمات وتحسينها.</p>
+  <p><strong>المعلومات التي تتم معالجتها:</strong> عند استخدام خدمة البحث، يُرسل رقم البحث الذي تدخله إلى قاعدة البيانات للتحقق من النتائج المرتبطة به. عند إرسال طلب إضافة جمعية، تتم معالجة الاسم ورقم البحث واسم الجمعية والملاحظة التي تكتبها. وعند استخدام نموذج المؤسسات، تتم معالجة بيانات التواصل والطلب التي تقدمها طوعاً. لا تطلب صفحة الزوار كلمات المرور أو بيانات البطاقات البنكية.</p>
+  <p><strong>استخدام المعلومات:</strong> تُستخدم بيانات البحث لعرض نتيجة الفحص المطلوبة، وتُستخدم الطلبات الواردة لمراجعتها والتواصل بشأنها. لا ينبغي إرسال وثائق أو معلومات شخصية غير مطلوبة.</p>
+  <p><strong>ملفات تعريف الارتباط والإعلانات:</strong> قد تستخدم Google وشركات إعلانية أخرى ملفات تعريف الارتباط أو تقنيات مشابهة لعرض الإعلانات وقياس أدائها وتخصيصها وفق إعداداتك والقوانين المعمول بها. قد تستخدم Google ملف تعريف الارتباط للإعلانات لعرض إعلانات بناءً على زياراتك لهذا الموقع أو مواقع أخرى. يمكنك إدارة تخصيص الإعلانات من إعدادات إعلانات Google، كما يمكنك إدارة ملفات تعريف الارتباط من إعدادات متصفحك. تعطيل بعض الملفات قد يؤثر في بعض الوظائف.</p>
+  <p><strong>Google AdSense:</strong> قد يعرض الموقع إعلانات من جهات خارجية، ومنها Google، بعد تفعيل الخدمة وقبول الموقع. لمزيد من المعلومات حول كيفية استخدام Google للبيانات عند استخدام مواقع أو تطبيقات شركائها، راجع <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">سياسات Google وشركائها</a>.</p>
+  <p><strong>مشاركة البيانات:</strong> لا نبيع البيانات الشخصية. قد تتم معالجة البيانات بواسطة مزودي الخدمات التقنية اللازمة لتشغيل الموقع وقاعدة البيانات، أو الإفصاح عنها إذا تطلب القانون ذلك. الروابط الخارجية تخضع لسياسات الجهات التي تديرها ولسنا مسؤولين عن ممارسات الخصوصية لديها.</p>
+  <p><strong>الأمان والاحتفاظ:</strong> نتخذ تدابير تقنية معقولة لحماية البيانات، لكن لا يمكن ضمان أمان أي نقل أو تخزين إلكتروني بصورة مطلقة. نحتفظ بالمعلومات للمدة اللازمة لتشغيل الخدمة أو الوفاء بالالتزامات القانونية والتشغيلية.</p>
+  <p><strong>حقوقك والتواصل:</strong> للاستفسار عن معلومات أرسلتها أو طلب تصحيحها، تواصل معنا عبر <a href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">واتساب</a>. قد نحتاج إلى التحقق من هويتك قبل التعامل مع الطلب، وقد لا يمكن حذف معلومات يلزم الاحتفاظ بها لأسباب تشغيلية أو قانونية.</p>
+ </div>
+</details>
 
-<section id="cookies" class="policy-section">
- <h3>سياسة ملفات تعريف الارتباط والإعلانات</h3>
- <p>قد يستخدم الموقع ملفات تعريف الارتباط أو تقنيات مشابهة اللازمة لتشغيل الموقع وتحسين تجربة التصفح وقياس الأداء.</p>
- <p>قد تُعرض إعلانات من جهات خارجية، مثل Google، وقد تستخدم هذه الجهات ملفات تعريف ارتباط أو معرّفات مماثلة وفق سياساتها الخاصة لتقديم الإعلانات وقياسها وتحديد مدى ملاءمتها.</p>
- <p>يمكنك التحكم في ملفات تعريف الارتباط من إعدادات المتصفح، وقد يؤدي تعطيل بعضها إلى التأثير في عمل بعض خصائص الموقع. عند تفعيل أدوات موافقة على ملفات تعريف الارتباط أو الإعلانات، ستُعرض خيارات الموافقة والرفض وإدارة التفضيلات بوضوح وفق المتطلبات المطبقة.</p>
- <p>لا يبيع الموقع بيانات الزوار الشخصية. ولمعرفة كيفية التعامل مع البيانات وطلبات الاستفسار، راجع <a href="#privacy">سياسة الخصوصية</a>.</p>
-</section>
+<details id="cookies" class="policy-details">
+ <summary>سياسة ملفات تعريف الارتباط والإعلانات</summary>
+ <div>
+  <p>قد يستخدم الموقع ملفات تعريف الارتباط أو تقنيات مشابهة اللازمة لتشغيل الموقع وتحسين تجربة التصفح وقياس الأداء.</p>
+  <p>قد تُعرض إعلانات من جهات خارجية، مثل Google، وقد تستخدم هذه الجهات ملفات تعريف ارتباط أو معرّفات مماثلة وفق سياساتها الخاصة لتقديم الإعلانات وقياسها وتحديد مدى ملاءمتها.</p>
+  <p>يمكنك التحكم في ملفات تعريف الارتباط من إعدادات المتصفح، وقد يؤدي تعطيل بعضها إلى التأثير في عمل بعض خصائص الموقع. عند تفعيل أدوات موافقة على ملفات تعريف الارتباط أو الإعلانات، ستُعرض خيارات الموافقة والرفض وإدارة التفضيلات بوضوح وفق المتطلبات المطبقة.</p>
+  <p>لا يبيع الموقع بيانات الزوار الشخصية. ولمعرفة كيفية التعامل مع البيانات وطلبات الاستفسار، راجع <a href="#privacy">سياسة الخصوصية</a>.</p>
+ </div>
+</details>
 
-<section id="terms" class="policy-section">
- <h3>شروط الاستخدام</h3>
- <ul>
-  <li>استخدم الموقع لأغراض مشروعة وللاستعلام عن بياناتك أو بيانات من تملك الإذن القانوني بالاستعلام عنها.</li>
-  <li>أدخل رقم البحث الصحيح الذي تم تزويدك به، ولا تحاول الوصول إلى بيانات أشخاص آخرين أو إساءة استخدام الخدمة.</li>
-  <li>نتائج البحث معلومات للفحص والمتابعة فقط، وقد تتأثر بمدى توفر البيانات وتحديثها، ولا تمثل قرار قبول أو اعتماد من أي مؤسسة.</li>
-  <li>لا يضمن الموقع التسجيل لدى أي مؤسسة أو الحصول على مساعدة مالية أو عينية؛ قرارات التسجيل والاستحقاق والصرف تعود إلى المؤسسة المعنية وحدها.</li>
-  <li>قد تتغير الروابط أو تتوقف الخدمات الخارجية، ويجب مراجعة الجهة صاحبة الرابط قبل إرسال المعلومات إليها.</li>
-  <li>يحق لإدارة الموقع تحديث المحتوى أو إيقاف أي جزء من الخدمات عند الحاجة، مع السعي إلى إبقاء المعلومات المنشورة دقيقة قدر الإمكان.</li>
- </ul>
-</section>
+<details id="terms" class="policy-details">
+ <summary>شروط الاستخدام</summary>
+ <div>
+  <ul>
+   <li>استخدم الموقع لأغراض مشروعة وللاستعلام عن بياناتك أو بيانات من تملك الإذن القانوني بالاستعلام عنها.</li>
+   <li>أدخل رقم البحث الصحيح الذي تم تزويدك به، ولا تحاول الوصول إلى بيانات أشخاص آخرين أو إساءة استخدام الخدمة.</li>
+   <li>نتائج البحث معلومات للفحص والمتابعة فقط، وقد تتأثر بمدى توفر البيانات وتحديثها، ولا تمثل قرار قبول أو اعتماد من أي مؤسسة.</li>
+   <li>لا يضمن الموقع التسجيل لدى أي مؤسسة أو الحصول على مساعدة مالية أو عينية؛ قرارات التسجيل والاستحقاق والصرف تعود إلى المؤسسة المعنية وحدها.</li>
+   <li>قد تتغير الروابط أو تتوقف الخدمات الخارجية، ويجب مراجعة الجهة صاحبة الرابط قبل إرسال المعلومات إليها.</li>
+   <li>يحق لإدارة الموقع تحديث المحتوى أو إيقاف أي جزء من الخدمات عند الحاجة، مع السعي إلى إبقاء المعلومات المنشورة دقيقة قدر الإمكان.</li>
+  </ul>
+ </div>
+</details>
 
-<section id="disclaimer" class="policy-section">
- <h3>إخلاء المسؤولية</h3>
- <p>هذا الموقع خدمة مستقلة للمعلومات والفحص والمتابعة، وليس موقعاً رسمياً لأي مؤسسة أو جمعية أو جهة حكومية أو مانحة. نشر رابط أو اسم جهة لا يعني وجود شراكة أو تفويض أو ضمان من تلك الجهة. يجب مراجعة المؤسسة مباشرة للتأكد من شروط التسجيل ومواعيد التقديم وقرارات الاستحقاق.</p>
-</section>
+<details id="disclaimer" class="policy-details">
+ <summary>إخلاء المسؤولية</summary>
+ <div>
+  <p>هذا الموقع خدمة مستقلة للمعلومات والفحص والمتابعة، وليس موقعاً رسمياً لأي مؤسسة أو جمعية أو جهة حكومية أو مانحة. نشر رابط أو اسم جهة لا يعني وجود شراكة أو تفويض أو ضمان من تلك الجهة. يجب مراجعة المؤسسة مباشرة للتأكد من شروط التسجيل ومواعيد التقديم وقرارات الاستحقاق.</p>
+ </div>
+</details>
 
 <div class="footer">
- <div class="footer-title">معلومات وسياسات الموقع</div>
+ <div class="footer-title">معلومات وسياسات الموقع — اضغط لقراءة التفاصيل</div>
  <div class="footer-links">
   <a href="#about">من نحن</a>
   <a href="#privacy">سياسة الخصوصية</a>
@@ -403,46 +417,46 @@ async function loadLinks(){
  }catch(e){console.error(e);box.textContent='تعذر تحميل الروابط حالياً.';}
 }
 
-function makeNewsCard(x,compact=false){
- const card=document.createElement('article');card.className='list-card';
+function makeNewsCard(x){
+ const card=document.createElement('div');card.className='list-card';
  const title=document.createElement('h4');title.textContent='📢 '+(x.title||'إعلان');
  const content=document.createElement('p');content.textContent=x.content||'';
  const date=document.createElement('div');date.className='category';date.textContent=x.created_at?new Date(x.created_at).toLocaleDateString('ar'):'';
  card.append(title,content,date);
  return card;
 }
+
 async function loadNews(){
- const box=el('newsList'),hero=el('topNews');
+ const box=el('newsList'),hero=el('topNews'),header=el('adHeader');
  try{
   const {data,error}=await db.from('site_news').select('id,title,content,created_at').eq('is_published',true).order('created_at',{ascending:false});
   if(error)throw error;
   box.replaceChildren();hero.replaceChildren();
-  if(!data?.length){
-   box.textContent='لا توجد أخبار حالياً.';
-   hero.className='hero-empty';hero.textContent='لا توجد أخبار أو إعلانات منشورة حالياً.';
-   return;
-  }
+  if(!data?.length){box.textContent='لا توجد أخبار حالياً.';header.style.display='none';return;}
   const latest=data[0];
-  // Optional announcement image; if unavailable, the text announcement still loads.
+  // نحاول جلب صورة الخبر فقط؛ لا نعرض عنواناً أو نصاً في مساحة الإعلان.
   try{
-   const {data:media}=await db.from('site_news').select('image_url').eq('id',latest.id).maybeSingle();
-   if(media?.image_url){
-    const adImg=document.createElement('img');adImg.className='hero-ad-image';adImg.src=media.image_url;
-    adImg.alt=latest.title||'صورة الإعلان';adImg.loading='lazy';
-    adImg.onclick=()=>openLightbox(media.image_url,latest.title||'صورة الإعلان');
+   const {data:media,error:mediaError}=await db.from('site_news').select('image_url').eq('id',latest.id).maybeSingle();
+   if(!mediaError&&media?.image_url){
+    const adImg=document.createElement('img');
+    adImg.className='hero-ad-image';
+    adImg.src=media.image_url;
+    adImg.alt='صورة الإعلان';
+    adImg.loading='lazy';
+    adImg.onclick=()=>openLightbox(media.image_url,'صورة الإعلان');
+    adImg.onerror=()=>{header.style.display='none';};
     hero.appendChild(adImg);
+    header.style.display='block';
+   }else{
+    header.style.display='none';
    }
-  }catch(imageError){console.info('صورة الإعلان غير متاحة أو لا يوجد حقل للصورة.');}
-  const heroTitle=document.createElement('div');heroTitle.className='hero-title';heroTitle.textContent=latest.title||'إعلان جديد';
-  const heroContent=document.createElement('div');heroContent.className='hero-content';heroContent.textContent=latest.content||'';
-  const heroDate=document.createElement('div');heroDate.className='hero-date';heroDate.textContent=latest.created_at?new Date(latest.created_at).toLocaleDateString('ar'):'';
-  hero.append(heroTitle,heroContent,heroDate);
-  const allNewsBtn=document.createElement('button');allNewsBtn.type='button';allNewsBtn.className='hero-read';allNewsBtn.textContent='عرض جميع الأخبار';allNewsBtn.onclick=()=>el('news').scrollIntoView({behavior:'smooth'});
-  hero.appendChild(allNewsBtn);
+  }catch(imageError){
+   console.info('لا توجد صورة إعلان متاحة في آخر خبر.');
+   header.style.display='none';
+  }
   data.forEach(x=>box.appendChild(makeNewsCard(x)));
  }catch(e){
-  console.error(e);box.textContent='تعذر تحميل الأخبار حالياً.';
-  hero.className='hero-empty';hero.textContent='تعذر تحميل آخر الأخبار حالياً.';
+  console.error(e);box.textContent='تعذر تحميل الأخبار حالياً.';header.style.display='none';
  }
 }
 
@@ -463,10 +477,7 @@ async function loadPosts(){
    const title=document.createElement('h4');title.className='post-title';title.textContent=x.title||'منشور جديد';
    const content=document.createElement('div');content.className='post-content collapsed';content.textContent=x.content||'';
    const read=document.createElement('button');read.type='button';read.className='read-more';read.textContent='اقرأ المزيد';
-   read.onclick=()=>{
-    const collapsed=content.classList.toggle('collapsed');
-    read.textContent=collapsed?'اقرأ المزيد':'إخفاء';
-   };
+   read.onclick=()=>{const collapsed=content.classList.toggle('collapsed');read.textContent=collapsed?'اقرأ المزيد':'إخفاء';};
    if((x.content||'').length<220){content.classList.remove('collapsed');read.style.display='none';}
    const date=document.createElement('div');date.className='post-date';date.textContent=x.created_at?'📅 '+new Date(x.created_at).toLocaleDateString('ar'):'';
    const share=document.createElement('a');share.className='post-share';share.textContent='💬 مشاركة المنشور';share.target='_blank';share.rel='noopener noreferrer';
