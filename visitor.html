@@ -1,310 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>مستقر اليتيم مع يوسف الصقر | التسجيلات والروابط الموثوقة</title>
-<meta name="description" content="مستقر اليتيم مع يوسف الصقر، منصة لمتابعة التسجيلات والروابط الموثوقة والأخبار والمنشورات والخدمات المفيدة.">
+<title>مستقر اليتيم مع يوسف الصقر | البحث والروابط الموثوقة</title>
+<meta name="description" content="مستقر اليتيم مع يوسف الصقر: خدمة للبحث عن التسجيلات ومتابعة الروابط المعلنة والأخبار والمعلومات العامة.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#f7f5ef">
 <link rel="canonical" href="https://yousef-al-saqr.pages.dev/visitor">
-
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="مستقر اليتيم مع يوسف الصقر">
 <meta property="og:title" content="مستقر اليتيم مع يوسف الصقر">
-<meta property="og:description" content="تابع الروابط الموثوقة والأخبار والمنشورات وابحث عن التسجيلات.">
+<meta property="og:description" content="ابحث عن التسجيلات وتابع الروابط المعلنة والأخبار والمعلومات المفيدة.">
 <meta property="og:url" content="https://yousef-al-saqr.pages.dev/visitor">
-<meta name="twitter:card" content="summary_large_image">
-
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"WebSite",
- "name":"مستقر اليتيم مع يوسف الصقر",
- "url":"https://yousef-al-saqr.pages.dev/",
- "inLanguage":"ar",
- "description":"منصة للبحث عن التسجيلات ومتابعة الأخبار والمنشورات والروابط الموثوقة."
-}
-</script>
-
+<meta name="twitter:card" content="summary">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
+:root{--ink:#20251f;--muted:#687168;--green:#245b43;--green2:#347454;--gold:#b68a35;--paper:#f7f5ef;--card:#fff;--line:#e5e1d6;--soft:#edf3ed}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;padding:10px;background:#080808;color:#fff;
-font-family:Arial,sans-serif;text-align:center
-}
-.main{width:100%;max-width:650px;margin:auto}
-header{
-background:linear-gradient(145deg,#29210d,#111);
-border:1px solid #c9a53b;border-radius:18px;
-padding:22px 14px;margin-bottom:12px;
-box-shadow:0 5px 25px #c9a53b20
-}
-.logo{
-width:60px;height:60px;margin:auto auto 10px;
-display:grid;place-items:center;
-background:linear-gradient(135deg,#f3dc8c,#b88e28);
-color:#111;border-radius:50%;font-size:30px
-}
-.brand{font-size:23px;color:#f3d477;font-weight:bold}
-.brand-sub{color:#fff;font-size:16px;margin-top:7px;font-weight:bold}
-.subtitle{font-size:12px;color:#bbb;margin-top:9px}
-nav{
-display:flex;flex-wrap:wrap;justify-content:center;
-gap:7px;margin:13px 0
-}
-nav a{
-text-decoration:none;color:#f1d47b;
-border:1px solid #715d27;border-radius:20px;
-padding:8px 12px;font-size:12px
-}
-.notice{
-background:#211b0c;border:1px solid #705b24;
-color:#f3d477;padding:10px;border-radius:10px;
-font-size:12px;line-height:1.8;margin:12px 0
-}
-section{
-background:#141414;border:1px solid #51431e;
-border-radius:15px;padding:16px 12px;
-margin:13px 0;scroll-margin-top:12px
-}
-h2,h3{color:#e9c65e;margin:3px 0 15px}
-h2{font-size:21px}h3{font-size:18px}
-.search-box{
-background:#0c0c0c;border:1px solid #675323;
-border-radius:12px;padding:13px
-}
-input{
-width:100%;padding:13px;border:1px solid #c5a13a;
-border-radius:9px;background:#000;color:#fff;
-font-size:18px;text-align:center;outline:none
-}
-.btn-search{
-width:100%;margin-top:9px;padding:12px;
-background:linear-gradient(135deg,#f3dc8c,#c39b30);
-border:0;border-radius:9px;color:#111;
-font-size:16px;font-weight:bold
-}
-button:disabled{opacity:.6}
-#result{
-display:none;margin-top:12px;padding:12px;
-border-radius:10px;font-size:14px;line-height:1.9;
-word-break:break-word
-}
-.error{background:#541313}
-.success{background:#10351f;border:1px solid #32945a}
-.ad-area{
-min-height:55px;border:1px dashed #57491f;
-border-radius:10px;padding:10px;margin:12px 0;
-color:#777;font-size:11px
-}
-.list-card{
-background:#202020;border:1px solid #55471e;
-border-radius:11px;padding:12px;margin:9px 0;
-text-align:right
-}
-.list-card h4{
-color:#f2d36e;font-size:15px;margin:0 0 8px
-}
-.list-card p{
-color:#ddd;font-size:13px;line-height:1.8;
-white-space:pre-wrap;margin:5px 0 10px
-}
-.category{font-size:11px;color:#aaa;margin-bottom:6px}
-.item-link{
-display:inline-block;background:#d7b344;color:#111;
-text-decoration:none;padding:9px 15px;
-border-radius:7px;font-size:13px;font-weight:bold
-}
-.empty{color:#aaa;font-size:13px;padding:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.stat{
-background:#211b0d;border:1px solid #695525;
-border-radius:11px;padding:12px;color:#e9d28b;font-size:12px
-}
-.stat strong{
-display:block;font-size:22px;color:#f0ce64;margin-top:6px
-}
-.post-card{
-background:#202020;border:1px solid #80691e;
-border-radius:13px;padding:11px;margin:12px 0;
-text-align:right;overflow:hidden
-}
-.post-image-wrap{
-width:100%;overflow:hidden;border-radius:10px;
-background:#101010;margin-bottom:10px
-}
-.post-image{
-display:block;width:100%;max-height:380px;
-object-fit:cover;animation:reveal 1.2s ease both;
-transition:transform .5s ease
-}
-.post-card:hover .post-image{transform:scale(1.035)}
-@keyframes reveal{
-from{opacity:0;transform:scale(1.06)}
-to{opacity:1;transform:scale(1)}
-}
-.post-title{
-color:#f3d477;font-size:18px;
-font-weight:bold;margin:9px 0
-}
-.post-content{
-color:#eee;font-size:14px;line-height:1.9;
-white-space:pre-wrap;overflow-wrap:anywhere
-}
-.post-date{color:#aaa;font-size:11px;margin:10px 0}
-.post-share{
-display:inline-block;background:#22a85a;color:white;
-padding:9px 13px;border-radius:8px;
-text-decoration:none;font-size:12px;font-weight:bold
-}
-.contact-info{
-background:#211b0d;border:1px solid #705b24;
-color:#f3d477;border-radius:10px;
-padding:12px;font-size:13px;line-height:1.8
-}
-.contact-btn{
-display:block;width:100%;padding:12px;margin-top:9px;
-border-radius:9px;text-decoration:none;
-font-weight:bold;font-size:15px
-}
-.whatsapp{background:#20b65a;color:white}
-.phone{background:#d5b044;color:#111}
-.instagram{background:#d83c83;color:white}
-.small-text{font-size:12px;color:#bbb;line-height:1.9}
-.footer{
-border-top:1px solid #51431e;margin-top:15px;
-padding:15px 5px;color:#999;font-size:11px;line-height:2
-}
-.footer a{color:#e8c65d;text-decoration:none}
-.floating-wa{
-position:fixed;bottom:16px;left:14px;
-background:#20b65a;color:white;padding:12px 16px;
-border-radius:30px;text-decoration:none;font-size:13px;
-font-weight:bold;box-shadow:0 3px 15px #0009;z-index:10
-}
-@media(max-width:380px){
-.brand{font-size:20px}
-nav a{font-size:11px;padding:7px 9px}
-}
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-.post-image{animation:none;transition:none}
-}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;padding:14px;background:var(--paper);color:var(--ink);font-family:Arial,Tahoma,sans-serif;text-align:center}
+.main{width:100%;max-width:760px;margin:auto}
+header{background:linear-gradient(135deg,#183d2e,#286044);color:#fff;border-radius:22px;padding:28px 16px;margin-bottom:14px;box-shadow:0 12px 30px #183d2e20}
+.logo{width:66px;height:66px;margin:0 auto 12px;display:grid;place-items:center;background:#f2dfaa;color:#203d2c;border-radius:20px;font-size:34px}
+.brand{font-size:27px;font-weight:800;color:#fff}
+.brand-sub{font-size:17px;margin-top:7px;font-weight:bold;color:#f4e4b9}
+.subtitle{font-size:13px;color:#e1ebe3;margin-top:10px;line-height:1.8}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+nav a{color:var(--green);background:#fff;border:1px solid var(--line);border-radius:22px;padding:9px 13px;text-decoration:none;font-size:13px;font-weight:bold}
+nav a:hover{background:var(--soft);border-color:#b7cbbb}
+.notice{background:#fff9e9;border:1px solid #ead9a9;color:#66501e;padding:13px;border-radius:13px;font-size:13px;line-height:1.9;margin:14px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px 15px;margin:14px 0;box-shadow:0 4px 16px #26352608;scroll-margin-top:12px;text-align:center}
+h2,h3{color:var(--green);margin:2px 0 15px}
+h2{font-size:22px}h3{font-size:19px}
+.section-intro{color:var(--muted);font-size:13px;line-height:1.9;margin:-5px 0 14px}
+.search-box{background:#f7faf7;border:1px solid #dce8dd;border-radius:14px;padding:15px}
+input{width:100%;padding:14px;border:1px solid #b8cbbb;border-radius:10px;background:#fff;color:#20251f;font-size:18px;text-align:center;outline:none}
+input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #34745418}
+.btn-search{width:100%;margin-top:10px;padding:13px;background:var(--green);border:0;border-radius:10px;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#result{display:none;margin-top:13px;padding:13px;border-radius:11px;font-size:14px;line-height:1.9;word-break:break-word;text-align:right}
+.error{background:#fff0ef;color:#8c2923;border:1px solid #f0c7c3}
+.success{background:#edf7ef;color:#1c5931;border:1px solid #b9dfc2}
+.ad-area{min-height:90px;border:1px dashed #c9c5b8;border-radius:12px;padding:16px;margin:14px 0;color:#7c7c72;font-size:12px;background:#fff}
+.list-card{background:#fbfcfa;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;text-align:right}
+.list-card h4{color:var(--green);font-size:16px;margin:0 0 8px}
+.list-card p{color:#414941;font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 11px}
+.category{font-size:12px;color:#788078;margin-bottom:7px}
+.item-link{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:bold}
+.empty{color:#737b73;font-size:13px;padding:12px}
+.post-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;text-align:right;overflow:hidden}
+.post-image-wrap{width:100%;overflow:hidden;border-radius:10px;background:#f1f1ec;margin-bottom:10px}
+.post-image{display:block;width:100%;max-height:390px;object-fit:contain}
+.post-title{color:var(--green);font-size:18px;font-weight:bold;margin:9px 0}
+.post-content{color:#303830;font-size:14px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-date{color:#788078;font-size:12px;margin:10px 0}
+.post-share{display:inline-block;background:#198b4a;color:white;padding:9px 13px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold}
+.contact-info{background:var(--soft);border:1px solid #d7e5d8;color:#294d36;border-radius:11px;padding:13px;font-size:14px;line-height:1.9}
+.contact-btn{display:block;width:100%;padding:13px;margin-top:10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:15px}
+.whatsapp{background:#168b4b;color:white}.phone{background:#f1e5c6;color:#5b4517}.instagram{background:#a83270;color:white}
+.small-text{font-size:13px;color:#566056;line-height:2;text-align:right}
+.policy-section{text-align:right}
+.policy-section h3{text-align:center}
+.policy-section p,.policy-section li{font-size:13px;line-height:2;color:#4e584f}
+.policy-section ul{padding-right:22px}
+.footer{border-top:1px solid var(--line);margin-top:17px;padding:18px 5px;color:#70786f;font-size:12px;line-height:2.2}
+.footer a{color:var(--green);text-decoration:none}
+.floating-wa{position:fixed;bottom:16px;left:14px;background:#168b4b;color:white;padding:12px 16px;border-radius:30px;text-decoration:none;font-size:13px;font-weight:bold;box-shadow:0 3px 15px #0002;z-index:10}
+@media(max-width:420px){body{padding:9px}.brand{font-size:23px}nav a{font-size:12px;padding:8px 10px}section{padding:17px 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-
 <body>
 <div class="main">
-
 <header>
-<div class="logo">🦅</div>
-<div class="brand">مستقر اليتيم</div>
-<div class="brand-sub">مع يوسف الصقر</div>
-<div class="subtitle">البحث عن التسجيلات والروابط الموثوقة</div>
+ <div class="logo" aria-hidden="true">🦅</div>
+ <div class="brand">مستقر اليتيم</div>
+ <div class="brand-sub">مع يوسف الصقر</div>
+ <div class="subtitle">البحث عن التسجيلات ومتابعة الروابط المعلنة والمعلومات المفيدة</div>
 </header>
 
-<nav>
-<a href="#search">🔍 البحث</a>
-<a href="#links">🔗 الروابط</a>
-<a href="#news">📢 الأخبار</a>
-<a href="#posts">🖼️ المنشورات</a>
-<a href="#contact">📞 التواصل</a>
+<nav aria-label="القائمة الرئيسية">
+ <a href="#search">🔍 البحث</a><a href="#links">🔗 الروابط</a><a href="#news">📢 الأخبار</a>
+ <a href="#posts">📰 المنشورات</a><a href="#gallery">📸 الصور</a><a href="#subscribe">📋 الاستفسار</a>
+ <a href="#contact">📞 التواصل</a><a href="#about">من نحن</a><a href="#privacy">الخصوصية</a>
 </nav>
 
 <div class="notice">
 أهلاً بكم في مستقر اليتيم مع يوسف الصقر.
-<br>
-النتائج للفحص والمتابعة ولا تمثل اعتماداً رسمياً من المؤسسات.
+<br>النتائج للفحص والمتابعة ولا تمثل اعتماداً رسمياً من المؤسسات، ولا تعني ضمان الحصول على مساعدة.
 </div>
 
 <section id="search">
-<h2>🔍 ابحث عن تسجيلك</h2>
-<div class="search-box">
-<input id="searchNum" type="text"
-placeholder="رقم البحث المكوّن من 9 أرقام"
-maxlength="9" inputmode="numeric">
-<button class="btn-search" id="searchBtn" onclick="doSearch()">ابحث الآن</button>
-<div id="result"></div>
-</div>
+ <h2>🔍 ابحث عن تسجيلك</h2>
+ <p class="section-intro">أدخل رقم البحث المكوّن من 9 أرقام لمعرفة المؤسسات التي يظهر فيها تسجيلك ضمن قاعدة البيانات المتاحة.</p>
+ <div class="search-box">
+  <input id="searchNum" type="text" placeholder="رقم البحث المكوّن من 9 أرقام" maxlength="9" inputmode="numeric" autocomplete="off" aria-label="رقم البحث">
+  <button class="btn-search" id="searchBtn" type="button" onclick="doSearch()">ابحث الآن</button>
+  <div id="result" role="status" aria-live="polite"></div>
+ </div>
+ <p class="small-text">استخدم رقم البحث الذي تم تزويدك به. لا تدخل كلمة مرور أو بيانات بنكية.</p>
 </section>
 
-<div class="ad-area">مساحة إعلانية</div>
+<div class="ad-area" aria-label="مساحة إعلانية">مساحة مخصصة للإعلانات عند تفعيلها</div>
 
 <section id="links">
-<h3>🔗 الروابط الموثوقة</h3>
-<div id="linksList" class="empty">جاري تحميل الروابط...</div>
+ <h3>🔗 الروابط الموثوقة</h3><p class="section-intro">روابط التسجيل والمتابعة التي يتم نشرها في الموقع. تحقق من الجهة قبل إرسال بياناتك.</p>
+ <div id="linksList" class="empty">جاري تحميل الروابط...</div>
 </section>
 
 <section id="news">
-<h3>📢 آخر الأخبار</h3>
-<div id="newsList" class="empty">جاري تحميل الأخبار...</div>
+ <h3>📢 آخر الأخبار والتنبيهات</h3><p class="section-intro">آخر التحديثات والإعلانات المنشورة على الموقع.</p>
+ <div id="newsList" class="empty">جاري تحميل الأخبار...</div>
 </section>
 
 <section id="posts">
-<h3>🖼️ المنشورات والإعلانات</h3>
-<div id="postsList" class="empty">جاري تحميل المنشورات...</div>
+ <h3>📰 المنشورات والإعلانات</h3><p class="section-intro">منشورات ومعلومات توعوية وإعلانات عامة.</p>
+ <div id="postsList" class="empty">جاري تحميل المنشورات...</div>
 </section>
 
 <section id="gallery">
-<h3>📸 معرض الصور</h3>
-<div id="galleryList" class="empty">سيتم ربط معرض الصور في الخطوة التالية.</div>
-</section>
-
-<section>
-<h3>📊 إحصائيات الموقع</h3>
-<div class="stats">
-<div class="stat">الزيارات<strong id="visitCount">...</strong></div>
-<div class="stat">الروابط<strong id="linkCount">...</strong></div>
-<div class="stat">الأخبار<strong id="newsCount">...</strong></div>
-<div class="stat">المنشورات<strong id="postCount">...</strong></div>
-</div>
+ <h3>📸 معرض الصور</h3><p class="section-intro">مواد وصور توضيحية يتم نشرها من خلال إدارة الموقع.</p>
+ <div id="galleryList" class="empty">لا توجد صور منشورة حالياً.</div>
 </section>
 
 <section id="subscribe">
-<h3>📋 الاشتراك والاستفسار</h3>
-<p class="small-text">للاستفسار عن التسجيل أو الخدمات المتاحة، تواصل معنا عبر واتساب.</p>
-<a class="contact-btn whatsapp"
-href="https://wa.me/972595405711?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83"
-target="_blank" rel="noopener">📋 الاستفسار عن الاشتراك</a>
+ <h3>📋 الاستفسار عن الاشتراك والخدمات</h3>
+ <p class="small-text">للاستفسار عن الخدمات المتاحة أو طلب متابعة التسجيل، يرجى التواصل عبر واتساب. إرسال الاستفسار لا يعني قبول الطلب أو ضمان تقديم خدمة أو مساعدة.</p>
+ <a class="contact-btn whatsapp" href="https://wa.me/972595405711?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83" target="_blank" rel="noopener noreferrer">📋 الاستفسار عن الاشتراك</a>
 </section>
-
-<div class="ad-area">مساحة إعلانية</div>
 
 <section id="contact">
-<h3>📞 التواصل مع يوسف الصقر</h3>
-<div class="contact-info">نقدر نفحص ليك ونسجل ونوثق ليك بياناتك من خلال التواصل.</div>
-<a class="contact-btn whatsapp" href="https://wa.me/972595405711" target="_blank" rel="noopener">💬 واتساب</a>
-<a class="contact-btn phone" href="tel:0595405711">📞 0595405711</a>
-<a class="contact-btn instagram" href="https://instagram.com/yousef.al.saqr" target="_blank" rel="noopener">📸 إنستجرام</a>
+ <h3>📞 التواصل</h3>
+ <div class="contact-info">نقدر نفحص ليك ونسجل ونوثق ليك بياناتك من خلال التواصل. خدمات الفحص والمتابعة لا تمثل اعتماداً رسمياً من المؤسسات ولا تضمن الحصول على المساعدة.</div>
+ <a class="contact-btn whatsapp" href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">💬 التواصل عبر واتساب</a>
+ <a class="contact-btn phone" href="tel:+972595405711">📞 الاتصال</a>
+ <a class="contact-btn instagram" href="https://instagram.com/yousef.al.saqr" target="_blank" rel="noopener noreferrer">📸 إنستجرام</a>
 </section>
 
-<section id="about">
-<h3>من نحن</h3>
-<p class="small-text">مستقر اليتيم مع يوسف الصقر منصة لمتابعة التسجيلات والروابط والأخبار والمعلومات المفيدة.</p>
+<section id="about" class="policy-section">
+ <h3>من نحن</h3>
+ <p>مستقر اليتيم مع يوسف الصقر منصة معلوماتية مستقلة تهدف إلى مساعدة الزوار في الوصول إلى الروابط المعلنة ومتابعة الأخبار والمنشورات، وإجراء فحص لبيانات التسجيل المتاحة من خلال خدمة البحث.</p>
+ <p>الموقع ليس جمعية خيرية ولا مؤسسة حكومية ولا يمثل أي جهة مانحة أو منظمة إنسانية. لا نتخذ قرارات القبول أو الصرف نيابة عن المؤسسات، ولا نملك صلاحية اعتماد المستفيدين أو ضمان حصولهم على المساعدات.</p>
+ <p>يتم نشر الروابط والمعلومات بغرض الإرشاد، وعلى الزائر التأكد من الجهة صاحبة الرابط وشروطها قبل تقديم أي معلومات أو مستندات.</p>
 </section>
 
-<section id="privacy">
-<h3>سياسة الخصوصية</h3>
-<p class="small-text">نستخدم البيانات المدخلة لتنفيذ البحث، وقد نسجل الزيارات لأغراض إحصائية وتحسين الموقع. لا تشارك كلمات المرور أو البيانات البنكية عبر الموقع.</p>
+<section id="privacy" class="policy-section">
+ <h3>سياسة الخصوصية</h3>
+ <p><strong>آخر تحديث: 9 ديسمبر 2026</strong></p>
+ <p>نحترم خصوصية زوار الموقع ونسعى إلى التعامل مع المعلومات بأقل قدر لازم لتشغيل الخدمات وتحسينها.</p>
+ <p><strong>المعلومات التي تتم معالجتها:</strong> عند استخدام خدمة البحث، يُرسل رقم البحث الذي تدخله إلى قاعدة البيانات للتحقق من النتائج المرتبطة به. لا تطلب صفحة الزوار كلمات المرور أو بيانات البطاقات البنكية. وإذا تواصلت معنا طوعاً عبر واتساب أو الهاتف، فقد نطّلع على المعلومات التي تختار إرسالها في المحادثة.</p>
+ <p><strong>استخدام المعلومات:</strong> تُستخدم بيانات البحث لعرض نتيجة الفحص المطلوبة، وتُستخدم رسائل التواصل للرد على الاستفسارات ومتابعة الطلب الذي أرسلته. لا ينبغي إرسال وثائق أو معلومات شخصية غير مطلوبة.</p>
+ <p><strong>ملفات تعريف الارتباط والإعلانات:</strong> قد تستخدم Google وشركات إعلانية أخرى ملفات تعريف الارتباط أو تقنيات مشابهة لعرض الإعلانات وقياس أدائها وتخصيصها وفق إعداداتك والقوانين المعمول بها. قد تستخدم Google ملف تعريف الارتباط للإعلانات لعرض إعلانات بناءً على زياراتك لهذا الموقع أو مواقع أخرى. يمكنك إدارة تخصيص الإعلانات من إعدادات إعلانات Google، كما يمكنك إدارة ملفات تعريف الارتباط من إعدادات متصفحك. تعطيل بعض الملفات قد يؤثر في بعض الوظائف.</p>
+ <p><strong>Google AdSense:</strong> قد يعرض الموقع إعلانات من جهات خارجية، ومنها Google، بعد تفعيل الخدمة وقبول الموقع. لمزيد من المعلومات حول كيفية استخدام Google للبيانات عند استخدام مواقع أو تطبيقات شركائها، راجع صفحة Google الخاصة بذلك: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">سياسات Google وشركائها</a>.</p>
+ <p><strong>مشاركة البيانات:</strong> لا نبيع البيانات الشخصية. قد تتم معالجة البيانات بواسطة مزودي الخدمات التقنية اللازمة لتشغيل الموقع وقاعدة البيانات، أو الإفصاح عنها إذا تطلب القانون ذلك. الروابط الخارجية تخضع لسياسات الجهات التي تديرها ولسنا مسؤولين عن ممارسات الخصوصية لديها.</p>
+ <p><strong>الأمان والاحتفاظ:</strong> نتخذ تدابير تقنية معقولة لحماية البيانات، لكن لا يمكن ضمان أمان أي نقل أو تخزين إلكتروني بصورة مطلقة. نحتفظ بالمعلومات للمدة اللازمة لتشغيل الخدمة أو الوفاء بالالتزامات القانونية والتشغيلية.</p>
+ <p><strong>حقوقك والتواصل:</strong> للاستفسار عن معلومات أرسلتها أو طلب تصحيحها، تواصل معنا عبر <a href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">واتساب</a>. قد نحتاج إلى التحقق من هويتك قبل التعامل مع الطلب، وقد لا يمكن حذف معلومات يلزم الاحتفاظ بها لأسباب تشغيلية أو قانونية.</p>
+</section>
+
+<section id="terms" class="policy-section">
+ <h3>شروط الاستخدام</h3>
+ <ul>
+  <li>استخدم الموقع لأغراض مشروعة وللاستعلام عن بياناتك أو بيانات من تملك الإذن القانوني بالاستعلام عنها.</li>
+  <li>أدخل رقم البحث الصحيح الذي تم تزويدك به، ولا تحاول الوصول إلى بيانات أشخاص آخرين أو إساءة استخدام الخدمة.</li>
+  <li>نتائج البحث معلومات للفحص والمتابعة فقط، وقد تتأثر بمدى توفر البيانات وتحديثها، ولا تمثل قرار قبول أو اعتماد من أي مؤسسة.</li>
+  <li>لا يضمن الموقع التسجيل لدى أي مؤسسة أو الحصول على مساعدة مالية أو عينية؛ قرارات التسجيل والاستحقاق والصرف تعود إلى المؤسسة المعنية وحدها.</li>
+  <li>قد تتغير الروابط أو تتوقف الخدمات الخارجية، ويجب مراجعة الجهة صاحبة الرابط قبل إرسال المعلومات إليها.</li>
+  <li>يحق لإدارة الموقع تحديث المحتوى أو إيقاف أي جزء من الخدمات عند الحاجة، مع السعي إلى إبقاء المعلومات المنشورة دقيقة قدر الإمكان.</li>
+ </ul>
+</section>
+
+<section id="disclaimer" class="policy-section">
+ <h3>إخلاء المسؤولية</h3>
+ <p>هذا الموقع خدمة مستقلة للمعلومات والفحص والمتابعة، وليس موقعاً رسمياً لأي مؤسسة أو جمعية أو جهة حكومية أو مانحة. نشر رابط أو اسم جهة لا يعني وجود شراكة أو تفويض أو ضمان من تلك الجهة. يجب مراجعة المؤسسة مباشرة للتأكد من شروط التسجيل ومواعيد التقديم وقرارات الاستحقاق.</p>
 </section>
 
 <div class="footer">
-© 2026 مستقر اليتيم مع يوسف الصقر ❤️
-<br>
-<a href="#about">من نحن</a> |
-<a href="#privacy">سياسة الخصوصية</a> |
-<a href="#contact">تواصل معنا</a>
+ © 2026 مستقر اليتيم مع يوسف الصقر
+ <br><a href="#about">من نحن</a> | <a href="#privacy">سياسة الخصوصية</a> |
+ <a href="#terms">شروط الاستخدام</a> | <a href="#disclaimer">إخلاء المسؤولية</a> | <a href="#contact">تواصل معنا</a>
 </div>
 </div>
 
-<a class="floating-wa" href="https://wa.me/972595405711" target="_blank" rel="noopener">💬 تواصل معنا</a>
+<a class="floating-wa" href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">💬 تواصل معنا</a>
 
 <script>
 const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
@@ -313,169 +192,110 @@ const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function el(id){return document.getElementById(id)}
 
 async function doSearch(){
-const input=el('searchNum');
-const num=input.value.trim()
-.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
-.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-input.value=num;
-const result=el('result'),button=el('searchBtn');
-result.style.display='block';
-result.className='';
-result.textContent='جاري البحث...';
-
-if(!/^[0-9]{9}$/.test(num)){
-result.className='error';
-result.textContent='اكتب رقمًا صحيحًا مكوّنًا من 9 أرقام.';
-return;
+ const input=el('searchNum');
+ const num=input.value.trim()
+  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+  .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+ input.value=num;
+ const result=el('result'),button=el('searchBtn');
+ result.style.display='block';result.className='';result.textContent='جاري البحث...';
+ if(!/^[0-9]{9}$/.test(num)){
+  result.className='error';result.textContent='اكتب رقم بحث صحيحاً مكوّناً من 9 أرقام.';return;
+ }
+ button.disabled=true;
+ try{
+  const {data,error}=await db.rpc('lookup_beneficiary_by_search_code',{p_search_code:num});
+  if(error)throw error;
+  if(!data||!data.length){result.className='error';result.textContent='لا يوجد تسجيل بهذا الرقم.';return;}
+  result.className='success';result.replaceChildren();
+  const heading=document.createElement('div');heading.textContent='✅ تم العثور على التسجيل';heading.style.fontWeight='bold';result.appendChild(heading);
+  const name=document.createElement('div');name.textContent='الاسم: '+(data[0].beneficiary_name||'-');result.appendChild(name);
+  const heading2=document.createElement('div');heading2.textContent='المؤسسات المسجل فيها:';heading2.style.fontWeight='bold';heading2.style.marginTop='8px';result.appendChild(heading2);
+  data.forEach((r,i)=>{
+   const item=document.createElement('div');item.style.background='#dcefe0';item.style.color='#1c5931';item.style.padding='9px';item.style.margin='7px 0';item.style.borderRadius='8px';
+   item.textContent=(i+1)+'. '+(r.institution_name||'-')+' — مسجل في النظام ✅';result.appendChild(item);
+  });
+ }catch(e){
+  console.error(e);result.className='error';result.textContent='تعذر إتمام البحث حالياً. حاول مرة أخرى لاحقاً.';
+ }finally{button.disabled=false;}
 }
-button.disabled=true;
-try{
-const {data,error}=await db.rpc('lookup_beneficiary_by_search_code',{p_search_code:num});
-if(error)throw error;
-if(!data||!data.length){
-result.className='error';
-result.textContent='لا يوجد تسجيل بهذا الرقم.';
-return;
-}
-result.className='success';
-result.replaceChildren();
-const heading=document.createElement('div');
-heading.textContent='✅ تم العثور على التسجيل';
-heading.style.fontWeight='bold';
-result.appendChild(heading);
-const name=document.createElement('div');
-name.textContent='الاسم: '+(data[0].beneficiary_name||'-');
-result.appendChild(name);
-const heading2=document.createElement('div');
-heading2.textContent='المؤسسات المسجل فيها:';
-heading2.style.fontWeight='bold';
-heading2.style.marginTop='8px';
-result.appendChild(heading2);
-data.forEach((r,i)=>{
-const item=document.createElement('div');
-item.style.background='#123c25';
-item.style.padding='8px';
-item.style.margin='7px 0';
-item.style.borderRadius='8px';
-item.textContent=(i+1)+'. '+(r.institution_name||'-')+' — مسجل في النظام ✅';
-result.appendChild(item);
+el('searchNum').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+el('searchNum').addEventListener('input',e=>{
+ const normalized=e.target.value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+ e.target.value=normalized.replace(/[^0-9]/g,'').slice(0,9);
 });
-}catch(e){
-console.error(e);
-result.className='error';
-result.textContent='حدث خطأ أثناء البحث. حاول مرة أخرى.';
-}finally{button.disabled=false}
-}
-el('searchNum').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
 
 async function loadLinks(){
-const box=el('linksList');
-try{
-const {data,error}=await db.from('site_links')
-.select('id,title,url,description,category,created_at')
-.eq('is_published',true).order('created_at',{ascending:false});
-if(error)throw error;
-el('linkCount').textContent=(data||[]).length;
-box.replaceChildren();
-if(!data?.length){box.textContent='لا توجد روابط منشورة حالياً.';return}
-data.forEach(x=>{
-const card=document.createElement('div');card.className='list-card';
-const category=document.createElement('div');category.className='category';category.textContent=x.category||'عام';
-const title=document.createElement('h4');title.textContent=x.title||'رابط';
-const desc=document.createElement('p');desc.textContent=x.description||'';
-card.append(category,title,desc);
-try{
-const u=new URL(x.url);
-if(['https:','http:'].includes(u.protocol)){
-const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.className='item-link';a.textContent='فتح الرابط';card.appendChild(a);
+ const box=el('linksList');
+ try{
+  const {data,error}=await db.from('site_links').select('id,title,url,description,category,created_at').eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;box.replaceChildren();
+  if(!data?.length){box.textContent='لا توجد روابط منشورة حالياً.';return;}
+  data.forEach(x=>{
+   const card=document.createElement('div');card.className='list-card';
+   const category=document.createElement('div');category.className='category';category.textContent=x.category||'عام';
+   const title=document.createElement('h4');title.textContent=x.title||'رابط';
+   const desc=document.createElement('p');desc.textContent=x.description||'';
+   card.append(category,title,desc);
+   try{const u=new URL(x.url);if(['https:','http:'].includes(u.protocol)){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.className='item-link';a.textContent='فتح الرابط';card.appendChild(a);}}catch(e){}
+   box.appendChild(card);
+  });
+ }catch(e){console.error(e);box.textContent='تعذر تحميل الروابط حالياً.';}
 }
-}catch(e){}
-box.appendChild(card);
-});
-}catch(e){console.error(e);box.textContent='تعذر تحميل الروابط حالياً.'}
-}
-
 async function loadNews(){
-const box=el('newsList');
-try{
-const {data,error}=await db.from('site_news')
-.select('id,title,content,created_at')
-.eq('is_published',true).order('created_at',{ascending:false});
-if(error)throw error;
-el('newsCount').textContent=(data||[]).length;
-box.replaceChildren();
-if(!data?.length){box.textContent='لا توجد أخبار حالياً.';return}
-data.forEach(x=>{
-const card=document.createElement('div');card.className='list-card';
-const title=document.createElement('h4');title.textContent='📢 '+(x.title||'إعلان');
-const content=document.createElement('p');content.textContent=x.content||'';
-const date=document.createElement('div');date.className='category';
-date.textContent=x.created_at?new Date(x.created_at).toLocaleDateString('ar'):'';
-card.append(title,content,date);box.appendChild(card);
-});
-}catch(e){console.error(e);box.textContent='تعذر تحميل الأخبار حالياً.'}
+ const box=el('newsList');
+ try{
+  const {data,error}=await db.from('site_news').select('id,title,content,created_at').eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;box.replaceChildren();
+  if(!data?.length){box.textContent='لا توجد أخبار حالياً.';return;}
+  data.forEach(x=>{
+   const card=document.createElement('div');card.className='list-card';
+   const title=document.createElement('h4');title.textContent='📢 '+(x.title||'إعلان');
+   const content=document.createElement('p');content.textContent=x.content||'';
+   const date=document.createElement('div');date.className='category';date.textContent=x.created_at?new Date(x.created_at).toLocaleDateString('ar'):'';
+   card.append(title,content,date);box.appendChild(card);
+  });
+ }catch(e){console.error(e);box.textContent='تعذر تحميل الأخبار حالياً.';}
 }
-
 async function loadPosts(){
-const box=el('postsList');
-try{
-const {data,error}=await db.from('site_posts')
-.select('id,title,content,image_url,created_at')
-.eq('is_published',true).order('created_at',{ascending:false});
-if(error)throw error;
-el('postCount').textContent=(data||[]).length;
-box.replaceChildren();
-if(!data?.length){box.textContent='لا توجد منشورات منشورة حالياً.';return}
-data.forEach(x=>{
-const card=document.createElement('article');card.className='post-card';
-if(x.image_url){
-const wrap=document.createElement('div');wrap.className='post-image-wrap';
-const img=document.createElement('img');img.className='post-image';
-img.src=x.image_url;img.alt=x.title||'صورة المنشور';img.loading='lazy';
-img.onerror=()=>wrap.remove();
-wrap.appendChild(img);card.appendChild(wrap);
+ const box=el('postsList');
+ try{
+  const {data,error}=await db.from('site_posts').select('id,title,content,image_url,created_at').eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;box.replaceChildren();
+  if(!data?.length){box.textContent='لا توجد منشورات منشورة حالياً.';return;}
+  data.forEach(x=>{
+   const card=document.createElement('article');card.className='post-card';
+   if(x.image_url){
+    const wrap=document.createElement('div');wrap.className='post-image-wrap';
+    const img=document.createElement('img');img.className='post-image';img.src=x.image_url;img.alt=x.title||'صورة المنشور';img.loading='lazy';img.onerror=()=>wrap.remove();
+    wrap.appendChild(img);card.appendChild(wrap);
+   }
+   const title=document.createElement('h4');title.className='post-title';title.textContent=x.title||'منشور جديد';
+   const content=document.createElement('div');content.className='post-content';content.textContent=x.content||'';
+   const date=document.createElement('div');date.className='post-date';date.textContent=x.created_at?'📅 '+new Date(x.created_at).toLocaleDateString('ar'):'';
+   const share=document.createElement('a');share.className='post-share';share.textContent='💬 مشاركة المنشور';share.target='_blank';share.rel='noopener noreferrer';
+   const pageUrl=location.origin+location.pathname+'#posts';share.href='https://wa.me/?text='+encodeURIComponent((x.title||'منشور جديد')+'\n\n'+(x.content||'')+'\n\n'+pageUrl);
+   card.append(title,content,date,share);box.appendChild(card);
+  });
+ }catch(e){console.error(e);box.textContent='تعذر تحميل المنشورات حالياً.';}
 }
-const title=document.createElement('h4');title.className='post-title';title.textContent=x.title||'منشور جديد';
-const content=document.createElement('div');content.className='post-content';content.textContent=x.content||'';
-const date=document.createElement('div');date.className='post-date';
-date.textContent=x.created_at?'📅 '+new Date(x.created_at).toLocaleDateString('ar'):'';
-const share=document.createElement('a');share.className='post-share';
-share.textContent='💬 مشاركة المنشور';share.target='_blank';share.rel='noopener noreferrer';
-const pageUrl=location.origin+location.pathname+'#posts';
-share.href='https://wa.me/?text='+encodeURIComponent((x.title||'منشور جديد')+'\n\n'+(x.content||'')+'\n\n'+pageUrl);
-card.append(title,content,date,share);box.appendChild(card);
-});
-}catch(e){
-console.error(e);box.textContent='تعذر تحميل المنشورات حالياً.';
-el('postCount').textContent='—';
+async function loadGallery(){
+ const box=el('galleryList');
+ try{
+  const {data,error}=await db.from('site_gallery').select('id,title,image_url,created_at').eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;box.replaceChildren();
+  if(!data?.length){box.textContent='لا توجد صور منشورة حالياً.';return;}
+  data.forEach(x=>{
+   const card=document.createElement('div');card.className='post-card';
+   const wrap=document.createElement('div');wrap.className='post-image-wrap';
+   const img=document.createElement('img');img.className='post-image';img.src=x.image_url;img.alt=x.title||'صورة من المعرض';img.loading='lazy';img.onerror=()=>card.remove();
+   wrap.appendChild(img);card.appendChild(wrap);
+   if(x.title){const title=document.createElement('h4');title.className='post-title';title.textContent=x.title;card.appendChild(title);}
+   box.appendChild(card);
+  });
+ }catch(e){console.error(e);box.textContent='لا يمكن تحميل المعرض حالياً.';}
 }
-}
-
-function visitorKey(){
-let key=localStorage.getItem('yousef_saqr_visitor');
-if(!key){
-key=crypto.randomUUID?crypto.randomUUID():'visitor-'+Date.now()+'-'+Math.random().toString(36).slice(2);
-localStorage.setItem('yousef_saqr_visitor',key);
-}
-return key;
-}
-async function loadVisitCount(){
-try{
-const {count,error}=await db.from('site_visits').select('id',{count:'exact',head:true});
-if(error)throw error;
-el('visitCount').textContent=(count??0).toLocaleString('en');
-}catch(e){console.error(e);el('visitCount').textContent='—'}
-}
-async function recordVisit(){
-try{
-const {error}=await db.from('site_visits').insert({visitor_key:visitorKey()});
-if(error&&error.code!=='23505')console.error(error);
-}catch(e){console.error(e)}
-await loadVisitCount();
-}
-async function startPage(){
-await Promise.all([loadLinks(),loadNews(),loadPosts(),recordVisit()]);
-}
+async function startPage(){await Promise.all([loadLinks(),loadNews(),loadPosts(),loadGallery()]);}
 startPage();
 </script>
 </body>
