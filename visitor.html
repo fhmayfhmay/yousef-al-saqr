@@ -17,17 +17,17 @@
 <meta name="twitter:card" content="summary">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--ink:#20251f;--muted:#687168;--green:#245b43;--green2:#347454;--gold:#b68a35;--paper:#f7f5ef;--card:#fff;--line:#e5e1d6;--soft:#edf3ed}
+:root{--ink:#20251f;--muted:#687168;--green:#245b43;--green2:#347454;--gold:#171717;--paper:#f7f5ef;--card:#fff;--line:#e5e1d6;--soft:#edf3ed}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:14px}
 body{margin:0;padding:14px;background:var(--paper);color:var(--ink);font-family:Arial,Tahoma,sans-serif;text-align:center}
 .main{width:100%;max-width:760px;margin:auto}
 header{background:linear-gradient(135deg,#183d2e,#286044);color:#fff;border-radius:22px;padding:17px 15px;margin-bottom:14px;box-shadow:0 12px 30px #183d2e20}
 .top-label{font-size:12px;color:#e7eddf;margin-bottom:8px;font-weight:bold}
-.hero-news{background:#fff;color:var(--ink);border:1px solid #e9d9ad;border-right:5px solid var(--gold);border-radius:13px;padding:14px;text-align:right}
-.hero-kicker{color:#8b6720;font-size:12px;font-weight:bold;margin-bottom:7px}
+.hero-news{background:#fff;color:var(--ink);border:1px solid #d7d7d7;border-right:5px solid var(--gold);border-radius:13px;padding:14px;text-align:right}
+.hero-kicker{color:#171717;font-size:12px;font-weight:bold;margin-bottom:7px}
 .hero-title{color:var(--green);font-size:19px;font-weight:bold;line-height:1.6;margin:0 0 7px}
-.hero-content{font-size:13px;line-height:1.9;color:#465047;white-space:pre-wrap;overflow-wrap:anywhere}
+.hero-ad-image{display:block;width:auto;max-width:100%;max-height:125px;object-fit:contain;margin:8px auto 4px;border-radius:9px;cursor:pointer}\n.hero-content{font-size:13px;line-height:1.9;color:#465047;white-space:pre-wrap;overflow-wrap:anywhere}
 .hero-date{font-size:11px;color:#81877f;margin-top:8px}
 .hero-empty{color:#e9eee9;font-size:13px;line-height:1.8}
 .hero-read{display:inline-block;margin-top:10px;background:var(--green);color:#fff;border:0;border-radius:8px;padding:9px 15px;font-size:13px;font-weight:bold;cursor:pointer}
@@ -218,6 +218,14 @@ button:disabled{opacity:.6;cursor:wait}
  <p><strong>حقوقك والتواصل:</strong> للاستفسار عن معلومات أرسلتها أو طلب تصحيحها، تواصل معنا عبر <a href="https://wa.me/972595405711" target="_blank" rel="noopener noreferrer">واتساب</a>. قد نحتاج إلى التحقق من هويتك قبل التعامل مع الطلب، وقد لا يمكن حذف معلومات يلزم الاحتفاظ بها لأسباب تشغيلية أو قانونية.</p>
 </section>
 
+<section id="cookies" class="policy-section">
+ <h3>سياسة ملفات تعريف الارتباط والإعلانات</h3>
+ <p>قد يستخدم الموقع ملفات تعريف الارتباط أو تقنيات مشابهة اللازمة لتشغيل الموقع وتحسين تجربة التصفح وقياس الأداء.</p>
+ <p>قد تُعرض إعلانات من جهات خارجية، مثل Google، وقد تستخدم هذه الجهات ملفات تعريف ارتباط أو معرّفات مماثلة وفق سياساتها الخاصة لتقديم الإعلانات وقياسها وتحديد مدى ملاءمتها.</p>
+ <p>يمكنك التحكم في ملفات تعريف الارتباط من إعدادات المتصفح، وقد يؤدي تعطيل بعضها إلى التأثير في عمل بعض خصائص الموقع. عند تفعيل أدوات موافقة على ملفات تعريف الارتباط أو الإعلانات، ستُعرض خيارات الموافقة والرفض وإدارة التفضيلات بوضوح وفق المتطلبات المطبقة.</p>
+ <p>لا يبيع الموقع بيانات الزوار الشخصية. ولمعرفة كيفية التعامل مع البيانات وطلبات الاستفسار، راجع <a href="#privacy">سياسة الخصوصية</a>.</p>
+</section>
+
 <section id="terms" class="policy-section">
  <h3>شروط الاستخدام</h3>
  <ul>
@@ -236,9 +244,16 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <div class="footer">
- © 2026 مستقر اليتيم مع يوسف الصقر
- <br><a href="#about">من نحن</a> | <a href="#privacy">سياسة الخصوصية</a> |
- <a href="#terms">شروط الاستخدام</a> | <a href="#disclaimer">إخلاء المسؤولية</a> | <a href="#contact">تواصل معنا</a>
+ <div class="footer-title">معلومات وسياسات الموقع</div>
+ <div class="footer-links">
+  <a href="#about">من نحن</a>
+  <a href="#privacy">سياسة الخصوصية</a>
+  <a href="#cookies">سياسة ملفات تعريف الارتباط والإعلانات</a>
+  <a href="#terms">شروط الاستخدام</a>
+  <a href="#disclaimer">إخلاء المسؤولية</a>
+  <a href="#contact">تواصل معنا</a>
+ </div>
+ <div class="footer-copy">© 2026 مستقر اليتيم مع يوسف الصقر</div>
 </div>
 </div>
 
@@ -408,6 +423,16 @@ async function loadNews(){
    return;
   }
   const latest=data[0];
+  // Optional announcement image; if unavailable, the text announcement still loads.
+  try{
+   const {data:media}=await db.from('site_news').select('image_url').eq('id',latest.id).maybeSingle();
+   if(media?.image_url){
+    const adImg=document.createElement('img');adImg.className='hero-ad-image';adImg.src=media.image_url;
+    adImg.alt=latest.title||'صورة الإعلان';adImg.loading='lazy';
+    adImg.onclick=()=>openLightbox(media.image_url,latest.title||'صورة الإعلان');
+    hero.appendChild(adImg);
+   }
+  }catch(imageError){console.info('صورة الإعلان غير متاحة أو لا يوجد حقل للصورة.');}
   const heroTitle=document.createElement('div');heroTitle.className='hero-title';heroTitle.textContent=latest.title||'إعلان جديد';
   const heroContent=document.createElement('div');heroContent.className='hero-content';heroContent.textContent=latest.content||'';
   const heroDate=document.createElement('div');heroDate.className='hero-date';heroDate.textContent=latest.created_at?new Date(latest.created_at).toLocaleDateString('ar'):'';
