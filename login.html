@@ -1,299 +1,375 @@
-<!DOCTYPE html>  <html lang="ar" dir="rtl">    <head>    
-<meta charset="UTF-8">    
-<meta name="viewport" content="width=device-width, initial-scale=1">    
-<title>يوسف الصقر | نظام الإدارة المطور</title>    
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>    
-<style>    
-*{box-sizing:border-box}    
-body{margin:0;font-family:Arial;background:#f2f6f3;color:#24352b}    
-header{background:#145b3b;color:white;text-align:center;padding:20px}    
-header h2{margin:0 0 8px}    
-main{max-width:1100px;margin:20px auto;padding:12px}    
-.card,.counter-card{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #0001}    
-h3{color:#17613e;margin-top:0}    
-input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd8cf;border-radius:7px;font-size:16px;background:white;font-family:Arial}    
-textarea{min-height:100px;resize:vertical}    
-button{padding:11px 16px;border:0;border-radius:7px;background:#17613e;color:white;font-size:15px;margin:4px;cursor:pointer}    
-button:disabled{opacity:.5;cursor:not-allowed}    
-.red{background:#a83232}    
-.gray{background:#65736a}    
-.gold{background:#a77b20}    
-.whatsapp{background:#168b50}    
-.blue{background:#2868a5}    
-.add{background:#267a4e;width:100%;margin:10px 0}    
-.hidden{display:none!important}    
-#message{padding:10px;border-radius:7px;margin:10px 0;display:none;line-height:1.7}    
-.success{background:#e1f4e7;color:#145b3b}    
-.error{background:#fde7e7;color:#9a2525}    
-.small{font-size:13px;color:#637269;line-height:1.7}    
-.institution-row{background:#f5f8f5;border:1px solid #dce5de;border-radius:9px;padding:12px;margin:12px 0}    
-.institution-row strong{display:block;color:#17613e;margin-bottom:5px}    
-.status{color:#168542;font-weight:bold;margin-top:6px}    
-hr{border:0;border-top:1px solid #ddd;margin:18px 0}    
-.actions{display:flex;flex-wrap:wrap;gap:5px}    
-.actions button{flex:1}    
-.top-dashboard{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);gap:18px;align-items:start}    
-.counter-card{text-align:center;border:1px solid #dce5de}    
-.counter-title{color:#17613e;font-size:18px;font-weight:bold}    
-.counter-number{color:#145b3b;font-size:38px;font-weight:bold;margin-top:10px}    
-.counter-description{color:#637269;font-size:13px;margin-top:6px}    
-.duplicate-field{border:2px solid #d93030!important;background:#fff0f0!important;color:#a83232}    
-.duplicate-warning{color:#b42323;font-weight:bold;font-size:13px;margin:6px 0;padding:8px;background:#fde7e7;border-radius:6px}    
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}    
-.nav button{margin:0;min-height:45px}    
-.nav button.active{background:#a77b20}    
-.item{border:1px solid #dce5de;border-radius:9px;padding:13px;margin:12px 0;overflow-wrap:anywhere;background:#fff}    
-.item p{line-height:1.7;white-space:pre-wrap}    
-.item-title{font-weight:bold;color:#145b3b;font-size:17px}    
-.published{color:#168542;font-weight:bold}    
-.unpublished{color:#a83232;font-weight:bold}    
-.notice{padding:13px;background:#fff7e5;border:1px solid #ead6a5;border-radius:8px;color:#765515;line-height:1.8;margin:12px 0}    
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}    
-.stat-box{background:#f4f8f5;border:1px solid #dce5de;padding:18px;border-radius:10px;text-align:center}    
-.stat-box strong{display:block;font-size:28px;color:#145b3b;margin-top:8px}    
-.ltr{direction:ltr;text-align:left;overflow-wrap:anywhere}    
-.preview{width:100%;max-height:260px;object-fit:contain;border-radius:9px;background:#edf2ee;margin:8px 0}    
-.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}    
-.gallery-grid .item{margin:0;min-width:0}    
-.gallery-grid img{width:100%;height:170px;object-fit:cover;border-radius:8px}    
-.file-label{display:block;padding:13px;border:2px dashed #8ba998;border-radius:9px;text-align:center;color:#17613e;background:#f6faf7;cursor:pointer;margin:8px 0 12px}    
-.file-label input{display:none}    
-.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#edf3ee;color:#17613e;font-size:12px;margin:4px}    
-.request-pending{color:#a77b20;font-weight:bold}    
-.request-approved{color:#168542;font-weight:bold}    
-.request-rejected{color:#a83232;font-weight:bold}    
-@media(max-width:700px){    
- .top-dashboard{grid-template-columns:1fr;gap:0}    
- main{padding:10px}    
- .nav{grid-template-columns:repeat(2,1fr)}    
- .stat-grid{grid-template-columns:repeat(2,1fr)}    
- .gallery-grid{grid-template-columns:1fr}    
-}    
-</style>    
-</head>    
-<body>  <header>    
-<h2>🦅 يوسف الصقر</h2>    
-<div>مستقر اليتيم | نظام الإدارة المطوّر</div>    
-</header>  <main>    
-<div id="message"></div>  <section class="card" id="loginSection">    
-<h3>تسجيل دخول الإدارة</h3>    
-<input id="email" type="email" placeholder="البريد الإلكتروني">    
-<input id="password" type="password" placeholder="كلمة المرور">    
-<button onclick="loginUser()">تسجيل الدخول</button>    
-</section>  <section id="dashboard" class="hidden">    
-<div class="card">    
-<h3>لوحة الإدارة الرئيسية</h3>    
-<div class="small">أهلاً بك في نظام إدارة مستقر اليتيم مع يوسف الصقر</div>    
-<div class="nav">    
-<button class="active" onclick="showPanel('beneficiaries',this)">المستفيدون والمؤسسات</button>    
-<button onclick="showPanel('links',this)">الروابط الموثوقة</button>    
-<button onclick="showPanel('news',this)">الأخبار والإعلانات</button>    
-<button onclick="showPanel('gallery',this)">🖼️ معرض الصور</button>    
-<button onclick="showPanel('posts',this)">📝 المنشورات</button>    
-<button onclick="showPanel('subscriptions',this)">📩 طلبات الاشتراك <span id="newRequestsBadge"></span></button>    
-<button onclick="showPanel('whatsapp',this)">مشاركة واتساب</button>    
-<button onclick="showPanel('statistics',this)">الإحصائيات</button>    
-</div>    
-<button class="red" onclick="logoutUser()">تسجيل الخروج</button>    
-</div>  <div id="panel-beneficiaries">    
-<div class="top-dashboard">    
-<div class="counter-card">    
-<div class="counter-title">المسجلون في النظام</div>    
-<div class="counter-number" id="registeredCount">...</div>    
-<div class="counter-description">عدد أرقام الهويات المسجلة دون تكرار</div>    
-</div>    
-<div class="card">    
-<h3 id="recordFormTitle">إضافة سجل لمستفيد</h3>    
-<input id="recordId" type="hidden">    
-<label>اسم المستفيد</label>    
-<input id="fullName" placeholder="اسم المستفيد">    
-<label>رقم الهوية</label>    
-<input id="nationalId" inputmode="numeric" placeholder="رقم الهوية">    
-<label>رقم البحث (9 أرقام)</label>    
-<input id="searchCode" inputmode="numeric" maxlength="9" placeholder="رقم البحث">    
-<hr>    
-<h3>المؤسسات المسجل فيها المستفيد</h3>    
-<p class="small" id="recordHelp">أدخل بيانات المستفيد مرة واحدة، ثم اختر المؤسسات. إذا كانت المؤسسة مسجلة مسبقاً لنفس رقم الهوية ستظهر إشارة حمراء.</p>    
-<div id="institutionFields"></div>    
-<button type="button" class="add" onclick="addInstitutionField()">＋ إضافة مؤسسة أخرى</button>    
-<button onclick="saveRecord()" id="saveRecordBtn">حفظ جميع المؤسسات</button>    
-<button class="gray" onclick="clearRecordForm()">إلغاء</button>    
-</div>    
-</div>  <div class="card">    
-<h3>إضافة مؤسسة إلى قائمة التسجيل</h3>    
-<label>اسم المؤسسة</label>    
-<input id="institutionName" placeholder="اسم المؤسسة">    
-<label>نوع المؤسسة</label>    
-<input id="institutionType" placeholder="نوع المؤسسة">    
-<button onclick="saveInstitution()">حفظ المؤسسة</button>    
-<button class="gray" onclick="clearInstitutionForm()">إلغاء</button>    
-<p class="small">المؤسسات التي تضيفها تظهر في قائمة الاختيار.</p>    
-</div>  <div class="card">    
-<h3>البحث في السجلات</h3>    
-<input id="adminSearch" placeholder="رقم الهوية أو رقم البحث">    
-<button onclick="searchRecords()">بحث</button>    
-<div id="recordResults"></div>    
-</div>    
-</div>  <div id="panel-links" class="hidden">    
-<div class="card">    
-<h3>إضافة رابط موثوق</h3>    
-<input id="linkEditId" type="hidden">    
-<label>اسم الرابط</label>    
-<input id="linkTitle" placeholder="اسم الرابط">    
-<label>الرابط الإلكتروني</label>    
-<input id="linkUrl" type="url" placeholder="https://example.com">    
-<label>وصف الرابط</label>    
-<textarea id="linkDescription" placeholder="وصف مختصر للرابط"></textarea>    
-<label>تصنيف الرابط</label>    
-<input id="linkCategory" placeholder="مثال: تسجيل، مساعدات، خدمات">    
-<label>حالة النشر</label>    
-<select id="linkPublished">    
-<option value="true">منشور للزوار</option>    
-<option value="false">مسودة - غير منشور</option>    
-</select>    
-<button onclick="saveLink()" id="saveLinkBtn">حفظ الرابط</button>    
-<button class="gray" onclick="clearLinkForm()">إلغاء</button>    
-</div>    
-<div class="card">    
-<h3>الروابط المضافة</h3>    
-<button onclick="loadLinks()">تحديث القائمة</button>    
-<div id="linksList"></div>    
-</div>    
-</div>  <div id="panel-news" class="hidden">    
-<div class="card">    
-<h3>إضافة خبر أو إعلان تسجيل</h3>    
-<input id="newsEditId" type="hidden">    
-<label>عنوان الخبر</label>    
-<input id="newsTitle" placeholder="عنوان الخبر">    
-<label>تفاصيل الخبر</label>    
-<textarea id="newsContent" placeholder="اكتب تفاصيل الخبر هنا"></textarea>    
-<label>حالة النشر</label>    
-<select id="newsPublished">    
-<option value="true">منشور للزوار</option>    
-<option value="false">مسودة - غير منشور</option>    
-</select>    
-<button onclick="saveNews()" id="saveNewsBtn">حفظ الخبر</button>    
-<button class="gray" onclick="clearNewsForm()">إلغاء</button>    
-</div>    
-<div class="card">    
-<h3>الأخبار والإعلانات المضافة</h3>    
-<button onclick="loadNews()">تحديث القائمة</button>    
-<div id="newsList"></div>    
-</div>    
-</div>  <div id="panel-gallery" class="hidden">    
-<div class="card">    
-<h3 id="galleryFormTitle">🖼️ رفع صورة جديدة</h3>    
-<input id="galleryEditId" type="hidden">    
-<input id="galleryOldPath" type="hidden">    
-<label>عنوان الصورة</label>    
-<input id="galleryTitle" placeholder="مثال: نشاط إنساني">    
-<label>وصف الصورة</label>    
-<textarea id="galleryDescription" placeholder="اكتب وصفاً مختصراً للصورة"></textarea>    
-<label class="file-label">    
-📷 اختر صورة من الهاتف    
-<input type="file" id="galleryFile" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this,'galleryPreview')">    
-</label>    
-<img id="galleryPreview" class="preview hidden" alt="معاينة الصورة">    
-<div class="small">الصيغ المسموحة JPG وPNG وWEBP، الحد الأقصى 5 ميغابايت.</div>    
-<label>حالة الصورة</label>    
-<select id="galleryPublished">    
-<option value="true">نشر الصورة للزوار</option>    
-<option value="false">حفظ كمسودة</option>    
-</select>    
-<button onclick="saveGallery()" id="saveGalleryBtn">حفظ ونشر الصورة</button>    
-<button class="gray" onclick="clearGalleryForm()">إلغاء</button>    
-</div>    
-<div class="card">    
-<h3>الصور المضافة</h3>    
-<button onclick="loadGallery()">تحديث الصور</button>    
-<div id="galleryList" class="gallery-grid"></div>    
-</div>    
-</div>  <div id="panel-posts" class="hidden">    
-<div class="card">    
-<h3 id="postFormTitle">📝 إضافة منشور جديد</h3>    
-<input id="postEditId" type="hidden">    
-<input id="postOldPath" type="hidden">    
-<label>عنوان المنشور</label>    
-<input id="postTitle" placeholder="عنوان المنشور">    
-<label>نص المنشور</label>    
-<textarea id="postContent" placeholder="اكتب تفاصيل المنشور"></textarea>    
-<label class="file-label">    
-📷 إضافة صورة للمنشور (اختياري)    
-<input type="file" id="postFile" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this,'postPreview')">    
-</label>    
-<img id="postPreview" class="preview hidden" alt="معاينة صورة المنشور">    
-<label>حالة النشر</label>    
-<select id="postPublished">    
-<option value="true">منشور للزوار</option>    
-<option value="false">مسودة - غير منشور</option>    
-</select>    
-<button onclick="savePost()" id="savePostBtn">حفظ المنشور</button>    
-<button class="gray" onclick="clearPostForm()">إلغاء</button>    
-</div>    
-<div class="card">    
-<h3>المنشورات المضافة</h3>    
-<button onclick="loadPosts()">تحديث المنشورات</button>    
-<div id="postsList"></div>    
-</div>    
-</div>  <div id="panel-subscriptions" class="hidden">    
-<div class="card">    
-<h3>📩 طلبات الاشتراك والتسجيل</h3>    
-<p class="small">طلبات الأشخاص الذين أرسلوا أسماءهم وأرقام واتساب من صفحة الزوار.</p>    
-<div class="stat-grid">    
-<div class="stat-box">كل الطلبات<strong id="requestTotal">...</strong></div>    
-<div class="stat-box">طلبات جديدة<strong id="requestPending">...</strong></div>    
-<div class="stat-box">تمت الموافقة<strong id="requestApproved">...</strong></div>    
-</div>    
-<button onclick="loadSubscriptions()">تحديث الطلبات</button>    
-<div id="subscriptionsList"></div>    
-</div>    
-</div>  <div id="panel-whatsapp" class="hidden">    
-<div class="card">    
-<h3>مشاركة الأخبار والروابط عبر واتساب</h3>    
-<p class="small">اختر خبراً أو رابطاً محفوظاً، وسيتم تجهيز رسالة واتساب. بعدها تختار الأشخاص أو المجموعة وترسل بنفسك.</p>    
-<label>نوع المشاركة</label>    
-<select id="shareType" onchange="loadShareItems()">    
-<option value="news">أخبار التسجيل</option>    
-<option value="links">الروابط الموثوقة</option>    
-<option value="posts">المنشورات</option>    
-</select>    
-<label>اختر المحتوى</label>    
-<select id="shareItem" onchange="prepareShareMessage()">    
-<option value="">اختر المحتوى</option>    
-</select>    
-<label>نص الرسالة</label>    
-<textarea id="shareMessage" placeholder="ستظهر الرسالة هنا"></textarea>    
-<button class="whatsapp" onclick="shareWhatsApp()">فتح واتساب للمشاركة</button>    
-<button class="gray" onclick="copyShareMessage()">نسخ الرسالة</button>    
-<div class="notice">المشاركة يدوية من حساب واتساب الخاص بك.</div>    
-</div>    
-</div>  <div id="panel-statistics" class="hidden">    
-<div class="card">    
-<h3>إحصائيات الموقع</h3>    
-<div class="stat-grid">    
-<div class="stat-box">أرقام الهويات<strong id="statsRegistered">...</strong></div>    
-<div class="stat-box">إجمالي الزيارات<strong id="statsVisits">...</strong></div>    
-<div class="stat-box">اشتراكات الإشعارات<strong id="statsSubscribers">...</strong></div>    
-<div class="stat-box">الروابط المنشورة<strong id="statsLinks">...</strong></div>    
-<div class="stat-box">الأخبار المنشورة<strong id="statsNews">...</strong></div>    
-<div class="stat-box">الصور المنشورة<strong id="statsGallery">...</strong></div>    
-<div class="stat-box">المنشورات المنشورة<strong id="statsPosts">...</strong></div>    
-<div class="stat-box">طلبات الاشتراك<strong id="statsRequests">...</strong></div>    
-</div>    
-<button onclick="loadStatistics()">تحديث الإحصائيات</button>    
-<p class="small">عداد الزيارات يعتمد على تسجيل الزيارات من صفحة الزوار.</p>    
-</div>    
-</div>  </section>    
-</main>  <script>    
-const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";    
-const SUPABASE_KEY="sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";    
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);    let currentUser=null;
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوسف الصقر | نظام الإدارة المطور</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f6f3;color:#24352b}
+header{background:#145b3b;color:white;text-align:center;padding:20px}
+header h2{margin:0 0 8px}
+main{max-width:1100px;margin:20px auto;padding:12px}
+.card,.counter-card{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #0001}
+h3{color:#17613e;margin-top:0}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd8cf;border-radius:7px;font-size:16px;background:white;font-family:Arial}
+textarea{min-height:100px;resize:vertical}
+button{padding:11px 16px;border:0;border-radius:7px;background:#17613e;color:white;font-size:15px;margin:4px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.red{background:#a83232}
+.gray{background:#65736a}
+.gold{background:#a77b20}
+.whatsapp{background:#168b50}
+.blue{background:#2868a5}
+.add{background:#267a4e;width:100%;margin:10px 0}
+.hidden{display:none!important}
+#message{padding:10px;border-radius:7px;margin:10px 0;display:none;line-height:1.7}
+.success{background:#e1f4e7;color:#145b3b}
+.error{background:#fde7e7;color:#9a2525}
+.small{font-size:13px;color:#637269;line-height:1.7}
+.institution-row{background:#f5f8f5;border:1px solid #dce5de;border-radius:9px;padding:12px;margin:12px 0}
+.institution-row strong{display:block;color:#17613e;margin-bottom:5px}
+.status{color:#168542;font-weight:bold;margin-top:6px}
+hr{border:0;border-top:1px solid #ddd;margin:18px 0}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.actions button{flex:1}
+.top-dashboard{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.counter-card{text-align:center;border:1px solid #dce5de}
+.counter-title{color:#17613e;font-size:18px;font-weight:bold}
+.counter-number{color:#145b3b;font-size:38px;font-weight:bold;margin-top:10px}
+.counter-description{color:#637269;font-size:13px;margin-top:6px}
+.duplicate-field{border:2px solid #d93030!important;background:#fff0f0!important;color:#a83232}
+.duplicate-warning{color:#b42323;font-weight:bold;font-size:13px;margin:6px 0;padding:8px;background:#fde7e7;border-radius:6px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.nav button{margin:0;min-height:45px}
+.nav button.active{background:#a77b20}
+.item{border:1px solid #dce5de;border-radius:9px;padding:13px;margin:12px 0;overflow-wrap:anywhere;background:#fff}
+.item p{line-height:1.7;white-space:pre-wrap}
+.item-title{font-weight:bold;color:#145b3b;font-size:17px}
+.published{color:#168542;font-weight:bold}
+.unpublished{color:#a83232;font-weight:bold}
+.notice{padding:13px;background:#fff7e5;border:1px solid #ead6a5;border-radius:8px;color:#765515;line-height:1.8;margin:12px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-box{background:#f4f8f5;border:1px solid #dce5de;padding:18px;border-radius:10px;text-align:center}
+.stat-box strong{display:block;font-size:28px;color:#145b3b;margin-top:8px}
+.ltr{direction:ltr;text-align:left;overflow-wrap:anywhere}
+.preview{width:100%;max-height:260px;object-fit:contain;border-radius:9px;background:#edf2ee;margin:8px 0}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gallery-grid .item{margin:0;min-width:0}
+.gallery-grid img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+.file-label{display:block;padding:13px;border:2px dashed #8ba998;border-radius:9px;text-align:center;color:#17613e;background:#f6faf7;cursor:pointer;margin:8px 0 12px}
+.file-label input{display:none}
+.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#edf3ee;color:#17613e;font-size:12px;margin:4px}
+.request-pending{color:#a77b20;font-weight:bold}
+.request-approved{color:#168542;font-weight:bold}
+.request-rejected{color:#a83232;font-weight:bold}
+@media(max-width:700px){
+.top-dashboard{grid-template-columns:1fr;gap:0}
+main{padding:10px}
+.nav{grid-template-columns:repeat(2,1fr)}
+.stat-grid{grid-template-columns:repeat(2,1fr)}
+.gallery-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🦅 يوسف الصقر</h2>
+<div>مستقر اليتيم | نظام الإدارة المطوّر</div>
+</header>
+
+<main>
+<div id="message"></div>
+
+<section class="card" id="loginSection">
+<h3>تسجيل دخول الإدارة</h3>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="loginUser()">تسجيل الدخول</button>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="card">
+<h3>لوحة الإدارة الرئيسية</h3>
+<div class="small">أهلاً بك في نظام إدارة مستقر اليتيم مع يوسف الصقر</div>
+
+<div class="nav">
+<button class="active" onclick="showPanel('beneficiaries',this)">المستفيدون والمؤسسات</button>
+<button onclick="showPanel('institutionRequests',this)">📩 طلبات إضافة الجمعيات <span id="institutionRequestsBadge"></span></button>
+<button onclick="showPanel('links',this)">الروابط الموثوقة</button>
+<button onclick="showPanel('news',this)">الأخبار والإعلانات</button>
+<button onclick="showPanel('gallery',this)">🖼️ معرض الصور</button>
+<button onclick="showPanel('posts',this)">📝 المنشورات</button>
+<button onclick="showPanel('subscriptions',this)">📩 طلبات الاشتراك <span id="newRequestsBadge"></span></button>
+<button onclick="showPanel('whatsapp',this)">مشاركة واتساب</button>
+<button onclick="showPanel('statistics',this)">الإحصائيات</button>
+</div>
+
+<button class="red" onclick="logoutUser()">تسجيل الخروج</button>
+</div>
+
+<!-- المستفيدون والمؤسسات -->
+<div id="panel-beneficiaries">
+<div class="top-dashboard">
+
+<div class="counter-card">
+<div class="counter-title">المسجلون في النظام</div>
+<div class="counter-number" id="registeredCount">...</div>
+<div class="counter-description">عدد أرقام الهويات المسجلة دون تكرار</div>
+</div>
+
+<div class="card">
+<h3 id="recordFormTitle">إضافة سجل لمستفيد</h3>
+<input id="recordId" type="hidden">
+
+<label>اسم المستفيد</label>
+<input id="fullName" placeholder="اسم المستفيد">
+
+<label>رقم الهوية</label>
+<input id="nationalId" inputmode="numeric" placeholder="رقم الهوية">
+
+<label>رقم البحث (9 أرقام)</label>
+<input id="searchCode" inputmode="numeric" maxlength="9" placeholder="رقم البحث">
+
+<hr>
+<h3>المؤسسات المسجل فيها المستفيد</h3>
+<p class="small" id="recordHelp">أدخل بيانات المستفيد مرة واحدة، ثم اختر المؤسسات. إذا كانت المؤسسة مسجلة مسبقاً لنفس رقم الهوية ستظهر إشارة حمراء.</p>
+
+<div id="institutionFields"></div>
+<button type="button" class="add" onclick="addInstitutionField()">＋ إضافة مؤسسة أخرى</button>
+<button onclick="saveRecord()" id="saveRecordBtn">حفظ جميع المؤسسات</button>
+<button class="gray" onclick="clearRecordForm()">إلغاء</button>
+</div>
+</div>
+
+<div class="card">
+<h3>إضافة مؤسسة إلى قائمة التسجيل</h3>
+<label>اسم المؤسسة</label>
+<input id="institutionName" placeholder="اسم المؤسسة">
+<label>نوع المؤسسة</label>
+<input id="institutionType" placeholder="نوع المؤسسة">
+<button onclick="saveInstitution()">حفظ المؤسسة</button>
+<button class="gray" onclick="clearInstitutionForm()">إلغاء</button>
+<p class="small">المؤسسات التي تضيفها تظهر في قائمة الاختيار.</p>
+</div>
+
+<div class="card">
+<h3>البحث في السجلات</h3>
+<input id="adminSearch" placeholder="رقم الهوية أو رقم البحث">
+<button onclick="searchRecords()">بحث</button>
+<div id="recordResults"></div>
+</div>
+</div>
+
+<!-- طلبات إضافة الجمعيات -->
+<div id="panel-institutionRequests" class="hidden">
+<div class="card">
+<h3>📩 طلبات إضافة الجمعيات للمستفيدين</h3>
+<p class="small">راجع طلبات المستفيدين. عند الموافقة ستُضاف الجمعية إلى سجل المستفيد، وعند الرفض لن يتغير سجله.</p>
+
+<div class="stat-grid">
+<div class="stat-box">كل الطلبات<strong id="institutionRequestTotal">...</strong></div>
+<div class="stat-box">طلبات جديدة<strong id="institutionPending">...</strong></div>
+<div class="stat-box">تمت الموافقة<strong id="institutionApproved">...</strong></div>
+<div class="stat-box">طلبات مرفوضة<strong id="institutionRejected">...</strong></div>
+</div>
+
+<button onclick="loadInstitutionRequests()">تحديث الطلبات</button>
+<div id="institutionRequestsList"></div>
+</div>
+</div>
+
+<!-- الروابط -->
+<div id="panel-links" class="hidden">
+<div class="card">
+<h3>إضافة رابط موثوق</h3>
+<input id="linkEditId" type="hidden">
+<label>اسم الرابط</label>
+<input id="linkTitle" placeholder="اسم الرابط">
+<label>الرابط الإلكتروني</label>
+<input id="linkUrl" type="url" placeholder="https://example.com">
+<label>وصف الرابط</label>
+<textarea id="linkDescription" placeholder="وصف مختصر للرابط"></textarea>
+<label>تصنيف الرابط</label>
+<input id="linkCategory" placeholder="مثال: تسجيل، مساعدات، خدمات">
+<label>حالة النشر</label>
+<select id="linkPublished">
+<option value="true">منشور للزوار</option>
+<option value="false">مسودة - غير منشور</option>
+</select>
+<button onclick="saveLink()" id="saveLinkBtn">حفظ الرابط</button>
+<button class="gray" onclick="clearLinkForm()">إلغاء</button>
+</div>
+<div class="card">
+<h3>الروابط المضافة</h3>
+<button onclick="loadLinks()">تحديث القائمة</button>
+<div id="linksList"></div>
+</div>
+</div>
+
+<!-- الأخبار -->
+<div id="panel-news" class="hidden">
+<div class="card">
+<h3>إضافة خبر أو إعلان تسجيل</h3>
+<input id="newsEditId" type="hidden">
+<label>عنوان الخبر</label>
+<input id="newsTitle" placeholder="عنوان الخبر">
+<label>تفاصيل الخبر</label>
+<textarea id="newsContent" placeholder="اكتب تفاصيل الخبر هنا"></textarea>
+<label>حالة النشر</label>
+<select id="newsPublished">
+<option value="true">منشور للزوار</option>
+<option value="false">مسودة - غير منشور</option>
+</select>
+<button onclick="saveNews()" id="saveNewsBtn">حفظ الخبر</button>
+<button class="gray" onclick="clearNewsForm()">إلغاء</button>
+</div>
+<div class="card">
+<h3>الأخبار والإعلانات المضافة</h3>
+<button onclick="loadNews()">تحديث القائمة</button>
+<div id="newsList"></div>
+</div>
+</div>
+
+<!-- معرض الصور -->
+<div id="panel-gallery" class="hidden">
+<div class="card">
+<h3 id="galleryFormTitle">🖼️ رفع صورة جديدة</h3>
+<input id="galleryEditId" type="hidden">
+<input id="galleryOldPath" type="hidden">
+<label>عنوان الصورة</label>
+<input id="galleryTitle" placeholder="مثال: نشاط إنساني">
+<label>وصف الصورة</label>
+<textarea id="galleryDescription" placeholder="اكتب وصفاً مختصراً للصورة"></textarea>
+<label class="file-label">
+📷 اختر صورة من الهاتف
+<input type="file" id="galleryFile" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this,'galleryPreview')">
+</label>
+<img id="galleryPreview" class="preview hidden" alt="معاينة الصورة">
+<div class="small">الصيغ المسموحة JPG وPNG وWEBP، الحد الأقصى 5 ميغابايت.</div>
+<label>حالة الصورة</label>
+<select id="galleryPublished">
+<option value="true">نشر الصورة للزوار</option>
+<option value="false">حفظ كمسودة</option>
+</select>
+<button onclick="saveGallery()" id="saveGalleryBtn">حفظ ونشر الصورة</button>
+<button class="gray" onclick="clearGalleryForm()">إلغاء</button>
+</div>
+<div class="card">
+<h3>الصور المضافة</h3>
+<button onclick="loadGallery()">تحديث الصور</button>
+<div id="galleryList" class="gallery-grid"></div>
+</div>
+</div>
+
+<!-- المنشورات -->
+<div id="panel-posts" class="hidden">
+<div class="card">
+<h3 id="postFormTitle">📝 إضافة منشور جديد</h3>
+<input id="postEditId" type="hidden">
+<input id="postOldPath" type="hidden">
+<label>عنوان المنشور</label>
+<input id="postTitle" placeholder="عنوان المنشور">
+<label>نص المنشور</label>
+<textarea id="postContent" placeholder="اكتب تفاصيل المنشور"></textarea>
+<label class="file-label">
+📷 إضافة صورة للمنشور (اختياري)
+<input type="file" id="postFile" accept="image/jpeg,image/png,image/webp" onchange="previewFile(this,'postPreview')">
+</label>
+<img id="postPreview" class="preview hidden" alt="معاينة صورة المنشور">
+<label>حالة النشر</label>
+<select id="postPublished">
+<option value="true">منشور للزوار</option>
+<option value="false">مسودة - غير منشور</option>
+</select>
+<button onclick="savePost()" id="savePostBtn">حفظ المنشور</button>
+<button class="gray" onclick="clearPostForm()">إلغاء</button>
+</div>
+<div class="card">
+<h3>المنشورات المضافة</h3>
+<button onclick="loadPosts()">تحديث المنشورات</button>
+<div id="postsList"></div>
+</div>
+</div>
+
+<!-- طلبات الاشتراك -->
+<div id="panel-subscriptions" class="hidden">
+<div class="card">
+<h3>📩 طلبات الاشتراك والتسجيل</h3>
+<p class="small">طلبات الأشخاص الذين أرسلوا أسماءهم وأرقام واتساب من صفحة الزوار.</p>
+<div class="stat-grid">
+<div class="stat-box">كل الطلبات<strong id="requestTotal">...</strong></div>
+<div class="stat-box">طلبات جديدة<strong id="requestPending">...</strong></div>
+<div class="stat-box">تمت الموافقة<strong id="requestApproved">...</strong></div>
+</div>
+<button onclick="loadSubscriptions()">تحديث الطلبات</button>
+<div id="subscriptionsList"></div>
+</div>
+</div>
+
+<!-- واتساب -->
+<div id="panel-whatsapp" class="hidden">
+<div class="card">
+<h3>مشاركة الأخبار والروابط عبر واتساب</h3>
+<p class="small">اختر خبراً أو رابطاً محفوظاً، وسيتم تجهيز رسالة واتساب. بعدها تختار الأشخاص أو المجموعة وترسل بنفسك.</p>
+<label>نوع المشاركة</label>
+<select id="shareType" onchange="loadShareItems()">
+<option value="news">أخبار التسجيل</option>
+<option value="links">الروابط الموثوقة</option>
+<option value="posts">المنشورات</option>
+</select>
+<label>اختر المحتوى</label>
+<select id="shareItem" onchange="prepareShareMessage()">
+<option value="">اختر المحتوى</option>
+</select>
+<label>نص الرسالة</label>
+<textarea id="shareMessage" placeholder="ستظهر الرسالة هنا"></textarea>
+<button class="whatsapp" onclick="shareWhatsApp()">فتح واتساب للمشاركة</button>
+<button class="gray" onclick="copyShareMessage()">نسخ الرسالة</button>
+<div class="notice">المشاركة يدوية من حساب واتساب الخاص بك.</div>
+</div>
+</div>
+
+<!-- الإحصائيات -->
+<div id="panel-statistics" class="hidden">
+<div class="card">
+<h3>إحصائيات الموقع</h3>
+<div class="stat-grid">
+<div class="stat-box">أرقام الهويات<strong id="statsRegistered">...</strong></div>
+<div class="stat-box">إجمالي الزيارات<strong id="statsVisits">...</strong></div>
+<div class="stat-box">اشتراكات الإشعارات<strong id="statsSubscribers">...</strong></div>
+<div class="stat-box">الروابط المنشورة<strong id="statsLinks">...</strong></div>
+<div class="stat-box">الأخبار المنشورة<strong id="statsNews">...</strong></div>
+<div class="stat-box">الصور المنشورة<strong id="statsGallery">...</strong></div>
+<div class="stat-box">المنشورات المنشورة<strong id="statsPosts">...</strong></div>
+<div class="stat-box">طلبات الاشتراك<strong id="statsRequests">...</strong></div>
+<div class="stat-box">طلبات الجمعيات<strong id="statsInstitutionRequests">...</strong></div>
+</div>
+<button onclick="loadStatistics()">تحديث الإحصائيات</button>
+<p class="small">عداد الزيارات يعتمد على تسجيل الزيارات من صفحة الزوار.</p>
+</div>
+</div>
+
+</section>
+</main>
+
+<script>
+const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
+const SUPABASE_KEY="sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser=null;
 let availableInstitutions=[];
 let cachedLinks=[];
 let cachedNews=[];
 let cachedGallery=[];
 let cachedPosts=[];
 let cachedSubscriptions=[];
+let cachedInstitutionRequests=[];
 
 const el=id=>document.getElementById(id);
 const BUCKET="site-images";
@@ -319,6 +395,7 @@ if(name==="news")loadNews();
 if(name==="gallery")loadGallery();
 if(name==="posts")loadPosts();
 if(name==="subscriptions")loadSubscriptions();
+if(name==="institutionRequests")loadInstitutionRequests();
 if(name==="whatsapp")loadShareItems();
 if(name==="statistics")loadStatistics();
 }
@@ -513,7 +590,6 @@ row.append(title,select,remove);
 box.appendChild(row);
 }
 
-/* إصلاح دالة تعبئة المؤسسات */
 function fillInstitutionFields(name=""){
 const box=el("institutionFields");
 box.innerHTML="";
@@ -639,7 +715,7 @@ try{const u=new URL(value);if(u.protocol==="https:"||u.protocol==="http:")return
 return null;
 }
 
-/* الروابط /
+/* الروابط */
 async function saveLink(){
 hideMsg();
 const id=el("linkEditId").value;
@@ -664,7 +740,7 @@ el("linkPublished").value="true";el("saveLinkBtn").textContent="حفظ الرا�
 }
 async function loadLinks(){
 const box=el("linksList");box.textContent="جارٍ تحميل الروابط...";
-const {data,error}=await db.from("site_links").select("").order("created_at",{ascending:false});
+const {data,error}=await db.from("site_links").select("*").order("created_at",{ascending:false});
 if(error){box.textContent="تعذر تحميل الروابط: "+error.message;return}
 cachedLinks=data||[];box.innerHTML="";
 if(!cachedLinks.length){box.textContent="لا توجد روابط مضافة";return}
@@ -693,7 +769,7 @@ if(error)return msg("تعذر حذف الرابط: "+error.message,"error");
 await loadLinks();msg("تم حذف الرابط");
 }
 
-/* الأخبار /
+/* الأخبار */
 async function saveNews(){
 hideMsg();
 const id=el("newsEditId").value;
@@ -716,7 +792,7 @@ el("newsPublished").value="true";el("saveNewsBtn").textContent="حفظ الخب�
 }
 async function loadNews(){
 const box=el("newsList");box.textContent="جارٍ تحميل الأخبار...";
-const {data,error}=await db.from("site_news").select("").order("created_at",{ascending:false});
+const {data,error}=await db.from("site_news").select("*").order("created_at",{ascending:false});
 if(error){box.textContent="تعذر تحميل الأخبار: "+error.message;return}
 cachedNews=data||[];box.innerHTML="";
 if(!cachedNews.length){box.textContent="لا توجد أخبار";return}
@@ -743,7 +819,7 @@ if(error)return msg("تعذر حذف الخبر: "+error.message,"error");
 await loadNews();msg("تم حذف الخبر");
 }
 
-/* رفع الصور /
+/* رفع الصور */
 function previewFile(input,targetId){
 const file=input.files&&input.files[0];
 const preview=el(targetId);
@@ -752,7 +828,7 @@ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
 input.value="";preview.classList.add("hidden");
 return msg("نوع الصورة غير مدعوم. اختر JPG أو PNG أو WEBP","error");
 }
-if(file.size>51024*1024){
+if(file.size>5*1024*1024){
 input.value="";preview.classList.add("hidden");
 return msg("حجم الصورة أكبر من 5 ميغابايت","error");
 }
@@ -763,7 +839,7 @@ preview.classList.remove("hidden");
 async function uploadImage(file){
 if(!file)throw new Error("اختر صورة أولاً");
 if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("صيغة الصورة غير مدعومة");
-if(file.size>510241024)throw new Error("حجم الصورة أكبر من 5 ميغابايت");
+if(file.size>5*1024*1024)throw new Error("حجم الصورة أكبر من 5 ميغابايت");
 const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
 const path=Date.now()+"-"+crypto.randomUUID()+"."+ext;
 const {error}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
@@ -914,17 +990,14 @@ img.className="preview";
 img.loading="lazy";
 item.prepend(img);
 }
-
 const date=document.createElement("p");
 date.className="small";
 date.textContent="تاريخ النشر: "+(x.created_at?new Date(x.created_at).toLocaleString("ar"):"غير محدد");
 item.appendChild(date);
-
 const status=document.createElement("p");
 status.className=x.is_published?"published":"unpublished";
 status.textContent=x.is_published?"منشور للزوار":"مسودة";
 item.appendChild(status);
-
 addAction(item,"تعديل","gold",()=>editPost(x));
 addAction(item,x.is_published?"إخفاء":"نشر",x.is_published?"gray":"whatsapp",()=>togglePost(x));
 addAction(item,"حذف","red",()=>deletePost(x));
@@ -964,10 +1037,10 @@ await removeStoredImage(x.storage_path);
 await loadPosts();msg("تم حذف المنشور");
 }
 
-/* طلبات الاشتراك /
+/* طلبات الاشتراك */
 async function loadSubscriptions(){
 const box=el("subscriptionsList");box.textContent="جارٍ تحميل الطلبات...";
-const {data,error}=await db.from("subscription_requests").select("").order("created_at",{ascending:false});
+const {data,error}=await db.from("subscription_requests").select("*").order("created_at",{ascending:false});
 if(error){box.textContent="تعذر تحميل الطلبات: "+error.message;return}
 cachedSubscriptions=data||[];
 const pending=cachedSubscriptions.filter(x=>x.status==="pending").length;
@@ -1016,109 +1089,206 @@ if(error)return msg("تعذر حذف الطلب: "+error.message,"error");
 await loadSubscriptions();msg("تم حذف الطلب");
 }
 
-/* واتساب /
-async function loadShareItems(){
-const type=el("shareType").value;
-const select=el("shareItem");select.innerHTML="";
-const first=document.createElement("option");first.value="";first.textContent="اختر المحتوى";select.appendChild(first);
-let items=[];
-if(type==="news"){
-const {data,error}=await db.from("site_news").select("").order("created_at",{ascending:false});
-if(error)return msg("تعذر تحميل الأخبار: "+error.message,"error");
-cachedNews=data||[];items=cachedNews;
-}else if(type==="links"){
-const {data,error}=await db.from("site_links").select("").order("created_at",{ascending:false});
-if(error)return msg("تعذر تحميل الروابط: "+error.message,"error");
-cachedLinks=data||[];items=cachedLinks;
-}else{
-const {data,error}=await db.from("site_posts").select("").order("created_at",{ascending:false});
-if(error)return msg("تعذر تحميل المنشورات: "+error.message,"error");
-cachedPosts=data||[];items=cachedPosts;
-}
-items.forEach(x=>{
-const option=document.createElement("option");
-option.value=x.id;option.textContent=(x.is_published?"منشور: ":"مسودة: ")+(x.title||"");
-select.appendChild(option);
-});
-el("shareMessage").value="";
-}
+/* طلبات إضافة الجمعيات للمستفيدين */
+async function loadInstitutionRequests(){
+const box=el("institutionRequestsList");
+box.textContent="جارٍ تحميل الطلبات...";
 
-function prepareShareMessage(){
-const type=el("shareType").value,id=el("shareItem").value;
-if(!id){el("shareMessage").value="";return}
-const items=type==="news"?cachedNews:type==="links"?cachedLinks:cachedPosts;
-const item=items.find(x=>String(x.id)===String(id));
-if(!item)return;
-const visitorUrl=new URL("visitor.html",window.location.href).href;
-let text="";
-if(type==="news")text="📢 "+item.title+"\n\n"+item.content+"\n\nللمزيد:\n"+visitorUrl+"\n\nيوسف الصقر";
-else if(type==="links")text="🔗 "+item.title+"\n\n"+(item.description||"")+"\n\nرابط الخدمة:\n"+item.url+"\n\n"+visitorUrl;
-else text="📝 "+item.title+"\n\n"+item.content+"\n\n"+visitorUrl+"\n\nيوسف الصقر";
-el("shareMessage").value=text;
-}
-
-function shareSpecific(type,id){
-const items=type==="news"?cachedNews:type==="links"?cachedLinks:cachedPosts;
-const item=items.find(x=>String(x.id)===String(id));
-if(!item){msg("حدّث القائمة ثم حاول مرة أخرى","error");return}
-el("shareType").value=type;
-loadShareItems().then(()=>{
-el("shareItem").value=String(id);
-prepareShareMessage();
-showPanel("whatsapp",document.querySelectorAll(".nav button")[6]);
-});
-}
-
-function shareWhatsApp(){
-const text=el("shareMessage").value.trim();
-if(!text)return msg("اختر محتوى أولاً","error");
-window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
-}
-
-async function copyShareMessage(){
-const text=el("shareMessage").value.trim();
-if(!text)return msg("لا توجد رسالة لنسخها","error");
-try{await navigator.clipboard.writeText(text);msg("تم نسخ الرسالة")}
-catch(e){el("shareMessage").select();msg("حدد النص وانسخه يدوياً","error")}
-}
-
-/* الإحصائيات */
-async function countRows(table,filterColumn){
-let query=db.from(table).select("id",{count:"exact",head:true});
-if(filterColumn)query=query.eq(filterColumn,true);
-const {count,error}=await query;
-if(error)throw error;
-return count||0;
-}
-
-async function loadStatistics(){
-["statsRegistered","statsVisits","statsSubscribers","statsLinks","statsNews","statsGallery","statsPosts","statsRequests"].forEach(id=>el(id).textContent="...");
 try{
-const registered=await loadRegisteredCount();
-el("statsRegistered").textContent=registered===null?"—":registered;
-const results=await Promise.all([
-countRows("site_visits"),
-countRows("push_subscriptions","active"),
-countRows("site_links","is_published"),
-countRows("site_news","is_published"),
-countRows("site_gallery","is_published"),
-countRows("site_posts","is_published"),
-countRows("subscription_requests")
-]);
-["statsVisits","statsSubscribers","statsLinks","statsNews","statsGallery","statsPosts","statsRequests"].forEach((id,i)=>{
-el(id).textContent=results[i].toLocaleString("en-US");
+const {data,error}=await db
+.from("beneficiary_institution_requests")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error)throw error;
+
+cachedInstitutionRequests=data||[];
+
+const pending=cachedInstitutionRequests.filter(x=>x.status==="pending").length;
+const approved=cachedInstitutionRequests.filter(x=>x.status==="approved").length;
+const rejected=cachedInstitutionRequests.filter(x=>x.status==="rejected").length;
+
+el("institutionRequestTotal").textContent=cachedInstitutionRequests.length;
+el("institutionPending").textContent=pending;
+el("institutionApproved").textContent=approved;
+el("institutionRejected").textContent=rejected;
+el("institutionRequestsBadge").textContent=pending?" ("+pending+")":"";
+
+box.innerHTML="";
+
+if(!cachedInstitutionRequests.length){
+box.textContent="لا توجد طلبات إضافة جمعيات حتى الآن";
+return;
+}
+
+cachedInstitutionRequests.forEach(request=>{
+const item=makeItem(
+request.beneficiary_name||"مستفيد",
+"الجمعية المطلوبة: "+(request.institution_name||"")
+);
+
+const code=document.createElement("p");
+code.textContent="رقم البحث: "+(request.search_code||"");
+
+const note=document.createElement("p");
+note.textContent="ملاحظات: "+(request.note||"لا توجد ملاحظات");
+
+const date=document.createElement("p");
+date.textContent="تاريخ الطلب: "+
+(request.created_at?new Date(request.created_at).toLocaleString("ar"):"غير محدد");
+
+const status=document.createElement("p");
+
+if(request.status==="approved"){
+status.className="request-approved";
+status.textContent="تمت الموافقة ✅";
+}else if(request.status==="rejected"){
+status.className="request-rejected";
+status.textContent="مرفوض ❌";
+}else{
+status.className="request-pending";
+status.textContent="بانتظار المراجعة ⏳";
+}
+
+item.append(code,note,date,status);
+
+if(request.status==="pending"){
+addAction(item,"موافقة وإضافة الجمعية","whatsapp",()=>approveInstitutionRequest(request));
+addAction(item,"رفض الطلب","red",()=>rejectInstitutionRequest(request));
+}
+
+box.appendChild(item);
 });
-}catch(e){
-console.error(e);msg("تعذر تحميل بعض الإحصائيات: "+e.message,"error");
+
+}catch(error){
+box.textContent="تعذر تحميل طلبات الجمعيات: "+error.message;
 }
 }
 
-/* التحقق من الجلسة */
-db.auth.getSession().then(({data,error})=>{
-if(error){showLogin();return}
-if(data.session)checkAdmin();
-else showLogin();
-});
-</script>  </body>
+/* الموافقة وإضافة الجمعية */
+async function approveInstitutionRequest(request){
+if(!currentUser)return msg("سجّل الدخول أولاً","error");
+if(request.status!=="pending")return msg("هذا الطلب تمت مراجعته مسبقاً","error");
 
-                                          </html>
+if(!confirm(
+"هل توافق على إضافة جمعية "+
+request.institution_name+
+" للمستفيد "+
+request.beneficiary_name+"؟"
+))return;
+
+try{
+const searchCode=String(request.search_code||"").trim();
+const institutionName=String(request.institution_name||"").trim();
+
+if(!/^[0-9]{9}$/.test(searchCode)){
+throw new Error("رقم البحث في الطلب غير صحيح");
+}
+if(!institutionName)throw new Error("اسم الجمعية غير موجود في الطلب");
+
+/* التأكد من أن الجمعية موجودة في قائمة المؤسسات */
+const {data:institution,error:institutionError}=await db
+.from("institutions")
+.select("id,name")
+.eq("name",institutionName)
+.maybeSingle();
+
+if(institutionError)throw institutionError;
+if(!institution)throw new Error("الجمعية غير موجودة في قائمة المؤسسات");
+
+/* البحث عن سجلات المستفيد */
+const {data:records,error:recordError}=await db
+.from("beneficiary_records")
+.select("id,beneficiary_name,national_id,search_code,institution_name")
+.eq("search_code",searchCode);
+
+if(recordError)throw recordError;
+if(!records||!records.length)throw new Error("لم يتم العثور على المستفيد في النظام");
+
+/* التأكد من أن الطلب يخص مستفيداً واحداً */
+const nationalIds=[...new Set(records.map(x=>String(x.national_id||"").trim()).filter(Boolean))];
+if(nationalIds.length!==1)throw new Error("رقم البحث مرتبط بأكثر من هوية، يرجى مراجعة السجل يدوياً");
+
+const beneficiary=records[0];
+const requestedName=String(request.beneficiary_name||"").trim();
+const savedName=String(beneficiary.beneficiary_name||"").trim();
+
+if(requestedName&&savedName!==requestedName){
+throw new Error("اسم المستفيد في الطلب لا يطابق السجل");
+}
+if(!beneficiary.national_id)throw new Error("رقم هوية المستفيد غير موجود");
+
+/* فحص التكرار */
+const {data:duplicate,error:duplicateError}=await db
+.from("beneficiary_records")
+.select("id")
+.eq("national_id",beneficiary.national_id)
+.eq("institution_name",institutionName)
+.limit(1);
+
+if(duplicateError)throw duplicateError;
+
+if(duplicate&&duplicate.length){
+/* الجمعية مسجلة مسبقاً، فلا نضيف سجلاً مكرراً */
+const {data:updated,error:updateError}=await db
+.from("beneficiary_institution_requests")
+.update({status:"approved"})
+.eq("id",request.id)
+.eq("status","pending")
+.select("id");
+
+if(updateError)throw updateError;
+if(!updated||!updated.length)throw new Error("تمت مراجعة الطلب من قبل أو تعذر تحديثه");
+
+await loadInstitutionRequests();
+return msg("الجمعية مسجلة بالفعل لهذا المستفيد. تم تحديث حالة الطلب دون إضافة تكرار.");
+}
+
+/* إضافة الجمعية إلى سجل المستفيد */
+const {error:insertError}=await db
+.from("beneficiary_records")
+.insert({
+beneficiary_name:beneficiary.beneficiary_name,
+national_id:beneficiary.national_id,
+search_code:beneficiary.search_code,
+institution_name:institutionName,
+created_by:currentUser.id
+});
+
+if(insertError)throw insertError;
+
+/* تحديث الطلب بعد نجاح الإضافة */
+const {data:updated,error:updateError}=await db
+.from("beneficiary_institution_requests")
+.update({status:"approved"})
+.eq("id",request.id)
+.eq("status","pending")
+.select("id");
+
+if(updateError){
+throw new Error("تمت إضافة الجمعية، لكن تعذر تحديث حالة الطلب: "+updateError.message);
+}
+if(!updated||!updated.length){
+throw new Error("تمت إضافة الجمعية، لكن حالة الطلب لم تتحدث. راجع السجل قبل إعادة المحاولة.");
+}
+
+await loadInstitutionRequests();
+await loadRegisteredCount();
+msg("تمت الموافقة وإضافة الجمعية إلى سجل المستفيد بنجاح ✅");
+
+}catch(error){
+msg("تعذر تنفيذ الموافقة: "+error.message,"error");
+}
+}
+
+/* رفض الطلب دون تعديل سجل المستفيد */
+async function rejectInstitutionRequest(request){
+if(request.status!=="pending")return msg("هذا الطلب تمت مراجعته مسبقاً","error");
+if(!confirm("هل تريد رفض طلب إضافة هذه الجمعية؟"))return;
+
+try{
+const {data,error}=await db
+.from("beneficiary_institution_requests")
+.update({status:"rejected"})
+.eq("id",request.id)
+.eq("s
