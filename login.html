@@ -1,27 +1,75 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><title>تجربة</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوسف الصقر | إدارة</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f2f6f3}
+header{background:#145b3b;color:#fff;text-align:center;padding:18px}
+main{max-width:900px;margin:15px auto;padding:10px}
+.card{background:#fff;padding:16px;border-radius:10px;margin-bottom:14px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 10px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{padding:11px 15px;border:0;border-radius:7px;background:#17613e;color:#fff;margin:3px;cursor:pointer}
+.red{background:#a83232}.gray{background:#65736a}.gold{background:#a77b20}
+.hidden{display:none!important}#message{padding:10px;border-radius:7px;margin:10px 0;display:none}
+.success{background:#e1f4e7}.error{background:#fde7e7}
+.item{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0;background:#fff}
+.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+</style>
 </head>
 <body>
-<h2>تجربة دخول</h2>
-<input id="email" type="email" placeholder="الايميل">
+<header><h2>🦅 يوسف الصقر</h2><div>مستقر اليتيم | نظام الإدارة</div></header>
+<main>
+<div id="message"></div>
+<section class="card" id="loginSection">
+<h3>تسجيل دخول</h3>
+<input id="email" type="email" placeholder="البريد">
 <input id="password" type="password" placeholder="كلمة المرور">
-<button onclick="test()">جرب دخول</button>
-<p id="out"></p>
+<button onclick="loginUser()">دخول</button>
+</section>
+<section id="dashboard" class="hidden">
+<div class="card">
+<h3>لوحة الإدارة</h3>
+<div class="nav">
+<button onclick="showPanel('beneficiaries',this)">المستفيدون</button>
+<button onclick="showPanel('requests',this)">طلبات الجمعيات</button>
+<button onclick="showPanel('links',this)">الروابط</button>
+<button onclick="showPanel('news',this)">الأخبار</button>
+</div>
+<button class="red" onclick="logoutUser()">خروج</button>
+</div>
+<div id="panel-beneficiaries">
+<div class="card"><h3>المسجلون: <span id="registeredCount">...</span></h3></div>
+<div class="card"><h3>إضافة مستفيد</h3>
+<input id="recordId" type="hidden">
+<input id="fullName" placeholder="اسم المستفيد">
+<input id="nationalId" placeholder="رقم الهوية">
+<input id="searchCode" maxlength="9" placeholder="رقم البحث 9 أرقام">
+<div id="institutionFields"></div>
+<button onclick="addInstitutionField()">+ مؤسسة</button>
+<button onclick="saveRecord()">حفظ</button>
+<button class="gray" onclick="clearRecordForm()">إلغاء</button></div>
+<div class="card"><h3>إضافة مؤسسة</h3>
+<input id="institutionName" placeholder="اسم المؤسسة">
+<input id="institutionType" placeholder="نوع المؤسسة">
+<button onclick="saveInstitution()">حفظ المؤسسة</button></div>
+<div class="card"><h3>بحث</h3>
+<input id="adminSearch" placeholder="هوية أو رقم بحث">
+<button onclick="searchRecords()">بحث</button><div id="recordResults"></div></div>
+</div>
+<div id="panel-requests" class="hidden"><div class="card"><h3>طلبات الجمعيات</h3><button onclick="loadInstitutionRequests()">تحديث</button><div id="institutionRequestsList"></div></div></div>
+<div id="panel-links" class="hidden"><div class="card"><h3>رابط جديد</h3><input id="linkEditId" type="hidden"><input id="linkTitle" placeholder="اسم الرابط"><input id="linkUrl" placeholder="https://"><textarea id="linkDescription" placeholder="وصف"></textarea><select id="linkPublished"><option value="true">منشور</option><option value="false">مسودة</option></select><button onclick="saveLink()">حفظ</button></div><div class="card"><button onclick="loadLinks()">تحديث</button><div id="linksList"></div></div></div>
+<div id="panel-news" class="hidden"><div class="card"><h3>خبر جديد</h3><input id="newsEditId" type="hidden"><input id="newsTitle" placeholder="عنوان الخبر"><textarea id="newsContent" placeholder="التفاصيل"></textarea><select id="newsPublished"><option value="true">منشور</option><option value="false">مسودة</option></select><button onclick="saveNews()">حفظ</button></div><div class="card"><button onclick="loadNews()">تحديث</button><div id="newsList"></div></div></div>
+</section>
+</main>
 <script>
-const db = window.supabase.createClient("https://nbkhsvgafvyeoarfoqrw.supabase.co","sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH");
-async function test(){
-  document.getElementById("out").textContent = "جارٍ المحاولة...";
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-  const {data,error} = await db.auth.signInWithPassword({email,password});
-  if(error){
-    document.getElementById("out").textContent = "خطأ: " + error.message;
-  } else {
-    document.getElementById("out").textContent = "دخل بنجاح! ID: " + data.user.id;
-  }
-}
-</script>
-</body>
-</html>
+const SUPABASE_URL="https://nbkhsvgafvyeoarfoqrw.supabase.co";
+const SUPABASE_KEY="sb_publishable_Nn2BE2Nmg6Ujh32kH82Xew_ekOJM4pH";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,availableInstitutions=[],cachedLinks=[],cachedNews=[];
+const el=id=>document.getElementById(id);
+function msg(t,type="success"){const e=el("message");e.textContent=t;e.className=type;e.style.display="block";}
+function hideMsg(){el("message").style.display="none";}
+function showPanel(n,b){document.querySelectorAll('[id^="panel-"]').forEach(p=>p.classList.add("hidden"));el
